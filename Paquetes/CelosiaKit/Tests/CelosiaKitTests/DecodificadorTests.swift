@@ -358,16 +358,32 @@ final class DecodificadorTests: XCTestCase {
         XCTAssertEqual(documento.avisos, [])
     }
 
-    func testCamposDeUnaVersionFuturaDanAvisoYNoDescolocanElResto() throws {
-        // Ítem 10 = 1A: los 24 caracteres conocidos más dos que no sabemos interpretar.
+    func testBloqueUnicoConUnCampoAMediasLoEntregaParcial() throws {
+        // Ítem 10 = 1A: los 24 caracteres habituales y dos más, que son el principio del ítem 31.
         let texto = Vectores.b
             .replacingOccurrences(of: "04D>718", with: "04F>71A")
             .replacingOccurrences(of: "30022A9", with: "3002ZZ2A9")
         XCTAssertEqual(texto.count, 139)
         let documento = try XCTUnwrap(decodificar(texto))
-        XCTAssertEqual(documento.avisos, [.datosDesconocidos(rango: 88..<90)])
+        XCTAssertEqual(documento.avisos, [.campoParcial(item: 31, tramo: nil)])
+        XCTAssertEqual(documento.campo(31)?.estado, .parcial)
+        XCTAssertEqual(documento.campo(31)?.valorBruto, "ZZ")
         XCTAssertEqual(documento.tramos[0].numeroDocumento, "2400000017")
         XCTAssertEqual(documento.tramos[0].usoAerolinea, "TRSLZ")
+    }
+
+    func testCamposDeUnaVersionFuturaDanAvisoYNoDescolocanElResto() throws {
+        // Ítem 17 = 2C: los 42 caracteres conocidos más dos que no sabemos interpretar.
+        let texto = Vectores.b
+            .replacingOccurrences(of: "04D>718", with: "04F>718")
+            .replacingOccurrences(of: "22A9992", with: "22C9992")
+            .replacingOccurrences(of: "1PCNTRSLZ", with: "1PCNZZTRSLZ")
+        XCTAssertEqual(texto.count, 139)
+        let documento = try XCTUnwrap(decodificar(texto))
+        XCTAssertEqual(documento.avisos, [.datosDesconocidos(rango: 132..<134)])
+        XCTAssertEqual(documento.tramos[0].viaRapida, "N")
+        XCTAssertEqual(documento.tramos[0].usoAerolinea, "TRSLZ")
+        XCTAssertEqual(documento.campo(4, tramo: 1)?.rango, 134..<139)
     }
 
     func testMinusculasDanAvisoPeroSeDecodifica() throws {
