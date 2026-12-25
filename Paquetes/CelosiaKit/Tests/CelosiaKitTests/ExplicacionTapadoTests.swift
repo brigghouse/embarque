@@ -87,6 +87,16 @@ final class TapadoTests: XCTestCase {
         XCTAssertEqual(try items("ejemplo/luis"), [11])
     }
 
+    func testElTratamientoSeTapaConElNombrePeroNoSuelto() throws {
+        let documento = try BCBPDecodificador.decodificar(Vectores.b)
+        for texto in ["EJEMPLO LUIS MR", "MR LUIS EJEMPLO"] {
+            let zonas = ProponedorZonas.proponer(lecturas: [], textos: [linea(texto)], documento: documento)
+            XCTAssertEqual(zonas.count, 1, texto)
+            XCTAssertGreaterThanOrEqual(try XCTUnwrap(zonas.first).rect.maxX, 0.29, texto)
+        }
+        XCTAssertEqual(try items("MR"), [])
+    }
+
     func testNoTapaLoQueNoEsSensible() throws {
         XCTAssertEqual(try items("LPA LHR GATE B22"), [])
         // «ANA» solo cuenta como palabra entera.

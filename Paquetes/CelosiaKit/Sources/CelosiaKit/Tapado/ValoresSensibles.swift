@@ -49,6 +49,17 @@ public enum ValoresSensibles {
             anadir(11, apellido + partesPila.joined())
             anadir(11, partesPila.joined() + apellido)
         }
+        // El tratamiento (MR, MRS...) no se busca suelto, pero junto al nombre se tapa con él.
+        let suelto = partes(pila).filter { tratamientos.contains($0) }.joined()
+        if !suelto.isEmpty {
+            let nombre = partesPila.joined()
+            let apellidoPlano = normalizar(apellido)
+            for combinacion in [nombre + suelto, suelto + nombre, apellidoPlano + nombre + suelto,
+                                suelto + nombre + apellidoPlano, apellidoPlano + suelto, suelto + apellidoPlano]
+            where combinacion != suelto {
+                anadir(11, combinacion)
+            }
+        }
         if documento.apellido == nil { anadir(11, documento.nombre) }
 
         for tramo in documento.tramos {
