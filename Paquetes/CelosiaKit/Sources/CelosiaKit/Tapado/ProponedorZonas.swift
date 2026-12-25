@@ -1,3 +1,6 @@
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 import Foundation
 
 /// Propone qué tapar: cada código encontrado y cada texto impreso que repite un valor sensible

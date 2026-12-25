@@ -182,8 +182,8 @@ final class NucleoVisionTests: XCTestCase {
     }
 
     func testLosTemporalesSeBorran() throws {
-        let imagen = try imagen("sin-codigo.png")
-        let publicacion = try Publicador.publicarAhora(imagen, zonas: [], documento: nil)
+        let paisaje = try imagen("sin-codigo.png")
+        let publicacion = try Publicador.publicarAhora(paisaje, zonas: [], documento: nil)
         let url = try Publicador.escribirTemporal(publicacion)
         XCTAssertTrue(FileManager.default.fileExists(atPath: url.path))
         Publicador.borrarTemporales()

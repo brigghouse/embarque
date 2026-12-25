@@ -1,3 +1,6 @@
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 import Foundation
 
 /// Geometría de la celosía que se pinta sobre el relleno opaco de cada zona (DISEÑO, sección 11).
