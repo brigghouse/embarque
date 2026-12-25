@@ -1,9 +1,22 @@
+import Foundation
+
 /// Decodificador del formato IATA BCBP «M» (tarjetas de embarque con código de barras).
 ///
 /// No se bifurca por versión: se guía por los tamaños declarados (ítems 6, 10 y 17). Los bloques
 /// pueden venir truncados; un campo que no cabe entero se entrega como `.parcial`.
 /// Solo lanza `BCBPError`; nunca accede fuera del texto.
 public enum BCBPDecodificador {
+    /// Decodifica y además deduce la fecha de cada tramo respecto a `referencia` (hoy, o la fecha
+    /// de la foto si se conoce). Ver `BCBPFechas`.
+    public static func decodificar(_ texto: String, referencia: Date) throws -> BCBPDocumento {
+        BCBPFechas.completar(try decodificar(texto), referencia: referencia)
+    }
+
+    /// `true` si el texto parece una tarjeta de embarque (se decodifica sin error).
+    public static func esTarjeta(_ texto: String) -> Bool {
+        (try? decodificar(texto)) != nil
+    }
+
     public static func decodificar(_ texto: String) throws -> BCBPDocumento {
         var escalares = Array(texto.unicodeScalars)
         while let ultimo = escalares.last, ultimo == "\n" || ultimo == "\r" {
@@ -268,8 +281,9 @@ private struct Lector {
             leer(definicion, limite: fin, tramo: tramo)
         }
         if posicion < fin {
+            // Una versión posterior del formato añadió campos: se conservan en bruto, como opacos.
             avisos.append(.datosDesconocidos(rango: posicion..<fin))
-            posicion = fin
+            leer(BCBPCampos.desconocido, tamano: fin - posicion, limite: fin, tramo: tramo)
         }
     }
 

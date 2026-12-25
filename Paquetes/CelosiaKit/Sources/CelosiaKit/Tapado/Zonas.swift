@@ -1,0 +1,159 @@
+import Foundation
+
+public enum Simbologia: String, Sendable, CaseIterable, Codable {
+    case pdf417, aztec, qr, dataMatrix
+}
+
+/// Un código leído en una imagen.
+public struct LecturaCodigo: Equatable, Sendable {
+    /// El texto del código. Vacío si se ve un código pero no se puede leer su contenido como texto.
+    public var carga: String
+    public var simbologia: Simbologia
+    /// Las cuatro esquinas, normalizadas (0...1) con el origen arriba a la izquierda.
+    public var esquinas: [CGPoint]
+
+    public init(carga: String, simbologia: Simbologia, esquinas: [CGPoint]) {
+        self.carga = carga
+        self.simbologia = simbologia
+        self.esquinas = esquinas
+    }
+
+    /// El rectángulo recto que contiene las esquinas.
+    public var caja: CGRect { Geometria.envolvente(esquinas) }
+}
+
+/// Un trozo de una línea reconocida (una tira de letras y cifras) con su caja.
+public struct PalabraReconocida: Equatable, Sendable {
+    public var texto: String
+    /// Normalizada, origen arriba a la izquierda.
+    public var caja: CGRect
+
+    public init(texto: String, caja: CGRect) {
+        self.texto = texto
+        self.caja = caja
+    }
+}
+
+/// Una línea de texto reconocida en la imagen.
+public struct TextoReconocido: Equatable, Sendable {
+    public var texto: String
+    /// Normalizada, origen arriba a la izquierda.
+    public var caja: CGRect
+    /// Vacío si el reconocedor no da cajas por palabra: entonces se usa la línea entera.
+    public var palabras: [PalabraReconocida]
+
+    public init(texto: String, caja: CGRect, palabras: [PalabraReconocida] = []) {
+        self.texto = texto
+        self.caja = caja
+        self.palabras = palabras
+    }
+}
+
+/// Un rectángulo que se tapa en la versión publicable.
+public struct ZonaTapada: Equatable, Sendable, Identifiable {
+    public enum Origen: Equatable, Hashable, Sendable {
+        /// El código de barras.
+        case codigo
+        /// Texto impreso que coincide con el valor de ese ítem del código.
+        case texto(item: Int)
+        /// La dibujó el usuario.
+        case manual
+    }
+
+    public var id: UUID
+    /// Normalizado (0...1) sobre la imagen, origen arriba a la izquierda.
+    public var rect: CGRect
+    public var origen: Origen
+    /// Las zonas inactivas no se pintan: el usuario puede desactivar una propuesta.
+    public var activa: Bool
+
+    public init(id: UUID = UUID(), rect: CGRect, origen: Origen, activa: Bool = true) {
+        self.id = id
+        self.rect = rect
+        self.origen = origen
+        self.activa = activa
+    }
+
+    /// El rectángulo en píxeles de una imagen de ese tamaño, ajustado hacia fuera a píxeles enteros.
+    public func rectEnPixeles(ancho: Int, alto: Int) -> CGRect {
+        Geometria.enPixeles(rect, ancho: ancho, alto: alto)
+    }
+}
+
+/// Formato del archivo exportado.
+public enum FormatoExportacion: Equatable, Sendable {
+    /// Calidad de 0 a 1.
+    case jpeg(calidad: Double)
+    case png
+
+    public var extensionDeArchivo: String {
+        switch self {
+        case .jpeg: "jpg"
+        case .png: "png"
+        }
+    }
+
+    public var tipoUniforme: String {
+        switch self {
+        case .jpeg: "public.jpeg"
+        case .png: "public.png"
+        }
+    }
+}
+
+/// Calidad de exportación que guarda Ajustes (`calidadExportacion`).
+public enum CalidadExportacion: String, Sendable, CaseIterable, Codable {
+    case alta, media, sinPerdida
+
+    public var formato: FormatoExportacion {
+        switch self {
+        case .alta: .jpeg(calidad: 0.92)
+        case .media: .jpeg(calidad: 0.8)
+        case .sinPerdida: .png
+        }
+    }
+}
+
+enum Geometria {
+    static let unidad = CGRect(x: 0, y: 0, width: 1, height: 1)
+
+    static func envolvente(_ puntos: [CGPoint]) -> CGRect {
+        guard let primero = puntos.first else { return .zero }
+        var minX = primero.x, maxX = primero.x, minY = primero.y, maxY = primero.y
+        for punto in puntos.dropFirst() {
+            minX = min(minX, punto.x); maxX = max(maxX, punto.x)
+            minY = min(minY, punto.y); maxY = max(maxY, punto.y)
+        }
+        return CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+    }
+
+    /// Amplía una fracción del ancho y del alto por cada lado y recorta a la imagen.
+    static func ampliar(_ rect: CGRect, fraccion: CGFloat) -> CGRect {
+        recortar(rect.insetBy(dx: -rect.width * fraccion, dy: -rect.height * fraccion))
+    }
+
+    static func recortar(_ rect: CGRect) -> CGRect {
+        let recortado = rect.standardized.intersection(unidad)
+        return recortado.isNull ? .zero : recortado
+    }
+
+    static func area(_ rect: CGRect) -> CGFloat {
+        rect.isNull || rect.isEmpty ? 0 : rect.width * rect.height
+    }
+
+    /// Fracción del área de `interior` que queda dentro de `exterior`.
+    static func fraccion(de interior: CGRect, dentroDe exterior: CGRect) -> CGFloat {
+        let total = area(interior)
+        guard total > 0 else { return exterior.contains(interior.origin) ? 1 : 0 }
+        return area(interior.intersection(exterior)) / total
+    }
+
+    static func enPixeles(_ rect: CGRect, ancho: Int, alto: Int) -> CGRect {
+        let w = CGFloat(ancho), h = CGFloat(alto)
+        let minX = max(0, (rect.minX * w).rounded(.down))
+        let minY = max(0, (rect.minY * h).rounded(.down))
+        let maxX = min(w, (rect.maxX * w).rounded(.up))
+        let maxY = min(h, (rect.maxY * h).rounded(.up))
+        return CGRect(x: minX, y: minY, width: max(0, maxX - minX), height: max(0, maxY - minY))
+    }
+}

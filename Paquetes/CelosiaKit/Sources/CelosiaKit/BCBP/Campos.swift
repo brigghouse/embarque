@@ -6,6 +6,13 @@ public struct BCBPDefinicionCampo: Equatable, Hashable, Sendable {
     public let tamano: Int?
     public let riesgo: BCBPRiesgo
     public let seccion: BCBPSeccion
+
+    public init(item: Int, tamano: Int?, riesgo: BCBPRiesgo, seccion: BCBPSeccion) {
+        self.item = item
+        self.tamano = tamano
+        self.riesgo = riesgo
+        self.seccion = seccion
+    }
 }
 
 public enum BCBPCampos {
@@ -79,6 +86,10 @@ public enum BCBPCampos {
     public static let longitudSeguridad = BCBPDefinicionCampo(item: 29, tamano: 2, riesgo: .tecnico, seccion: .seguridad)
     public static let datosSeguridad = BCBPDefinicionCampo(item: 30, tamano: nil, riesgo: .opaco, seccion: .seguridad)
 
+    /// Datos dentro de un bloque que este decodificador no sabe interpretar (los añadiría una versión
+    /// posterior del formato). No es un ítem de IATA: lleva el número 0 y se trata como opaco.
+    public static let desconocido = BCBPDefinicionCampo(item: 0, tamano: nil, riesgo: .opaco, seccion: .tecnicos)
+
     /// Todos los ítems conocidos, en el orden en que pueden aparecer.
     public static let todos: [BCBPDefinicionCampo] =
         cabecera + obligatorios
@@ -87,6 +98,7 @@ public enum BCBPCampos {
         + [usoAerolinea, inicioSeguridad, tipoSeguridad, longitudSeguridad, datosSeguridad]
 
     public static func definicion(item: Int) -> BCBPDefinicionCampo? {
-        todos.first { $0.item == item }
+        if item == 0 { return desconocido }
+        return todos.first { $0.item == item }
     }
 }

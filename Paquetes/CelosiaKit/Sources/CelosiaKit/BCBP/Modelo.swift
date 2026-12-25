@@ -22,6 +22,23 @@ public struct BCBPDocumento: Equatable, Hashable, Sendable {
     public var campos: [BCBPCampo]
     public var avisos: [BCBPAviso]
 
+    public init(
+        textoBruto: String, nombre: String, apellido: String? = nil, nombrePila: String? = nil,
+        billeteElectronico: Character = "E", version: Int? = nil, tramos: [BCBPTramo],
+        seguridad: BCBPSeguridad? = nil, campos: [BCBPCampo] = [], avisos: [BCBPAviso] = []
+    ) {
+        self.textoBruto = textoBruto
+        self.nombre = nombre
+        self.apellido = apellido
+        self.nombrePila = nombrePila
+        self.billeteElectronico = billeteElectronico
+        self.version = version
+        self.tramos = tramos
+        self.seguridad = seguridad
+        self.campos = campos
+        self.avisos = avisos
+    }
+
     /// Primer campo con ese número de ítem; `tramo` (1...4) para los repetidos, `nil` para los únicos.
     public func campo(_ item: Int, tramo: Int? = nil) -> BCBPCampo? {
         campos.first { $0.item == item && $0.tramo == tramo }
@@ -38,8 +55,9 @@ public struct BCBPTramo: Equatable, Hashable, Sendable {
     public var vuelo: String
     /// Ítem 46 si es un número entre 1 y 366.
     public var diaJuliano: Int?
-    /// La rellena la tarea T5 (fechas); el decodificador la deja en `nil`.
+    /// Mediodía UTC del día de vuelo. Solo la rellena `decodificar(_:referencia:)` o `BCBPFechas.completar`.
     public var fechaDeducida: Date?
+    /// `true` si el año sale de la cercanía a la fecha de referencia; `false` si lo fija la fecha de emisión (ítem 22).
     public var anioDeducido: Bool
     public var cabina: Character
     public var asiento: String?
@@ -53,6 +71,44 @@ public struct BCBPTramo: Equatable, Hashable, Sendable {
     public var franquicia: String?
     public var viaRapida: Character?
     public var usoAerolinea: String?
+
+    public init(
+        indice: Int, localizador: String, origen: String, destino: String, operadora: String,
+        vuelo: String, diaJuliano: Int? = nil, fechaDeducida: Date? = nil, anioDeducido: Bool = false,
+        cabina: Character = " ", asiento: String? = nil, secuencia: String? = nil,
+        estado: Character = " ", comercializadora: String? = nil,
+        aerolineaViajeroFrecuente: String? = nil, viajeroFrecuente: String? = nil,
+        codigoNumericoAerolinea: String? = nil, numeroDocumento: String? = nil,
+        franquicia: String? = nil, viaRapida: Character? = nil, usoAerolinea: String? = nil
+    ) {
+        self.indice = indice
+        self.localizador = localizador
+        self.origen = origen
+        self.destino = destino
+        self.operadora = operadora
+        self.vuelo = vuelo
+        self.diaJuliano = diaJuliano
+        self.fechaDeducida = fechaDeducida
+        self.anioDeducido = anioDeducido
+        self.cabina = cabina
+        self.asiento = asiento
+        self.secuencia = secuencia
+        self.estado = estado
+        self.comercializadora = comercializadora
+        self.aerolineaViajeroFrecuente = aerolineaViajeroFrecuente
+        self.viajeroFrecuente = viajeroFrecuente
+        self.codigoNumericoAerolinea = codigoNumericoAerolinea
+        self.numeroDocumento = numeroDocumento
+        self.franquicia = franquicia
+        self.viaRapida = viaRapida
+        self.usoAerolinea = usoAerolinea
+    }
+
+    /// Número de billete completo (ítems 142 + 143), si están los dos.
+    public var billete: String? {
+        guard let numero = numeroDocumento else { return nil }
+        return (codigoNumericoAerolinea ?? "") + numero
+    }
 }
 
 public struct BCBPSeguridad: Equatable, Hashable, Sendable {
@@ -62,6 +118,12 @@ public struct BCBPSeguridad: Equatable, Hashable, Sendable {
     public var longitudDeclarada: Int?
     /// Ítem 30: lo que haya, aunque sea menos de lo declarado.
     public var datos: String
+
+    public init(tipo: Character? = nil, longitudDeclarada: Int? = nil, datos: String = "") {
+        self.tipo = tipo
+        self.longitudDeclarada = longitudDeclarada
+        self.datos = datos
+    }
 }
 
 public struct BCBPCampo: Equatable, Hashable, Sendable, Identifiable {
@@ -73,7 +135,7 @@ public struct BCBPCampo: Equatable, Hashable, Sendable, Identifiable {
         case parcial
     }
 
-    /// Número de ítem IATA.
+    /// Número de ítem IATA. `0` = datos que este decodificador no conoce (versión más nueva).
     public var item: Int
     /// Tramo (1...4) si el campo se repite por tramo; `nil` si es único.
     public var tramo: Int?
@@ -85,6 +147,20 @@ public struct BCBPCampo: Equatable, Hashable, Sendable, Identifiable {
     public var estado: Estado
     public var riesgo: BCBPRiesgo
     public var seccion: BCBPSeccion
+
+    public init(
+        item: Int, tramo: Int? = nil, rango: Range<Int>, valorBruto: String, valorLimpio: String,
+        estado: Estado, riesgo: BCBPRiesgo, seccion: BCBPSeccion
+    ) {
+        self.item = item
+        self.tramo = tramo
+        self.rango = rango
+        self.valorBruto = valorBruto
+        self.valorLimpio = valorLimpio
+        self.estado = estado
+        self.riesgo = riesgo
+        self.seccion = seccion
+    }
 
     public var id: String { "\(item)@\(rango.lowerBound)" }
 }
