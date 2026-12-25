@@ -34,7 +34,7 @@ jobs:
   # El Mac queda para compilar la app y pasar sus pruebas en el simulador.
   pruebas:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -79,8 +79,9 @@ jobs:
           [ -f "$RUNNER_TEMP/xcodebuild.log" ] && grep -nE "error:|failed|FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -80 || true
           [ -f "$RUNNER_TEMP/xcodebuild.log" ] && tail -60 "$RUNNER_TEMP/xcodebuild.log" || true
 
-      - name: Guardar el resultado de las pruebas si falla
-        if: failure()
+      # Siempre: lleva las capturas de cada pantalla, que es la única forma de verlas sin Mac.
+      - name: Guardar el resultado de las pruebas
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: resultado-pruebas

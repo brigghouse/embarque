@@ -71,6 +71,8 @@ targets:
       - path: CelosiaCompartir
       - path: Compartido
         excludes: ["*.md"]
+      - path: Celosia/Recursos/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: CelosiaKit
         product: CelosiaKit
@@ -82,6 +84,8 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [es, en]
+        # «Guardar en Fotos» también está en la extensión.
+        NSPhotoLibraryAddUsageDescription: Celosía guarda en Fotos la versión tapada de tu tarjeta cuando tú lo pides.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.share-services
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).CompartirViewController

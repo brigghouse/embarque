@@ -1,0 +1,304 @@
+import UIKit
+import XCTest
+
+/// Recorridos completos con las tarjetas ficticias. Cada paso deja una captura en el .xcresult.
+@MainActor
+final class RecorridoUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() async throws { continueAfterFailure = false }
+
+    private func arrancar(
+        _ extra: [String] = [], idioma: String = "es", oscuro: Bool = false, letra: String? = nil
+    ) {
+        XCUIDevice.shared.appearance = oscuro ? .dark : .light
+        app = XCUIApplication()
+        app.launchArguments = [
+            "-pruebasUI", "-AppleLanguages", "(\(idioma))", "-AppleLocale", idioma == "es" ? "es_ES" : "en_GB"
+        ] + extra
+        if let letra { app.launchArguments += ["-UIPreferredContentSizeCategoryName", letra] }
+        app.launch()
+    }
+
+    private func captura(_ nombre: String) {
+        let adjunto = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        adjunto.name = nombre
+        adjunto.lifetime = .keepAlways
+        add(adjunto)
+    }
+
+    private func elemento(_ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+
+    @discardableResult
+    private func esperar(_ id: String, _ segundos: TimeInterval = 40) -> XCUIElement {
+        let hallado = elemento(id)
+        if !hallado.waitForExistence(timeout: segundos) {
+            captura("fallo-\(id)")
+            XCTFail("No aparece \(id)")
+        }
+        return hallado
+    }
+
+    /// Desplaza hasta que se pueda tocar. La zona inferior fija tapa el final de la pantalla.
+    private func tocar(_ id: String) {
+        let destino = esperar(id)
+        for _ in 0..<8 where !destino.isHittable || destino.frame.midY > app.frame.height * 0.72 {
+            app.swipeUp(velocity: .slow)
+        }
+        destino.tap()
+    }
+
+    private func abrirMuestra(_ letra: String) {
+        tocar("muestra.\(letra)")
+        esperar("resultado.ruta", 90)
+    }
+
+    // MARK: Recorrido principal
+
+    func testMuestraZonasQueRevelabaYExportar() {
+        arrancar()
+        esperar("inicio.titulo")
+        captura("01-inicio")
+        abrirMuestra("b")
+        captura("02-resultado")
+        XCTAssertTrue(elemento("medidor").exists)
+
+        tocar("campo.7")
+        esperar("detalle.nombre")
+        captura("03-detalle-media")
+        app.swipeUp()
+        esperar("detalle.consejo")
+        captura("04-detalle-grande")
+        elemento("cerrar").tap()
+
+        for paso in 1...4 {
+            app.swipeUp()
+            captura("05-resultado-\(paso)")
+        }
+
+        elemento("resultado.publicable").tap()
+        esperar("editor.comprobar")
+        captura("06-editor")
+        XCTAssertTrue(elemento("zona.codigo").exists)
+        XCTAssertTrue(elemento("zona.texto.7").exists, "El localizador impreso tiene que estar propuesto")
+
+        elemento("editor.comprobar").tap()
+        let veredicto = esperar("export.veredicto", 90)
+        XCTAssertEqual(veredicto.label, "No queda ningún código legible")
+        sleep(2)
+        captura("07-export-limpio")
+        XCTAssertTrue(elemento("export.compartir").exists)
+        app.swipeUp()
+        captura("08-export-limpio-abajo")
+
+        elemento("export.compartir").tap()
+        sleep(3)
+        captura("09-hoja-compartir")
+    }
+
+    func testSiSeDestapaElCodigoNoDejaCompartirSinConfirmar() {
+        arrancar()
+        abrirMuestra("a")
+        elemento("resultado.publicable").tap()
+        let interruptor = esperar("zona.codigo")
+        interruptor.switches.firstMatch.exists ? interruptor.switches.firstMatch.tap() : interruptor.tap()
+        captura("10-editor-codigo-destapado")
+        elemento("editor.comprobar").tap()
+        XCTAssertEqual(esperar("export.veredicto", 90).label, "Aún se lee un código: tapa esta zona")
+        XCTAssertFalse(elemento("export.compartir").exists)
+        XCTAssertFalse(elemento("export.guardar").exists)
+        captura("11-export-queda-codigo")
+
+        elemento("export.igual").tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10))
+        captura("12-export-confirmar")
+        app.alerts.buttons["Cancelar"].tap()
+        XCTAssertFalse(elemento("export.compartir").exists)
+
+        elemento("export.volver").tap()
+        esperar("editor.comprobar")
+        captura("13-editor-vuelta")
+        elemento("editor.comprobar").tap()
+        sleep(1)
+        let limpio = app.staticTexts["No queda ningún código legible"]
+        XCTAssertTrue(limpio.waitForExistence(timeout: 90))
+        captura("14-export-tras-tapar")
+    }
+
+    func testEditorAnadeMueveQuitaYDeshace() {
+        arrancar()
+        abrirMuestra("c")
+        captura("20-resultado-dos-tramos")
+        elemento("tramo.2").tap()
+        elemento("resultado.publicable").tap()
+        let lienzo = esperar("editor.lienzo")
+        let a = lienzo.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.48))
+        let b = lienzo.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.56))
+        a.press(forDuration: 0.05, thenDragTo: b)
+        XCTAssertTrue(esperar("zona.manual", 10).exists, "Arrastrar tiene que crear una zona")
+        captura("21-editor-zona-nueva")
+        let centro = lienzo.coordinate(withNormalizedOffset: CGVector(dx: 0.32, dy: 0.52))
+        centro.press(forDuration: 0.05, thenDragTo: lienzo.coordinate(withNormalizedOffset: CGVector(dx: 0.32, dy: 0.7)))
+        captura("22-editor-zona-movida")
+        lienzo.pinch(withScale: 2.5, velocity: 2)
+        captura("23-editor-ampliado")
+        tocarQuitar()
+        XCTAssertFalse(elemento("zona.manual").exists)
+        elemento("editor.deshacer").tap()
+        XCTAssertTrue(elemento("zona.manual").waitForExistence(timeout: 5))
+        captura("24-editor-deshecho")
+    }
+
+    private func tocarQuitar() {
+        let quitar = esperar("editor.quitar", 10)
+        if !quitar.isHittable { app.scrollViews.firstMatch.swipeUp() }
+        quitar.tap()
+    }
+
+    // MARK: Otras entradas
+
+    func testPegarElTexto() {
+        arrancar()
+        tocar("inicio.pegar")
+        let campo = esperar("pegar.campo")
+        captura("30-pegar-vacio")
+        campo.tap()
+        campo.typeText("M1CORTO")
+        sleep(1)
+        captura("31-pegar-error-teclado")
+        app.buttons["Hecho"].firstMatch.tap()
+        sleep(1)
+        captura("32-pegar-error")
+        XCTAssertFalse(elemento("pegar.seguir").isEnabled)
+
+        UIPasteboard.general.string = "M1MUESTRA/ANA         ETRZ7K2 MADLPAXX 9041 045Y014C0027 000"
+        app.buttons.matching(NSPredicate(format: "label IN {'Pegar', 'Paste'}")).firstMatch.tap()
+        let seguir = elemento("pegar.seguir")
+        expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: seguir)
+        waitForExpectations(timeout: 10)
+        captura("33-pegar-valido")
+        seguir.tap()
+        XCTAssertEqual(esperar("resultado.ruta").label, "De Madrid a Gran Canaria Island")
+        XCTAssertFalse(elemento("resultado.publicable").exists, "Sin imagen no hay nada que tapar")
+        captura("34-resultado-sin-imagen")
+    }
+
+    func testErroresDeLecturaYTaparAMano() {
+        arrancar(["-importar", "qr-web.png"])
+        esperar("fallo.tapar", 90)
+        captura("40-error-no-es-tarjeta")
+        arrancar(["-importar", "sin-codigo.png"])
+        esperar("fallo.tapar", 90)
+        captura("41-error-sin-codigo")
+        elemento("fallo.tapar").tap()
+        esperar("editor.nueva").tap()
+        captura("42-tapar-a-mano")
+        elemento("editor.comprobar").tap()
+        esperar("export.veredicto", 90)
+        captura("43-export-sin-tarjeta")
+    }
+
+    func testImportarPDF() {
+        arrancar(["-importar", "tarjeta-A.pdf"])
+        esperar("resultado.ruta", 90)
+        captura("44-pdf")
+    }
+
+    // MARK: Bienvenida, historial y ajustes
+
+    func testBienvenidaHistorialYAjustes() {
+        arrancar(["-conBienvenida"])
+        for paso in 1...3 {
+            let seguir = esperar("bienvenida.seguir")
+            sleep(1)
+            captura("50-bienvenida-\(paso)")
+            seguir.tap()
+        }
+        esperar("inicio.historial").tap()
+        sleep(1)
+        captura("51-historial-vacio")
+        esperar("cerrar").tap()
+        abrirMuestra("c")
+        elemento("resultado.guardar").tap()
+        captura("52-guardado")
+        app.navigationBars.buttons.firstMatch.tap()
+        esperar("inicio.historial").tap()
+        esperar("vuelo")
+        sleep(1)
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "vuelo").count, 2)
+        captura("53-historial")
+        esperar("cerrar").tap()
+
+        esperar("inicio.ajustes").tap()
+        esperar("ajustes.borrarDatos")
+        sleep(1)
+        captura("54-ajustes")
+        elemento("ajustes.privacidad").tap()
+        sleep(1)
+        captura("55-privacidad")
+        app.navigationBars.buttons.firstMatch.tap()
+        esperar("ajustes.licencias").tap()
+        sleep(1)
+        captura("56-licencias")
+        app.navigationBars.buttons.firstMatch.tap()
+        esperar("ajustes.borrarDatos").tap()
+        app.alerts.buttons["Borrar todos los datos"].tap()
+        esperar("bienvenida.saltar").tap()
+        esperar("inicio.historial").tap()
+        XCTAssertTrue(app.staticTexts["Aquí no hay nada, y está bien"].waitForExistence(timeout: 10))
+    }
+
+    // MARK: Inglés, oscuro y letra grande
+
+    func testInglesOscuro() {
+        arrancar(idioma: "en", oscuro: true)
+        XCTAssertEqual(esperar("inicio.titulo").label, "What's in your boarding pass?")
+        captura("60-en-inicio")
+        abrirMuestra("d")
+        captura("61-en-resultado")
+        elemento("resultado.publicable").tap()
+        esperar("editor.comprobar")
+        captura("62-en-editor")
+        elemento("editor.comprobar").tap()
+        XCTAssertEqual(esperar("export.veredicto", 90).label, "No readable code is left")
+        sleep(2)
+        captura("63-en-export")
+    }
+
+    func testLetraGrande() {
+        arrancar(letra: "UICTContentSizeCategoryAccessibilityL")
+        esperar("inicio.titulo")
+        captura("70-ax-inicio")
+        abrirMuestra("b")
+        captura("71-ax-resultado")
+        app.swipeUp()
+        captura("72-ax-campos")
+        elemento("resultado.publicable").tap()
+        esperar("editor.comprobar")
+        captura("73-ax-editor")
+        elemento("editor.comprobar").tap()
+        esperar("export.veredicto", 90)
+        sleep(2)
+        captura("74-ax-export")
+    }
+
+    // MARK: Extensión de compartir
+
+    /// Abre la hoja del sistema con una tarjeta ficticia y entra en la extensión de verdad.
+    func testLaExtensionLeeLoCompartido() throws {
+        arrancar(["-compartir", "tarjeta-B.png"])
+        sleep(6)
+        captura("80-hoja-del-sistema")
+        let icono = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == 'Celosía' AND elementType != %d", XCUIElement.ElementType.application.rawValue))
+            .firstMatch
+        guard icono.waitForExistence(timeout: 15) else {
+            throw XCTSkip("La hoja del sistema no enseña la extensión en este simulador")
+        }
+        icono.tap()
+        sleep(12)
+        captura("81-extension")
+    }
+}

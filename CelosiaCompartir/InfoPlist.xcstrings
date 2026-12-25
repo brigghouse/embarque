@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celosía saves the redacted version of your boarding pass to Photos when you ask it to."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celosía guarda en Fotos la versión tapada de tu tarjeta cuando tú lo pides."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
