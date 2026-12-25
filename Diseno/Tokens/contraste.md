@@ -1,0 +1,30 @@
+| Texto o trazo | Fondo | Mínimo | Claro | Oscuro |
+|---|---|---|---|---|
+| `tinta` | `papel` | 4.5 | 16.25 | 14.33 |
+| `tinta` | `mostrador` | 4.5 | 14.11 | 16.06 |
+| `tinta` | `papelHundido` | 4.5 | 12.60 | 12.40 |
+| `tinta2` | `papel` | 4.5 | 8.23 | 8.46 |
+| `tinta2` | `mostrador` | 4.5 | 7.14 | 9.48 |
+| `tinta2` | `papelHundido` | 4.5 | 6.38 | 7.32 |
+| `tinta3` | `papel` | 4.5 | 5.43 | 5.62 |
+| `tinta3` | `mostrador` | 4.5 | 4.71 | 6.30 |
+| `sobreTinta` | `tinta` | 4.5 | 16.25 | 15.15 |
+| `borde` | `papel` | 3 | 3.77 | 3.60 |
+| `borde` | `mostrador` | 3 | 3.27 | 4.04 |
+| `persiana` | `papel` | 4.5 | 7.37 | 9.20 |
+| `persiana` | `mostrador` | 4.5 | 6.40 | 10.32 |
+| `persiana` | `persianaSuave` | 4.5 | 6.35 | 7.48 |
+| `sobrePersiana` | `persiana` | 4.5 | 7.96 | 9.27 |
+| `tinta` | `persianaSuave` | 4.5 | 14.00 | 11.64 |
+| `riesgoAlto` | `papel` | 4.5 | 6.86 | 8.15 |
+| `riesgoAlto` | `mostrador` | 4.5 | 5.96 | 9.13 |
+| `riesgoAlto` | `riesgoAltoSuave` | 4.5 | 5.81 | 7.38 |
+| `tinta` | `riesgoAltoSuave` | 4.5 | 13.75 | 12.97 |
+| `riesgoMedio` | `papel` | 4.5 | 6.41 | 9.61 |
+| `riesgoMedio` | `mostrador` | 4.5 | 5.57 | 10.77 |
+| `riesgoMedio` | `riesgoMedioSuave` | 4.5 | 5.58 | 7.78 |
+| `tinta` | `riesgoMedioSuave` | 4.5 | 14.14 | 11.61 |
+| `riesgoBajo` | `papel` | 4.5 | 6.95 | 8.62 |
+| `riesgoBajo` | `mostrador` | 4.5 | 6.04 | 9.66 |
+| `luz` | `tapado` | 3 | 10.58 | 10.58 |
+| `tapadoTrama` | `tapado` | 1 | 1.39 | 1.39 |

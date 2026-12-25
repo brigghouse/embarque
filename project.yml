@@ -1,0 +1,140 @@
+# Proyecto de Xcode de Celosía. Se genera con `xcodegen generate`; el .xcodeproj no se guarda en git.
+name: Celosia
+
+options:
+  bundleIdPrefix: com.brighouse
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: es
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ZNF83S4FSD
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  CelosiaKit:
+    path: Paquetes/CelosiaKit
+
+targets:
+  Celosia:
+    type: application
+    platform: iOS
+    sources:
+      - path: Celosia
+    dependencies:
+      - package: CelosiaKit
+        product: CelosiaKit
+      - target: CelosiaCompartir
+    info:
+      path: Celosia/Info.plist
+      properties:
+        CFBundleDisplayName: Celosía
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: es
+        CFBundleLocalizations: [es, en]
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # Textos de permiso: la versión inglesa está en Recursos/InfoPlist.xcstrings.
+        # No se pide lectura de la fototeca (PhotosPicker no la necesita).
+        NSCameraUsageDescription: Celosía usa la cámara para leer el código de tu tarjeta de embarque. La imagen no sale de tu iPhone.
+        NSPhotoLibraryAddUsageDescription: Celosía guarda en Fotos la versión tapada de tu tarjeta cuando tú lo pides.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia
+        PRODUCT_NAME: Celosia
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+
+  # Extensión de compartir (P11 del plan). Sin App Group: no comparte contenedor con la app.
+  CelosiaCompartir:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CelosiaCompartir
+    dependencies:
+      - package: CelosiaKit
+        product: CelosiaKit
+    info:
+      path: CelosiaCompartir/Info.plist
+      properties:
+        CFBundleDisplayName: Celosía
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: es
+        CFBundleLocalizations: [es, en]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).CompartirViewController
+          NSExtensionAttributes:
+            # Una imagen o un archivo (PDF) cada vez.
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 1
+              NSExtensionActivationSupportsFileWithMaxCount: 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia.compartir
+        PRODUCT_NAME: CelosiaCompartir
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+
+  CelosiaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CelosiaTests
+    dependencies:
+      - target: Celosia
+    info:
+      path: CelosiaTests/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Celosia.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Celosia
+        BUNDLE_LOADER: $(TEST_HOST)
+
+  CelosiaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CelosiaUITests
+    dependencies:
+      - target: Celosia
+    info:
+      path: CelosiaUITests/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia.uitests
+        TEST_TARGET_NAME: Celosia
+
+schemes:
+  Celosia:
+    build:
+      targets:
+        Celosia: all
+        CelosiaTests: [test]
+        CelosiaUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CelosiaTests
+        - CelosiaUITests
+    archive:
+      config: Release

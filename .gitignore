@@ -1,0 +1,25 @@
+# Proyecto generado por XcodeGen (se regenera con `xcodegen generate`)
+*.xcodeproj
+Celosia/Info.plist
+CelosiaCompartir/Info.plist
+CelosiaTests/Info.plist
+CelosiaUITests/Info.plist
+
+# Xcode y SwiftPM
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcresult
+*.ipa
+*.dSYM
+
+# Python (herramientas)
+__pycache__/
+.venv/
+
+# iphone-lab
+lab-app/
+enlace/
+
+.DS_Store

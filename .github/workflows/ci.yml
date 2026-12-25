@@ -1,0 +1,78 @@
+# Compila Celosía para el simulador y pasa las pruebas. Es el único compilador del equipo: no hay Mac.
+# No firma ni sube nada a Apple.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    # La carpeta del diseñador no lleva código: no gasta un Mac.
+    paths-ignore:
+      - "Diseno/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Versiones
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Pruebas del paquete CelosiaKit
+        run: swift test --package-path Paquetes/CelosiaKit
+
+      - name: Generar el proyecto con XcodeGen
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen --version
+          xcodegen generate --spec project.yml
+
+      - name: Crear el iPhone simulado
+        run: |
+          UDID=$(xcrun simctl create ci "iPhone 13") || {
+            echo "::error::no existe el modelo iPhone 13. Disponibles:"
+            xcrun simctl list devicetypes | grep iPhone
+            exit 1
+          }
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$UDID" -b
+
+      - name: Compilar y probar en el simulador
+        run: |
+          set -o pipefail
+          xcodebuild test -project Celosia.xcodeproj -scheme Celosia \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            -resultBundlePath "$RUNNER_TEMP/Celosia.xcresult" \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES \
+            | tee "$RUNNER_TEMP/xcodebuild.log" | grep -E "^(Test |\s*Executed|.*error:|.*warning: unre|\*\* )" || true
+          grep -q "\*\* TEST SUCCEEDED \*\*" "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Mostrar el final del registro si falla
+        if: failure()
+        run: |
+          [ -f "$RUNNER_TEMP/xcodebuild.log" ] && grep -nE "error:|failed|FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -80 || true
+          [ -f "$RUNNER_TEMP/xcodebuild.log" ] && tail -60 "$RUNNER_TEMP/xcodebuild.log" || true
+
+      - name: Guardar el resultado de las pruebas si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-pruebas
+          path: ${{ runner.temp }}/Celosia.xcresult
+          retention-days: 3
+          if-no-files-found: ignore

@@ -1,0 +1,57 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "compartir.cerrar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        }
+      }
+    },
+    "compartir.pendiente" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading shared boarding passes is not available yet. Open Celosía to check your pass."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer tarjetas compartidas aún no está disponible. Abre Celosía para revisar tu tarjeta."
+          }
+        }
+      }
+    },
+    "compartir.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
