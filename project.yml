@@ -29,6 +29,8 @@ targets:
     platform: iOS
     sources:
       - path: Celosia
+      - path: Compartido
+        excludes: ["*.md"]
     dependencies:
       - package: CelosiaKit
         product: CelosiaKit
@@ -67,6 +69,8 @@ targets:
     platform: iOS
     sources:
       - path: CelosiaCompartir
+      - path: Compartido
+        excludes: ["*.md"]
     dependencies:
       - package: CelosiaKit
         product: CelosiaKit
