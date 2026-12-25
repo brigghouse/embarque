@@ -18,6 +18,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # La lógica del núcleo se prueba en Linux: sin cola y en pocos minutos.
+  nucleo-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pruebas del paquete CelosiaKit
+        run: |
+          swift --version
+          swift test --package-path Paquetes/CelosiaKit
+
+  # El Mac queda para compilar la app y pasar sus pruebas en el simulador.
   pruebas:
     runs-on: macos-26
     timeout-minutes: 40
@@ -30,9 +44,6 @@ jobs:
         run: |
           xcodebuild -version
           swift --version
-
-      - name: Pruebas del paquete CelosiaKit
-        run: swift test --package-path Paquetes/CelosiaKit
 
       - name: Generar el proyecto con XcodeGen
         run: |
