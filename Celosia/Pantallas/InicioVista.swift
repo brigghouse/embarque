@@ -5,11 +5,8 @@ import SwiftUI
 /// `CelosiaKit` (decodifica la muestra A del plan) y que los textos salen en español y en inglés.
 /// El aspecto definitivo lo fija `DISENO.md`; las acciones llegan con la tarea T7.
 struct InicioVista: View {
-    /// Muestra A del plan (persona y reserva inventadas).
-    static let muestraA = "M1MUESTRA/ANA         ETRZ7K2 MADLPAXX 9041 045Y014C0027 000"
-
     private var rutaDeMuestra: String? {
-        guard let tramo = try? BCBPDecodificador.decodificar(Self.muestraA).tramos.first else { return nil }
+        guard let tramo = try? BCBPDecodificador.decodificar(TextoDeMuestra.a).tramos.first else { return nil }
         return "\(tramo.origen) → \(tramo.destino)"
     }
 

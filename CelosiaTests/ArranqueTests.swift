@@ -4,7 +4,7 @@ import XCTest
 final class ArranqueTests: XCTestCase {
     func testLaMuestraDeInicioMideLoQueDiceElPlan() {
         // Los espacios cuentan: un editor que los recorte rompería la muestra.
-        XCTAssertEqual(InicioVista.muestraA.count, 60)
+        XCTAssertEqual(TextoDeMuestra.a.count, 60)
     }
 
     func testLosIdentificadoresDeInicioSonDistintos() {
