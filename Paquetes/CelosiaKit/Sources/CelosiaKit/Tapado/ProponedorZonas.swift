@@ -47,7 +47,7 @@ public enum ProponedorZonas {
 
     static func ampliarTexto(_ caja: CGRect, tamano: CGSize) -> CGRect {
         let ancho = max(tamano.width, 1), alto = max(tamano.height, 1)
-        let margenPixeles = caja.height * alto * margenTexto
+        let margenPixeles = min(caja.height * alto, caja.width * ancho) * margenTexto
         return Geometria.recortar(caja.insetBy(dx: -margenPixeles / ancho, dy: -margenPixeles / alto))
     }
 }

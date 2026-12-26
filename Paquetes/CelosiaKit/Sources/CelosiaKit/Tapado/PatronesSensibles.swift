@@ -48,6 +48,17 @@ enum PatronesSensibles {
     private static let tratamientos: Set<String> = ["MR", "MRS", "MS", "MISS", "MSTR"]
 
     static func buscar(_ textos: [TextoReconocido]) -> [TextoSensible] {
+        // «Debajo del rótulo» depende de cómo esté girado el texto: cada sentido, en su marco.
+        GiroTexto.allCases.flatMap { giro in
+            buscarDerechas(textos.filter { $0.giro == giro }.map { linea in
+                TextoReconocido(
+                    texto: linea.texto, caja: giro.enGirada(linea.caja),
+                    palabras: linea.palabras.map { PalabraReconocida(texto: $0.texto, caja: giro.enGirada($0.caja)) })
+            }).map { TextoSensible(item: $0.item, caja: giro.enOriginal($0.caja)) }
+        }
+    }
+
+    private static func buscarDerechas(_ textos: [TextoReconocido]) -> [TextoSensible] {
         let lineas = textos.map(palabras)
         var hallados: [TextoSensible] = []
         for (indice, linea) in lineas.enumerated() {

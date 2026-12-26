@@ -45,7 +45,11 @@ final class AdversasVisionTests: XCTestCase {
         let publicacion = try Publicador.publicarAhora(analisis.imagen, zonas: analisis.zonas, documento: analisis.documento)
         let v = publicacion.verificacion
         print("ADV \(archivo) \(String(format: "%.1f", tiempo)) s; pasadas: \(LectorCodigos().leerConDetalle(analisis.imagen).estrategia); documento \(analisis.documento != nil)")
-        print("ADV   textos: \(analisis.textos.map(\.texto))")
+        for giro in GiroTexto.allCases {
+            let t = Date()
+            let lineas = DetectorTexto().detectar(analisis.imagen, giro: giro) ?? []
+            print("ADV   \(giro) \(String(format: "%.1f", Date().timeIntervalSince(t))) s: \(lineas.map(\.texto))")
+        }
         print("ADV   queda: códigos \(v.codigos.map(\.carga)), textos \(v.textos.map(\.item)), comprobado \(v.codigoComprobado)/\(v.textoComprobado)")
         var descubiertos: [String] = []
         for (i, c) in verdad.codigos.enumerated() {

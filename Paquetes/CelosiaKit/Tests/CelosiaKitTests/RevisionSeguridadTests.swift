@@ -82,6 +82,26 @@ final class RevisionSeguridadTests: XCTestCase {
         XCTAssertEqual(items([linea("Tel. 928 123 456")]), [])
     }
 
+    func testElGiroVaYVuelve() {
+        let r = CGRect(x: 0.1, y: 0.2, width: 0.3, height: 0.05)
+        for giro in GiroTexto.allCases {
+            let vuelta = giro.enGirada(giro.enOriginal(r))
+            XCTAssertEqual(vuelta.minX, r.minX, accuracy: 1e-9)
+            XCTAssertEqual(vuelta.minY, r.minY, accuracy: 1e-9)
+            XCTAssertEqual(vuelta.width, r.width, accuracy: 1e-9)
+        }
+    }
+
+    /// Rótulo y valor en vertical: el valor está al lado en la imagen, pero debajo al leerlo.
+    func testRotuloYValorEnVertical() {
+        let giro = GiroTexto.haciaAbajo
+        let lineas = [linea("PNR"), linea("QWERTY", y: 0.14)].map { l in
+            TextoReconocido(texto: l.texto, caja: giro.enOriginal(l.caja),
+                            palabras: l.palabras.map { .init(texto: $0.texto, caja: giro.enOriginal($0.caja)) }, giro: giro)
+        }
+        XCTAssertEqual(items(lineas), [7])
+    }
+
     // MARK: Decodificador hostil
 
     func testEntradasHostilesNuncaRompen() {

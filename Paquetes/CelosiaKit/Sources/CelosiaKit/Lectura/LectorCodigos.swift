@@ -1,6 +1,7 @@
 #if canImport(Vision) && canImport(CoreGraphics) && canImport(ImageIO)
 import CoreGraphics
 import Foundation
+import ImageIO
 import Vision
 
 public protocol LectorCodigosProtocolo: Sendable {
@@ -201,18 +202,38 @@ private struct Vista {
     }
 }
 
-/// Reconoce el texto impreso de una imagen, línea a línea y con la caja de cada palabra.
+/// Reconoce el texto impreso de una imagen, línea a línea y con la caja de cada palabra. Mira la imagen
+/// en todos los sentidos: el resguardo de muchas tarjetas lleva el nombre en vertical.
 public struct DetectorTexto: Sendable {
     public init() {}
 
     /// Síncrono y lento: llámalo fuera del hilo principal.
     /// - Returns: `nil` si el reconocimiento no pudo ejecutarse (no es lo mismo que «no hay texto»).
     public func detectar(_ imagen: ImagenTarjeta) -> [TextoReconocido]? {
+        var todas: [TextoReconocido] = []
+        for giro in GiroTexto.allCases {
+            guard let lineas = autoreleasepool(invoking: { detectar(imagen, giro: giro) }) else { return nil }
+            todas += lineas
+        }
+        return todas
+    }
+
+    private static func orientacion(_ giro: GiroTexto) -> CGImagePropertyOrientation {
+        switch giro {
+        case .derecho: .up
+        case .haciaAbajo: .left
+        case .haciaArriba: .right
+        case .invertido: .down
+        case .espejo: .upMirrored
+        }
+    }
+
+    func detectar(_ imagen: ImagenTarjeta, giro: GiroTexto) -> [TextoReconocido]? {
         let peticion = VNRecognizeTextRequest()
         peticion.recognitionLevel = .accurate
         // Sin corrección de idioma: un localizador «K9QF3M» no es una palabra y no debe «arreglarse».
         peticion.usesLanguageCorrection = false
-        let manejador = VNImageRequestHandler(cgImage: imagen.cgImage, orientation: .up, options: [:])
+        let manejador = VNImageRequestHandler(cgImage: imagen.cgImage, orientation: Self.orientacion(giro), options: [:])
         do {
             try manejador.perform([peticion])
         } catch {
@@ -236,7 +257,7 @@ public struct DetectorTexto: Sendable {
                     let rango = comienzo..<indice
                     if let rectangulo = try? candidato.boundingBox(for: rango) {
                         palabras.append(PalabraReconocida(
-                            texto: String(texto[rango]), caja: Self.voltear(rectangulo.boundingBox)
+                            texto: String(texto[rango]), caja: giro.enOriginal(Self.voltear(rectangulo.boundingBox))
                         ))
                     } else {
                         completas = false
@@ -247,7 +268,8 @@ public struct DetectorTexto: Sendable {
                 indice = texto.index(after: indice)
             }
             lineas.append(TextoReconocido(
-                texto: texto, caja: Self.voltear(observacion.boundingBox), palabras: completas ? palabras : []
+                texto: texto, caja: giro.enOriginal(Self.voltear(observacion.boundingBox)),
+                palabras: completas ? palabras : [], giro: giro
             ))
         }
         return lineas
