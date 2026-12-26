@@ -193,7 +193,7 @@ private struct Vista {
             }
             return Vista(nombre: nombre, ancho: Int(ancho), alto: Int(alto), transformacion: t, tamanoOriginal: tamano, negativo: negativo)
         }
-        func margen() -> Vista {
+        func conMargen() -> Vista {
             var vista = con("con margen")
             vista.conTodasLasRevisiones = true
             return vista
@@ -204,7 +204,7 @@ private struct Vista {
             .concatenating(CGAffineTransform(rotationAngle: .pi / 4))
             .concatenating(CGAffineTransform(translationX: lado / 2, y: lado / 2))
         var vistas = [
-            margen(), con("negativo", negativo: true), con("espejo", espejo: true),
+            conMargen(), con("negativo", negativo: true), con("espejo", espejo: true),
             Vista(nombre: "girada 45°", ancho: Int(lado), alto: Int(lado), transformacion: giro, tamanoOriginal: tamano)
         ]
         if mayor >= 1000 { vistas += trozos(de: imagen, partes: 2, lado: ladoDeCopia) }

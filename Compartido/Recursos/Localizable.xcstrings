@@ -1673,13 +1673,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We read the final image again. We don't recognise your name, booking reference, ticket, frequent flyer or bag numbers either. We don't cover route, flight or date."
+            "value": "We read the final image again. We don't recognise your name, booking reference, ticket, frequent flyer or bag numbers either. We don't cover route, flight, date or seat."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hemos releído la imagen final. Tampoco reconocemos tu nombre, el localizador ni los números del billete, de viajero o de maleta. La ruta, el vuelo y la fecha no los tapamos."
+            "value": "Hemos releído la imagen final. Tampoco reconocemos tu nombre, el localizador ni los números del billete, de viajero o de maleta. La ruta, el vuelo, la fecha y el asiento no los tapamos."
           }
         }
       }
