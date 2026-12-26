@@ -81,9 +81,11 @@ final class AdversasVisionTests: XCTestCase {
     func testMemoriaConUnaFotoDe48MP() throws {
         let datos = try foto(ancho: 8064, alto: 6048, tipo: "public.jpeg")
         let antes = Self.huella()
+        let vigia = Vigia { Self.huella() }
+        vigia.start()
         let analisis = try Analizador.analizarAhora(datos: datos, ladoMaximo: 2400)
-        let pico = Self.pico()
-        print("ADV memoria 48 MP: antes \(antes) MB, pico del proceso \(pico) MB, imagen \(analisis.imagen.ancho)x\(analisis.imagen.alto)")
+        let pico = vigia.parar()
+        print("ADV memoria 48 MP: antes \(antes) MB, pico durante el análisis \(pico) MB, imagen \(analisis.imagen.ancho)x\(analisis.imagen.alto)")
         XCTAssertLessThanOrEqual(max(analisis.imagen.ancho, analisis.imagen.alto), 2400)
     }
 
@@ -102,6 +104,22 @@ final class AdversasVisionTests: XCTestCase {
         }
     }
 
+    /// Muestrea la memoria mientras otro hilo trabaja: el pico que da el sistema incluye crear la foto.
+    private final class Vigia: Thread, @unchecked Sendable {
+        private let medir: @Sendable () -> UInt64
+        private let cerrojo = NSLock()
+        private var maximo: UInt64 = 0
+        init(_ medir: @escaping @Sendable () -> UInt64) { self.medir = medir }
+        override func main() {
+            while !isCancelled {
+                let ahora = medir()
+                cerrojo.withLock { maximo = max(maximo, ahora) }
+                usleep(1000)
+            }
+        }
+        func parar() -> UInt64 { cancel(); return cerrojo.withLock { maximo } }
+    }
+
     private static func info() -> task_vm_info_data_t {
         var info = task_vm_info_data_t()
         var cuenta = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
@@ -113,6 +131,5 @@ final class AdversasVisionTests: XCTestCase {
         return info
     }
     private static func huella() -> UInt64 { info().phys_footprint / 1_048_576 }
-    private static func pico() -> Int64 { info().ledger_phys_footprint_peak / 1_048_576 }
 }
 #endif

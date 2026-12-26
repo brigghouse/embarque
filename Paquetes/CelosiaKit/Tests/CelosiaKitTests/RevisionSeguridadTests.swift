@@ -50,6 +50,7 @@ final class RevisionSeguridadTests: XCTestCase {
 
     func testUnFalloDelReconocedorNoEscondeElLocalizador() throws {
         XCTAssertEqual(items([linea("K9QE3M")], try tarjeta("PRUEBA/ANA")), [7])
+        XCTAssertEqual(items([linea("WSXHOP")], try tarjeta("PRUEBA/ANA", "W3XH8P")), [7])
     }
 
     // MARK: Lo impreso que el código no lleva

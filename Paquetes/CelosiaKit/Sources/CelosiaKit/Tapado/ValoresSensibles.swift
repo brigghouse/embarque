@@ -209,7 +209,10 @@ enum BuscadorDeValores {
                 continue
             }
             // Una persona sigue leyendo un localizador aunque el reconocedor falle en un carácter.
-            let fallos = aguja.count >= 10 ? 2 : (aguja.count >= 6 ? 1 : 0)
+            // Con letra pequeña falla en dos («WSXHOP» por «W3XH8P»). En un número solo se admite uno: hay
+            // menos cifras que letras y dos números distintos se parecerían demasiado.
+            let conLetras = valor.item == 7 && valor.texto.utf8.contains { (65...90).contains($0) }
+            let fallos = aguja.count >= 10 || (aguja.count >= 6 && conLetras) ? 2 : (aguja.count >= 6 ? 1 : 0)
             guard corrido.count >= aguja.count else { continue }
             var inicio = 0
             while inicio + aguja.count <= corrido.count {

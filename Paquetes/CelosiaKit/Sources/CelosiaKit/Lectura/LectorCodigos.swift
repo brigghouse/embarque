@@ -224,7 +224,34 @@ public struct DetectorTexto: Sendable {
             guard let lineas = autoreleasepool(invoking: { detectar(imagen, espejo: espejo) }) else { return nil }
             todas += lineas
         }
-        return todas
+        return todas + (autoreleasepool { ampliadas(imagen, todas.filter { $0.giro != .espejo }) } ?? [])
+    }
+
+    /// Alto de línea, en píxeles, por debajo del cual el reconocedor confunde letras que una persona distingue.
+    private static let altoFiable: CGFloat = 28
+
+    /// Segunda lectura de la parte con letra pequeña, ampliada. `nil` si no hace falta.
+    private func ampliadas(_ imagen: ImagenTarjeta, _ lineas: [TextoReconocido]) -> [TextoReconocido]? {
+        let ancho = CGFloat(imagen.ancho), alto = CGFloat(imagen.alto)
+        let pequenas = lineas.filter { min($0.caja.height * alto, $0.caja.width * ancho) < Self.altoFiable }
+        guard let primera = pequenas.first else { return nil }
+        let zona = Geometria.ampliar(pequenas.dropFirst().reduce(primera.caja) { $0.union($1.caja) }, fraccion: 0.15)
+        let recorte = Geometria.enPixeles(zona, ancho: imagen.ancho, alto: imagen.alto)
+        let aumento = min(4, 2400 / max(recorte.width, recorte.height))
+        guard aumento >= 1.3, let trozo = imagen.cgImage.cropping(to: recorte),
+              let contexto = Lienzo.nuevo(ancho: Int(recorte.width * aumento), alto: Int(recorte.height * aumento)) else { return nil }
+        contexto.interpolationQuality = .high
+        contexto.draw(trozo, in: CGRect(x: 0, y: 0, width: contexto.width, height: contexto.height))
+        guard let ampliada = contexto.makeImage() else { return nil }
+        func enOriginal(_ r: CGRect) -> CGRect {
+            CGRect(x: (recorte.minX + r.minX * recorte.width) / ancho, y: (recorte.minY + r.minY * recorte.height) / alto,
+                   width: r.width * recorte.width / ancho, height: r.height * recorte.height / alto)
+        }
+        return detectar(ImagenTarjeta(cgImage: ampliada), espejo: false)?.map { linea in
+            TextoReconocido(
+                texto: linea.texto, caja: enOriginal(linea.caja),
+                palabras: linea.palabras.map { PalabraReconocida(texto: $0.texto, caja: enOriginal($0.caja)) }, giro: linea.giro)
+        }
     }
 
     private static func giro(_ observacion: VNRecognizedTextObservation) -> GiroTexto {
