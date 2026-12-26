@@ -4,7 +4,7 @@ import SwiftUI
 /// Cabecera de una tarjeta leída: ruta, ciudades y, tras el perforado, vuelo, fecha y asiento.
 struct CabeceraTarjeta: View {
     let tramo: BCBPTramo
-    @ScaledMetric(relativeTo: .largeTitle) private var tamanoRuta: CGFloat
+    @ScaledMetric private var tamanoRuta: CGFloat
     @Environment(\.dynamicTypeSize) private var tamano
 
     init(tramo: BCBPTramo, ruta: CGFloat = 56) {
