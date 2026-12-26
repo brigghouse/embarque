@@ -222,6 +222,23 @@
         }
       }
     },
+    "ajustes.limites": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Celosía doesn't detect"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que Celosía no detecta"
+          }
+        }
+      }
+    },
     "ajustes.noAfiliacion": {
       "extractionState": "manual",
       "localizations": {
@@ -269,6 +286,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versión %@"
+          }
+        }
+      }
+    },
+    "ajustes.web": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the web"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la web"
+          }
+        }
+      }
+    },
+    "ajustes.web.codigo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente"
+          }
+        }
+      }
+    },
+    "ajustes.web.pista": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens in your browser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se abre en el navegador"
+          }
+        }
+      }
+    },
+    "ajustes.web.privacidad": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        }
+      }
+    },
+    "ajustes.web.soporte": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soporte"
           }
         }
       }
@@ -1520,13 +1622,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the image before you post it. Celosía covers what it detects and what you mark; something we didn't see may remain."
+            "value": "Check the image before you post it. Something we didn't see may remain, such as another blurred code. We don't look for ID or passport numbers, emails or phone numbers."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revisa la imagen antes de publicarla. Celosía tapa lo que detecta y lo que tú marcas; puede quedar algo que no hemos visto."
+            "value": "Revisa la imagen antes de publicarla. Puede quedar algo que no hemos visto, como otro código borroso. No buscamos DNI, pasaporte, correos ni teléfonos."
           }
         }
       }
@@ -2710,13 +2812,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Celosía reads the standard bar coded boarding pass (BCBP) format defined by IATA. The name is used only to describe it."
+            "value": "Celosía reads the standard bar coded boarding pass (BCBP) format defined by IATA. The names are used only to describe it: IATA hasn't reviewed or endorsed this app, and its document isn't reproduced here."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Celosía lee el formato estándar de tarjetas de embarque con código de barras (BCBP) que define IATA. El nombre se usa solo para describirlo."
+            "value": "Celosía lee el formato estándar de tarjetas de embarque con código de barras (BCBP) que define IATA. Los nombres se usan solo para describirlo: IATA no ha revisado ni avala esta app, y aquí no se reproduce su documento."
           }
         }
       }
@@ -2734,6 +2836,210 @@
           "stringUnit": {
             "state": "translated",
             "value": "Formato de los códigos"
+          }
+        }
+      }
+    },
+    "limites.1.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That our reader, going over the final image, no longer finds any code or the details it looks for. It isn't a guarantee. Zoom in and check the whole image before you share it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que nuestro lector, al releer la imagen final, ya no encuentra códigos ni los datos que busca. No es una garantía. Amplía la imagen y mírala entera antes de compartirla."
+          }
+        }
+      }
+    },
+    "limites.1.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What the green tick means"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué significa el visto verde"
+          }
+        }
+      }
+    },
+    "limites.2.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If there are several codes and one is blurred, cropped or very small, the check may pass while that one is still showing. Another app might read it, so cover it by hand."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si hay varios códigos y uno está borroso, cortado o es muy pequeño, la comprobación puede salir bien aunque ese siga a la vista. Otra app quizá lo lea: tápalo a mano."
+          }
+        }
+      }
+    },
+    "limites.2.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A second code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un segundo código"
+          }
+        }
+      }
+    },
+    "limites.3.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We look for the name held in the code. We may miss a different name with no label beside it, or a very short part of yours: “ANA” when the code says “ANAMARIA”."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscamos el nombre que lleva el código. Se nos puede escapar otro nombre sin rótulo al lado, o una parte muy corta del tuyo: «ANA» si el código dice «ANAMARIA»."
+          }
+        }
+      }
+    },
+    "limites.3.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other names"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros nombres"
+          }
+        }
+      }
+    },
+    "limites.4.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We don't look for ID or passport numbers, email addresses or phone numbers. If they appear in the photo, cover them yourself."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No buscamos números de DNI o pasaporte, correos ni teléfonos. Si aparecen en la foto, tápalos tú."
+          }
+        }
+      }
+    },
+    "limites.4.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID and contact details"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documentos y contacto"
+          }
+        }
+      }
+    },
+    "limites.5.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We don't cover them for you: they tell where you are and when. If you'd rather not say, add an area over them."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No los tapamos solos: dicen dónde estás y cuándo. Si no quieres contarlo, añade una zona encima."
+          }
+        }
+      }
+    },
+    "limites.5.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Route, flight, date and seat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta, vuelo, fecha y asiento"
+          }
+        }
+      }
+    },
+    "limites.6.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celosía doesn't create, copy or change boarding passes, doesn't add them to Wallet and can't be used to board. Use it with your own passes or ones you're allowed to share."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celosía no crea, copia ni modifica tarjetas de embarque, no las añade a Wallet y no sirve para embarcar. Úsala con tarjetas tuyas o que tengas permiso para compartir."
+          }
+        }
+      }
+    },
+    "limites.6.titulo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What it is not for"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para qué no sirve"
           }
         }
       }
@@ -2965,13 +3271,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Celosía doesn't connect to the internet. It reads the code, explains it and covers the image right here. There's no account, no ads and no usage statistics."
+            "value": "Celosía doesn't connect to the internet. It reads the code, explains it and covers the image right here. There's no account, no ads and no usage statistics. Links in Settings open in your browser, only if you tap them."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Celosía no se conecta a internet. Lee el código, lo explica y tapa la imagen aquí mismo. No hay cuenta, anuncios ni estadísticas de uso."
+            "value": "Celosía no se conecta a internet. Lee el código, lo explica y tapa la imagen aquí mismo. No hay cuenta, anuncios ni estadísticas de uso. Los enlaces de Ajustes se abren en el navegador, solo si los tocas."
           }
         }
       }

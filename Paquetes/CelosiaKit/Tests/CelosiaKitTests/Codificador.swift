@@ -1,15 +1,18 @@
+@testable import CelosiaKit
+
 /// Construye la cadena BCBP «M» de un documento. Calcula él mismo los tamaños (ítems 6, 10, 17 y
 /// 29) a partir de los campos presentes; de cada campo solo usa `item` y `valorBruto`, nunca `rango`.
-/// Sirve para pruebas de ida y vuelta y para generar muestras; la interfaz no lo expone.
-public enum BCBPCodificador {
+/// Solo para pruebas de ida y vuelta. Vive aquí, y no en el paquete, para que la app publicada no lleve código
+/// que construya tarjetas de embarque.
+enum BCBPCodificador {
     private static let unicos = Set(BCBPCampos.unicos.map(\.item))
     private static let repetidos = Set(BCBPCampos.repetidos.map(\.item))
 
-    public static func codificar(_ documento: BCBPDocumento) -> String {
+    static func codificar(_ documento: BCBPDocumento) -> String {
         codificar(campos: documento.campos)
     }
 
-    public static func codificar(campos: [BCBPCampo]) -> String {
+    static func codificar(campos: [BCBPCampo]) -> String {
         var salida = ""
         for (indice, campo) in campos.enumerated() {
             guard campo.estado != .parcial else {

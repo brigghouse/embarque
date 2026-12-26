@@ -8,6 +8,7 @@ on:
     # La carpeta del diseñador no lleva código: no gasta un Mac.
     paths-ignore:
       - "Diseno/**"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:

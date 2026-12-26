@@ -1,0 +1,57 @@
+name: release
+# Compila la configuración que va a la App Store, sin firmar ni subir nada.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compilar:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Los argumentos de prueba solo se leen en Debug
+        run: python3 .github/comprobar_argumentos.py Celosia CelosiaCompartir Compartido Paquetes/CelosiaKit/Sources
+      - name: Generar el proyecto
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate --spec project.yml
+      - name: Compilar en Release para iPhone
+        run: |
+          set -o pipefail
+          xcodebuild build -project Celosia.xcodeproj -scheme Celosia -configuration Release \
+            -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO \
+            MARKETING_VERSION=9.8.7 CURRENT_PROJECT_VERSION=65 \
+            > "$RUNNER_TEMP/release.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/release.log" | sort -u | head -40; tail -20 "$RUNNER_TEMP/release.log"; exit 1; }
+          grep -E "warning:" "$RUNNER_TEMP/release.log" | sort -u | head -20 || true
+          APP=$(find ~/Library/Developer/Xcode/DerivedData -path '*Release-iphoneos/Celosia.app' -type d | head -1)
+          test -n "$APP"; du -sh "$APP"
+          echo "APP=$APP" >> "$GITHUB_ENV"
+      # Lo mismo que exige testflight.yml, sin firmar ni subir: la extensión va dentro, con su
+      # identificador y con la versión que se pasa por línea de órdenes, y las dos llevan su manifiesto.
+      - name: Comprobar la app y la extensión
+        run: |
+          leer() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Info.plist"; }
+          exigir() { if [ "$2" != "$3" ]; then echo "::error::$1: «$2», se esperaba «$3»"; exit 1; fi; echo "$1: $2"; }
+          exigir "Extensiones" "$(ls "$APP/PlugIns" | xargs)" "CelosiaCompartir.appex"
+          EXT="$APP/PlugIns/CelosiaCompartir.appex"
+          exigir "Identificador de la app" "$(leer "$APP" CFBundleIdentifier)" com.brighouse.celosia
+          exigir "Identificador de la extensión" "$(leer "$EXT" CFBundleIdentifier)" com.brighouse.celosia.compartir
+          exigir "Cifrado" "$(leer "$APP" ITSAppUsesNonExemptEncryption)" false
+          exigir "Tipo de la extensión" "$(leer "$EXT" CFBundlePackageType)" 'XPC!'
+          for P in "$APP" "$EXT"; do
+            exigir "Versión" "$(leer "$P" CFBundleShortVersionString)" 9.8.7
+            exigir "Compilación" "$(leer "$P" CFBundleVersion)" 65
+            leer "$P" NSPhotoLibraryAddUsageDescription
+            exigir "Rastreo" "$(plutil -extract NSPrivacyTracking raw "$P/PrivacyInfo.xcprivacy")" false
+            plutil -extract NSPrivacyAccessedAPITypes xml1 -o - "$P/PrivacyInfo.xcprivacy" | grep -q CA92.1
+          done
+          leer "$APP" CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName

@@ -17,7 +17,9 @@ describir el formato.
 
 - No consulta la reserva ni el estado del vuelo: no usa la red.
 - No sirve para embarcar ni añade tarjetas a Wallet.
-- No promete anonimato: tapa lo que detecta y lo que tú marcas.
+- No crea, copia ni modifica tarjetas de embarque.
+- No promete anonimato: tapa lo que detecta y lo que tú marcas. Se le puede escapar un segundo código borroso
+  o un nombre distinto del que lleva el código, y no busca DNI, pasaportes, correos ni teléfonos.
 
 ## Estructura
 
@@ -31,6 +33,9 @@ describir el formato.
 | `CelosiaTests/`, `CelosiaUITests/` | Pruebas unitarias de la app y pruebas de interfaz |
 | `Diseno/` | Material del diseño |
 | `.github/workflows/ci.yml` | Compila para el simulador y pasa las pruebas en `macos-26` |
+| `.github/workflows/release.yml` | Compila en Release sin firmar y comprueba argumentos de prueba, extensión y privacidad |
+| `.github/workflows/capturas.yml` | Capturas de la ficha, a mano |
+| `docs/` | Política de privacidad y soporte (GitHub Pages) |
 | `.github/workflows/iphone-lab.yml` | Abre la app en un iPhone simulado para verla desde el navegador |
 
 Identificadores: `com.brighouse.celosia` (app) y `com.brighouse.celosia.compartir` (extensión).
@@ -54,7 +59,7 @@ Las tarjetas de muestra y los vectores de las pruebas son inventados, salvo los 
 públicos de la *BCBP Implementation Guide* de IATA, que solo se usan en las pruebas.
 
 Las ciudades de los aeropuertos (`Compartido/Recursos/aeropuertos.json`) salen de
-[OurAirports](https://ourairports.com/data/), dominio público, con `herramientas/generar_aeropuertos.py`.
+[OurAirports](https://ourairports.com/data/), dominio público, y de Wikidata, CC0, con `herramientas/generar_aeropuertos.py`.
 
 ## Licencia
 

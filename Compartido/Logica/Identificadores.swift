@@ -42,6 +42,7 @@ enum Identificadores {
 
     static let historialBorrarTodo = "historial.borrarTodo"
     static let ajustesBorrarDatos = "ajustes.borrarDatos"
+    static let ajustesLimites = "ajustes.limites"
     static let ajustesPrivacidad = "ajustes.privacidad"
     static let ajustesLicencias = "ajustes.licencias"
 }

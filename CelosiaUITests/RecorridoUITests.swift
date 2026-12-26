@@ -278,7 +278,11 @@ final class RecorridoUITests: XCTestCase {
         esperar("ajustes.borrarDatos")
         sleep(1)
         captura("54-ajustes")
-        elemento("ajustes.privacidad").tap()
+        elemento("ajustes.limites").tap()
+        sleep(1)
+        captura("54-limites")
+        app.navigationBars.buttons.firstMatch.tap()
+        esperar("ajustes.privacidad").tap()
         sleep(1)
         captura("55-privacidad")
         app.navigationBars.buttons.firstMatch.tap()
@@ -286,6 +290,11 @@ final class RecorridoUITests: XCTestCase {
         sleep(1)
         captura("56-licencias")
         app.navigationBars.buttons.firstMatch.tap()
+        sleep(1)
+        app.swipeUp()
+        XCTAssertTrue(esperar("ajustes.web.privacidad").isHittable, "La política tiene que abrirse desde la app")
+        captura("57-ajustes-web")
+        app.swipeDown()
         esperar("ajustes.borrarDatos").tap()
         app.alerts.buttons["Borrar todos los datos"].tap()
         esperar("bienvenida.saltar").tap()
@@ -325,6 +334,47 @@ final class RecorridoUITests: XCTestCase {
         esperar("export.veredicto", 90)
         sleep(2)
         captura("74-ax-export")
+    }
+
+    // MARK: Capturas de la tienda
+
+    /// Solo desde `capturas.yml`: en la integración continua no aportan nada y ocupan un Mac.
+    private func soloParaLaTienda() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["CAPTURAS_TIENDA"] == "1", "Solo para la ficha")
+    }
+
+    func testTiendaEspanol() throws {
+        try soloParaLaTienda()
+        capturasDeTienda("tienda-es", idioma: "es")
+    }
+
+    func testTiendaIngles() throws {
+        try soloParaLaTienda()
+        capturasDeTienda("tienda-en", idioma: "en")
+    }
+
+    private func capturasDeTienda(_ prefijo: String, idioma: String) {
+        arrancar(idioma: idioma)
+        esperar("inicio.titulo")
+        sleep(1)
+        captura(prefijo + "-5-inicio")
+        abrirMuestra("b")
+        sleep(1)
+        captura(prefijo + "-1-resultado")
+        tocar("campo.7")
+        esperar("detalle.nombre")
+        app.swipeUp()
+        sleep(1)
+        captura(prefijo + "-2-detalle")
+        elemento("cerrar").tap()
+        esperar("resultado.publicable").tap()
+        esperar("editor.comprobar")
+        sleep(1)
+        captura(prefijo + "-3-editor")
+        elemento("editor.comprobar").tap()
+        XCTAssertTrue(esperar("export.compartir", 120).exists)
+        sleep(2)
+        captura(prefijo + "-4-comprobacion")
     }
 
     // MARK: Extensión de compartir
