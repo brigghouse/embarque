@@ -49,16 +49,24 @@ jobs:
           for PAR in "grande:$GRANDE:1320x2868" "medio:$MEDIO:1206x2622"; do
             IFS=: read -r NOMBRE UDID MEDIDA <<< "$PAR"
             xcrun simctl bootstatus "$UDID" -b
-            # Recién creado, el simulador se atasca a veces en el primer recorrido: por eso el reintento de abajo.
             xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
-            xcodebuild test-without-building -project Celosia.xcodeproj -scheme Celosia \
-              -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO \
-              -retry-tests-on-failure -test-iterations 2 \
-              -only-testing:CelosiaUITests/RecorridoUITests/testTiendaEspanol -only-testing:CelosiaUITests/RecorridoUITests/testTiendaIngles \
-              -resultBundlePath "$RUNNER_TEMP/$NOMBRE.xcresult" > "$RUNNER_TEMP/$NOMBRE.log" 2>&1 \
-              || { grep -E "error:|Test Case" "$RUNNER_TEMP/$NOMBRE.log" | tail -30; exit 1; }
+            # Un simulador recién creado tarda en abrir la app la primera vez y las pruebas se cansan antes:
+            # se abre una vez a mano y, si aun así falla, se repite.
+            xcrun simctl install "$UDID" "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Celosia.app"
+            xcrun simctl launch "$UDID" com.brighouse.celosia || true
+            sleep 60
+            xcrun simctl terminate "$UDID" com.brighouse.celosia || true
+            for INTENTO in 1 2; do
+              RESULTADO="$RUNNER_TEMP/$NOMBRE-$INTENTO.xcresult"
+              xcodebuild test-without-building -project Celosia.xcodeproj -scheme Celosia \
+                -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO \
+                -only-testing:CelosiaUITests/RecorridoUITests/testTiendaEspanol -only-testing:CelosiaUITests/RecorridoUITests/testTiendaIngles \
+                -resultBundlePath "$RESULTADO" > "$RUNNER_TEMP/$NOMBRE.log" 2>&1 && break
+              grep -E "error:|Test Case" "$RUNNER_TEMP/$NOMBRE.log" | tail -30
+              if [ "$INTENTO" = 2 ]; then exit 1; fi
+            done
             xcrun simctl shutdown "$UDID"
-            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$NOMBRE.xcresult" --output-path "$RUNNER_TEMP/$NOMBRE"
+            xcrun xcresulttool export attachments --path "$RESULTADO" --output-path "$RUNNER_TEMP/$NOMBRE"
             python3 - "$RUNNER_TEMP/$NOMBRE" "$RUNNER_TEMP/tienda/$MEDIDA" "$MEDIDA" <<'PY'
           import json, os, re, subprocess, sys
           origen, destino, medida = sys.argv[1:]
