@@ -105,8 +105,8 @@ final class RevisionSeguridadTests: XCTestCase {
 
     func testLetraPequena() {
         let imagen = CGSize(width: 3000, height: 4000)
-        XCTAssertTrue([linea("A", alto: 0.003), linea("B", alto: 0.004), linea("C", alto: 0.01)].letraPequena(en: imagen))
-        XCTAssertFalse([linea("A", alto: 0.003), linea("B", alto: 0.01), linea("C", alto: 0.01)].letraPequena(en: imagen))
+        XCTAssertTrue([linea("A", alto: 0.003), linea("B", alto: 0.003), linea("C", alto: 0.004), linea("D", alto: 0.005)].letraPequena(en: imagen))
+        XCTAssertFalse([linea("A", alto: 0.003), linea("B", alto: 0.004), linea("C", alto: 0.01), linea("D", alto: 0.01)].letraPequena(en: imagen))
         XCTAssertFalse([TextoReconocido]().letraPequena(en: imagen))
     }
 

@@ -93,7 +93,8 @@ public extension [TextoReconocido] {
                 ? linea.caja.height * tamano.height : linea.caja.width * tamano.width
         }.sorted()
         guard !altos.isEmpty else { return false }
-        return altos[altos.count / 2] < 18
+        // El cuarto superior: los valores van en letra mayor que sus rótulos, y son los que importan.
+        return altos[altos.count * 3 / 4] < 24
     }
 }
 
