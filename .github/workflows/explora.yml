@@ -1,0 +1,12 @@
+name: explora
+on: { push: { branches: [revision] } }
+permissions: { contents: read }
+concurrency: { group: explora, cancel-in-progress: true }
+jobs:
+  vision:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: swift test --package-path Paquetes/CelosiaKit --filter AdversasVisionTests 2>&1 | grep -E "ADV|error|Executed|warning: var" 

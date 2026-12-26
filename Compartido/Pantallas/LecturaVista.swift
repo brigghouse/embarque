@@ -15,9 +15,7 @@ final class Lectura {
         do {
             guard let contenido = try await datos() else { throw ErrorImportacion.ilegible }
             let resultado = try await Task.detached(priority: .userInitiated) {
-                var imagen = try ImagenTarjeta(datos: contenido)
-                if let ladoMaximo { imagen = Self.reducida(imagen, ladoMaximo: ladoMaximo) }
-                return Analizador.analizar(imagen)
+                try Analizador.analizarAhora(datos: contenido, ladoMaximo: ladoMaximo ?? ImagenTarjeta.ladoMaximo)
             }.value
             analisis = resultado
             fallo = resultado.problema.map { FalloLectura($0) }
@@ -26,22 +24,6 @@ final class Lectura {
         } catch {
             fallo = .ilegible
         }
-    }
-
-    nonisolated static func reducida(_ imagen: ImagenTarjeta, ladoMaximo: Int) -> ImagenTarjeta {
-        let mayor = max(imagen.ancho, imagen.alto)
-        guard mayor > ladoMaximo, let espacio = CGColorSpace(name: CGColorSpace.sRGB) else { return imagen }
-        let escala = Double(ladoMaximo) / Double(mayor)
-        let ancho = max(1, Int(Double(imagen.ancho) * escala)), alto = max(1, Int(Double(imagen.alto) * escala))
-        guard let contexto = CGContext(
-            data: nil, width: ancho, height: alto, bitsPerComponent: 8, bytesPerRow: 0, space: espacio,
-            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue
-        ) else { return imagen }
-        contexto.interpolationQuality = .high
-        contexto.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
-        contexto.fill(CGRect(x: 0, y: 0, width: ancho, height: alto))
-        contexto.draw(imagen.cgImage, in: CGRect(x: 0, y: 0, width: ancho, height: alto))
-        return contexto.makeImage().map { ImagenTarjeta(cgImage: $0) } ?? imagen
     }
 }
 

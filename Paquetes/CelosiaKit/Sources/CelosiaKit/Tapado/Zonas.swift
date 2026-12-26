@@ -5,6 +5,8 @@ import Foundation
 
 public enum Simbologia: String, Sendable, CaseIterable, Codable {
     case pdf417, aztec, qr, dataMatrix
+    /// Código de barras de una dimensión: etiquetas de equipaje, billetes, tarjetas de socio.
+    case lineal
 }
 
 /// Un código leído en una imagen.

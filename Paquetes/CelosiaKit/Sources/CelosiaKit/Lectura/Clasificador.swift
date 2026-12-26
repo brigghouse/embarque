@@ -60,6 +60,9 @@ public extension BCBPError {
         case .tamanoNoHexadecimal(let posicion):
             TextoBilingue(es: "En la posición \(posicion + 1) debería haber un tamaño y hay otra cosa.",
                           en: "Position \(posicion + 1) should hold a size, but holds something else.")
+        case .demasiadoLargo:
+            TextoBilingue(es: "Es demasiado texto para una tarjeta de embarque.",
+                          en: "That is too much text for a boarding pass.")
         case .tamanoExcedeTexto(let posicion):
             TextoBilingue(es: "El tamaño de la posición \(posicion + 1) anuncia más datos de los que hay: el código está cortado.",
                           en: "The size at position \(posicion + 1) announces more data than there is: the code is cut off.")

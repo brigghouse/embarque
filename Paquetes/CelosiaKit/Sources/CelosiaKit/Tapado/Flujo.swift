@@ -18,6 +18,8 @@ public struct AnalisisTarjeta: Sendable {
     public let textoDisponible: Bool
     /// Propuesta de zonas: los códigos y los textos sensibles.
     public let zonas: [ZonaTapada]
+    /// Página analizada y total, si venía de un PDF de varias. Las demás páginas no se exportan.
+    public var pagina: (numero: Int, total: Int)?
 }
 
 /// Abrir → leer → decodificar → proponer zonas. Sin red y sin escribir en disco.
@@ -51,8 +53,34 @@ public enum Analizador {
     /// - Throws: `ErrorImportacion` si el archivo no se puede abrir.
     public static func analizar(datos: Data, referencia: Date = Date()) async throws -> AnalisisTarjeta {
         try await Task.detached(priority: .userInitiated) {
-            analizar(try ImagenTarjeta(datos: datos), referencia: referencia)
+            try analizarAhora(datos: datos, referencia: referencia)
         }.value
+    }
+
+    /// Páginas de un PDF en las que se busca la tarjeta.
+    static let paginasMaximas = 12
+
+    /// Síncrono. En un PDF de varias páginas elige la primera que lleve una tarjeta de embarque.
+    /// - Throws: `ErrorImportacion`.
+    public static func analizarAhora(
+        datos: Data, ladoMaximo: Int = ImagenTarjeta.ladoMaximo, referencia: Date = Date()
+    ) throws -> AnalisisTarjeta {
+        let total = ClasificadorLectura.esPDF(datos) ? ImportadorPDF.paginas(datos) : 1
+        guard total > 1 else {
+            return analizar(try ImagenTarjeta(datos: datos, ladoMaximo: ladoMaximo), referencia: referencia)
+        }
+        var elegida = 1
+        for numero in 1...min(total, paginasMaximas) {
+            let esLaTarjeta = autoreleasepool {
+                guard let imagen = try? ImportadorPDF.pagina(numero, de: datos, ladoMaximo: ladoMaximo) else { return false }
+                return LectorCodigos(exhaustivo: false).leer(imagen).contains { BCBPDecodificador.esTarjeta($0.carga) }
+            }
+            if esLaTarjeta { elegida = numero; break }
+        }
+        var analisis = analizar(
+            try ImportadorPDF.pagina(elegida, de: datos, ladoMaximo: ladoMaximo), referencia: referencia)
+        analisis.pagina = (elegida, total)
+        return analisis
     }
 }
 
@@ -133,12 +161,20 @@ public enum Publicador {
         FileManager.default.temporaryDirectory.appendingPathComponent("CelosiaExportacion", isDirectory: true)
     }
 
+    private static var opcionesDeEscritura: Data.WritingOptions {
+        #if os(iOS)
+        [.atomic, .completeFileProtectionUnlessOpen]
+        #else
+        [.atomic]
+        #endif
+    }
+
     /// Escribe el archivo en `tmp` para la hoja de compartir. El nombre no lleva ningún dato de la tarjeta.
     public static func escribirTemporal(_ publicacion: Publicacion) throws -> URL {
         let carpeta = carpetaTemporal.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
         let url = carpeta.appendingPathComponent("tarjeta-tapada." + publicacion.formato.extensionDeArchivo)
-        try publicacion.datos.write(to: url, options: [.atomic])
+        try publicacion.datos.write(to: url, options: opcionesDeEscritura)
         return url
     }
 

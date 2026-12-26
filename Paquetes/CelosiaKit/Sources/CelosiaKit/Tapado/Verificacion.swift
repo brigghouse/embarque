@@ -61,15 +61,10 @@ public enum EvaluadorVerificacion {
         metadatos: [String] = [], textoComprobado: Bool = true, codigoComprobado: Bool = true
     ) -> ResultadoVerificacion {
         var legibles: [ResultadoVerificacion.TextoLegible] = []
-        if let documento {
-            let valores = ValoresSensibles.de(documento)
-            for linea in textos {
-                for coincidencia in BuscadorDeValores.buscar(valores, en: linea) {
-                    let caja = ProponedorZonas.ampliarTexto(coincidencia.caja, tamano: tamano)
-                    if !legibles.contains(where: { Geometria.fraccion(de: caja, dentroDe: $0.caja) > 0.5 }) {
-                        legibles.append(.init(item: coincidencia.valor.item, caja: caja))
-                    }
-                }
+        for hallado in BuscadorDeTextos.buscar(textos, documento: documento) {
+            let caja = ProponedorZonas.ampliarTexto(hallado.caja, tamano: tamano)
+            if !legibles.contains(where: { Geometria.fraccion(de: caja, dentroDe: $0.caja) > 0.5 }) {
+                legibles.append(.init(item: hallado.item, caja: caja))
             }
         }
         return ResultadoVerificacion(

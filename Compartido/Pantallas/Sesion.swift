@@ -77,6 +77,7 @@ enum ValidacionPegado: Equatable {
         case .demasiadoCorto(let longitud): Texto.t("error.pegar.corto", longitud)
         case .formatoNoM(let caracter): Texto.t("error.pegar.formato", String(caracter))
         case .tramosInvalidos: Texto.t("error.pegar.tramos")
+        case .demasiadoLargo: error.mensaje.texto()
         case .tamanoNoHexadecimal(let posicion), .tamanoExcedeTexto(let posicion): Texto.t("error.pegar.tamano", posicion + 1)
         }
     }

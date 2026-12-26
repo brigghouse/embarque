@@ -200,4 +200,6 @@ public enum BCBPError: Error, Equatable, Hashable, Sendable {
     case tramosInvalidos
     case tamanoNoHexadecimal(posicion: Int)
     case tamanoExcedeTexto(posicion: Int)
+    /// Mucho más texto del que cabe en una tarjeta: no se intenta leer.
+    case demasiadoLargo
 }

@@ -12,6 +12,6 @@ let package = Package(
     ],
     targets: [
         .target(name: "CelosiaKit"),
-        .testTarget(name: "CelosiaKitTests", dependencies: ["CelosiaKit"])
+        .testTarget(name: "CelosiaKitTests", dependencies: ["CelosiaKit"], resources: [.copy("Adversas")])
     ]
 )
