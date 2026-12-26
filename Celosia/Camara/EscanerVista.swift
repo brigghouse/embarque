@@ -27,6 +27,7 @@ struct EscanerVista: View {
     @State private var linterna = false
     /// La última carga leída: hace falta verla dos veces, para no quedarse con un fotograma movido.
     @State private var anterior: String?
+    @State private var entregada = false
 
     private enum Estado { case preparando, mirando, leida, sinPermiso, fallo }
 
@@ -216,17 +217,17 @@ struct EscanerVista: View {
     /// VisionKit da la foto aparte. Si tarda o falla, se sigue solo con lo leído.
     private func terminar(_ documento: BCBPDocumento, foto: @escaping @MainActor () async -> ImagenTarjeta?) {
         estado = .leida
-        var entregada = false
-        func entregar(_ imagen: ImagenTarjeta?) {
-            guard !entregada else { return }
-            entregada = true
-            leida(CapturaTarjeta(documento: documento, imagen: imagen))
-        }
-        Task { entregar(await foto()) }
+        Task { entregar(documento, await foto()) }
         Task {
             try? await Task.sleep(for: .seconds(3))
-            entregar(nil)
+            entregar(documento, nil)
         }
+    }
+
+    private func entregar(_ documento: BCBPDocumento, _ imagen: ImagenTarjeta?) {
+        guard !entregada else { return }
+        entregada = true
+        leida(CapturaTarjeta(documento: documento, imagen: imagen))
     }
 
     // MARK: Linterna
