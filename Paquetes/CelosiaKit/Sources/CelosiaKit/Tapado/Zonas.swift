@@ -87,14 +87,21 @@ public extension [TextoReconocido] {
     /// `true` si la letra es tan pequeña que el reconocedor se salta líneas que una persona sí lee. Con ella,
     /// no encontrar un dato en la imagen final no demuestra nada. Se mira en la imagen **sin tapar**: en la
     /// tapada quedan sobre todo los rótulos, que siempre son pequeños.
+    ///
+    /// Se mide el ancho por letra: en fotos grandes Vision da cajas mucho más altas que la letra (41 px para 16).
     func letraPequena(en tamano: CGSize) -> Bool {
-        let altos = filter { $0.giro != .espejo }.map { linea in
-            linea.giro == .derecho || linea.giro == .invertido
-                ? linea.caja.height * tamano.height : linea.caja.width * tamano.width
-        }.sorted()
-        guard !altos.isEmpty else { return false }
+        let anchos = anchosDeLetra(en: tamano)
         // El cuarto superior: los valores van en letra mayor que sus rótulos, y son los que importan.
-        return altos[altos.count * 3 / 4] < 24
+        return !anchos.isEmpty && anchos[anchos.count * 3 / 4] < 14
+    }
+
+    /// Píxeles por letra de cada línea, de menor a mayor.
+    internal func anchosDeLetra(en tamano: CGSize) -> [CGFloat] {
+        filter { $0.giro != .espejo && !$0.texto.isEmpty }.map { linea in
+            let largo = linea.giro == .derecho || linea.giro == .invertido
+                ? linea.caja.width * tamano.width : linea.caja.height * tamano.height
+            return largo / CGFloat(linea.texto.count)
+        }.sorted()
     }
 }
 

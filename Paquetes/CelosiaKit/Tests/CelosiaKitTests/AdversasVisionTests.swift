@@ -46,9 +46,7 @@ final class AdversasVisionTests: XCTestCase {
         let v = publicacion.verificacion
         print("ADV \(archivo) \(String(format: "%.1f", tiempo)) s; pasadas: \(LectorCodigos().leerConDetalle(analisis.imagen, aFondo: true).estrategia); documento \(analisis.documento != nil)")
         print("ADV   textos: \(analisis.textos.map { "\($0.texto) [\($0.giro)]" })")
-        let altos = analisis.textos.filter { $0.giro != .espejo }
-            .map { Int(min($0.caja.height * analisis.imagen.tamano.height, $0.caja.width * analisis.imagen.tamano.width)) }.sorted()
-        print("ADV   altos: \(altos)")
+        print("ADV   ancho de letra: \(analisis.textos.anchosDeLetra(en: analisis.imagen.tamano).map { Int($0) })")
         print("ADV   queda: códigos \(v.codigos.map(\.carga)), textos \(v.textos.map(\.item)), comprobado \(v.codigoComprobado)/\(v.textoComprobado)")
         var descubiertos: [String] = []
         for (i, c) in verdad.codigos.enumerated() {

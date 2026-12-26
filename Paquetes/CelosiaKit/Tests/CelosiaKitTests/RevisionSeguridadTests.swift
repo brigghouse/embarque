@@ -104,10 +104,11 @@ final class RevisionSeguridadTests: XCTestCase {
     }
 
     func testLetraPequena() {
-        let imagen = CGSize(width: 3000, height: 4000)
-        XCTAssertTrue([linea("A", alto: 0.003), linea("B", alto: 0.003), linea("C", alto: 0.004), linea("D", alto: 0.005)].letraPequena(en: imagen))
-        XCTAssertFalse([linea("A", alto: 0.003), linea("B", alto: 0.004), linea("C", alto: 0.01), linea("D", alto: 0.01)].letraPequena(en: imagen))
-        XCTAssertFalse([TextoReconocido]().letraPequena(en: imagen))
+        // `linea` da 0,015 de ancho por letra: 9 px en una imagen de 600 y 45 en una de 3000.
+        let lineas = ["PASSENGER", "MULLER", "SEAT", "23A"].map { linea($0) }
+        XCTAssertTrue(lineas.letraPequena(en: CGSize(width: 600, height: 800)))
+        XCTAssertFalse(lineas.letraPequena(en: CGSize(width: 3000, height: 4000)))
+        XCTAssertFalse([TextoReconocido]().letraPequena(en: CGSize(width: 600, height: 800)))
     }
 
     // MARK: Decodificador hostil
