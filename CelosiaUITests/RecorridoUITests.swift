@@ -356,12 +356,20 @@ final class RecorridoUITests: XCTestCase {
     private func capturasDeTienda(_ prefijo: String, idioma: String) {
         arrancar(idioma: idioma)
         esperar("inicio.titulo")
+        // Inicio no se usa: en el simulador avisa de que no hay cámara.
+        esperar("inicio.ajustes").tap()
+        esperar("ajustes.limites").tap()
+        sleep(2)
+        captura(prefijo + "-5-limites")
+        app.navigationBars.buttons.firstMatch.tap()
+        esperar("cerrar").tap()
         sleep(1)
-        captura(prefijo + "-5-inicio")
         abrirMuestra("b")
         sleep(1)
         captura(prefijo + "-1-resultado")
         tocar("campo.7")
+        // Recién arrancado, el simulador grande pierde a veces el primer toque.
+        if !elemento("detalle.nombre").waitForExistence(timeout: 15) { elemento("campo.7").tap() }
         esperar("detalle.nombre")
         app.swipeUp()
         sleep(1)
