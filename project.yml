@@ -55,6 +55,7 @@ targets:
         NSPhotoLibraryAddUsageDescription: Celosía guarda en Fotos la versión tapada de tu tarjeta cuando tú lo pides.
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia
         PRODUCT_NAME: Celosia
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -96,6 +97,7 @@ targets:
               NSExtensionActivationSupportsFileWithMaxCount: 1
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia.compartir
         PRODUCT_NAME: CelosiaCompartir
         APPLICATION_EXTENSION_API_ONLY: YES
@@ -112,6 +114,7 @@ targets:
       path: CelosiaTests/Info.plist
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia.tests
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/Celosia.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Celosia
         BUNDLE_LOADER: $(TEST_HOST)
@@ -127,6 +130,7 @@ targets:
       path: CelosiaUITests/Info.plist
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.celosia.uitests
         TEST_TARGET_NAME: Celosia
 
