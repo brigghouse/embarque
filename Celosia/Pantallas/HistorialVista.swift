@@ -59,7 +59,7 @@ struct HistorialVista: View {
                     Text(totales).font(Tema.Letra.nota).foregroundStyle(Tema.Tinte.tinta2)
                 }
                 .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
+                .listRowInsets(EdgeInsets(top: 0, leading: Tema.Hueco.m, bottom: 0, trailing: Tema.Hueco.m))
                 .listRowSeparator(.hidden)
             }
             ForEach(grupos) { grupo in
@@ -81,7 +81,7 @@ struct HistorialVista: View {
                 BotonTexto(titulo: Texto.t("historial.borrarTodo"), destructivo: true) { confirmando = true }
                     .accessibilityIdentifier(Identificadores.historialBorrarTodo)
                     .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                    .listRowInsets(EdgeInsets(top: 0, leading: Tema.Hueco.m, bottom: 0, trailing: Tema.Hueco.m))
             }
         }
         .listStyle(.insetGrouped)

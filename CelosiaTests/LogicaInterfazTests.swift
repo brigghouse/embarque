@@ -135,6 +135,19 @@ final class LogicaInterfazTests: XCTestCase {
         XCTAssertFalse(trabajo.puedeDeshacer)
     }
 
+    @MainActor
+    func testVolverATaparReactivaLaZonaEnVezDeDuplicarla() throws {
+        let codigo = ZonaTapada(rect: CGRect(x: 0.1, y: 0.1, width: 0.5, height: 0.5), origen: .codigo, activa: false)
+        let trabajo = try trabajo([codigo])
+        trabajo.taparPendientes([
+            ZonaTapada(rect: CGRect(x: 0.2, y: 0.2, width: 0.2, height: 0.2), origen: .codigo),
+            ZonaTapada(rect: CGRect(x: 0.8, y: 0.8, width: 0.1, height: 0.1), origen: .texto(item: 7))
+        ])
+        XCTAssertEqual(trabajo.zonas.count, 2)
+        XCTAssertTrue(trabajo.zonas.allSatisfy(\.activa))
+        XCTAssertEqual(trabajo.seleccion, codigo.id)
+    }
+
     // MARK: Pegar
 
     func testValidarElTextoPegado() {

@@ -7,6 +7,7 @@ struct ResultadoVista: View {
 
     @Environment(Historial.self) private var historial
     @AppStorage(Ajustes.guardarAutomatico) private var guardarAutomatico = false
+    @Environment(\.dynamicTypeSize) private var tamano
     @State private var tramoElegido = 0
     @State private var detalle: BCBPCampo?
     @State private var brutoVisible = false
@@ -51,6 +52,9 @@ struct ResultadoVista: View {
                     if brutoVisible {
                         TextoBruto(texto: documento.textoBruto)
                     }
+                    if tamano.isAccessibilitySize {
+                        botonGuardar.padding(.top, Tema.Hueco.m)
+                    }
                 }
                 .padding(.horizontal, Tema.Hueco.l)
             }
@@ -86,13 +90,18 @@ struct ResultadoVista: View {
             } else {
                 Aviso(tipo: .informacion, texto: Texto.t("resultado.publicable.sinImagen"))
             }
-            BotonSecundario(
-                titulo: Texto.t(sesion.guardada ? "resultado.guardado" : "resultado.guardar"),
-                icono: sesion.guardada ? "checkmark" : nil
-            ) { guardar() }
-            .disabled(sesion.guardada)
-            .accessibilityIdentifier(Identificadores.resultadoGuardar)
+            // Con letra muy grande, dos botones fijos se comerían media pantalla.
+            if !tamano.isAccessibilitySize { botonGuardar }
         }
+    }
+
+    private var botonGuardar: some View {
+        BotonSecundario(
+            titulo: Texto.t(sesion.guardada ? "resultado.guardado" : "resultado.guardar"),
+            icono: sesion.guardada ? "checkmark" : nil
+        ) { guardar() }
+        .disabled(sesion.guardada)
+        .accessibilityIdentifier(Identificadores.resultadoGuardar)
     }
 
     private func guardar() {

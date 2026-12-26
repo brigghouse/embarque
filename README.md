@@ -6,8 +6,9 @@ a crear una versión tapada antes de publicar la foto.
 
 Gratis, sin cuentas, sin analítica y sin conexión a internet. Español e inglés.
 
-> **Estado: esqueleto.** La app arranca y muestra la pantalla de inicio. El núcleo ya decodifica
-> el formato BCBP; todavía no hay escáner, explicación de campos ni editor.
+> **Estado: MVP completo, en pruebas.** Lee la tarjeta (cámara, foto, archivo, texto o muestra),
+> explica cada campo, tapa la imagen, la vuelve a leer antes de dejar compartirla y guarda un
+> historial opcional. El escáner con cámara no se ha probado aún en un iPhone real.
 
 Celosía no está afiliada a IATA ni a ninguna aerolínea. «IATA» y «BCBP» se usan solo para
 describir el formato.
@@ -23,9 +24,10 @@ describir el formato.
 | Ruta | Qué es |
 |---|---|
 | `project.yml` | Proyecto de XcodeGen. El `.xcodeproj` se genera y no se guarda en git |
-| `Celosia/` | App SwiftUI (iOS 17, solo iPhone). `Recursos/` lleva los textos (`Localizable.xcstrings`, `InfoPlist.xcstrings`), los recursos gráficos y `PrivacyInfo.xcprivacy` |
-| `CelosiaCompartir/` | Extensión de compartir (esqueleto) |
-| `Paquetes/CelosiaKit/` | Paquete Swift local con el núcleo (decodificador BCBP) y sus pruebas |
+| `Celosia/` | App SwiftUI (iOS 17, solo iPhone). `Recursos/` lleva las muestras, los recursos gráficos, `InfoPlist.xcstrings` y `PrivacyInfo.xcprivacy` |
+| `CelosiaCompartir/` | Extensión de compartir: resumen, editor y exportación sin salir de la otra app |
+| `Compartido/` | Tema, componentes, textos y pantallas que usan la app y la extensión |
+| `Paquetes/CelosiaKit/` | Paquete Swift local con el núcleo (BCBP, lectura con Vision, tapado, verificador, historial) y sus pruebas |
 | `CelosiaTests/`, `CelosiaUITests/` | Pruebas unitarias de la app y pruebas de interfaz |
 | `Diseno/` | Material del diseño |
 | `.github/workflows/ci.yml` | Compila para el simulador y pasa las pruebas en `macos-26` |
@@ -50,6 +52,9 @@ Sin Mac: cada push a `main` lanza el flujo `ci` en GitHub Actions.
 
 Las tarjetas de muestra y los vectores de las pruebas son inventados, salvo los dos ejemplos
 públicos de la *BCBP Implementation Guide* de IATA, que solo se usan en las pruebas.
+
+Las ciudades de los aeropuertos (`Compartido/Recursos/aeropuertos.json`) salen de
+[OurAirports](https://ourairports.com/data/), dominio público, con `herramientas/generar_aeropuertos.py`.
 
 ## Licencia
 

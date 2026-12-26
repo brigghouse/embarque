@@ -17,7 +17,9 @@ struct CelosiaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RaizVista().environment(historial)
+            RaizVista()
+                .environment(historial)
+                .preferredColorScheme(Lanzamiento.oscuro ? .dark : nil)
         }
     }
 }

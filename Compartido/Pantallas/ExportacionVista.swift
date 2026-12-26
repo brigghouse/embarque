@@ -55,7 +55,9 @@ struct ExportacionVista: View {
         self.lista = lista
         self.trabajo = trabajo
         self.alTerminar = alTerminar
-        _verificacion = State(initialValue: lista.publicacion.verificacion)
+        _verificacion = State(initialValue: Lanzamiento.comprobacionFallida
+            ? ResultadoVerificacion(textoComprobado: false, codigoComprobado: false)
+            : lista.publicacion.verificacion)
     }
 
     private var veredicto: Veredicto { Veredicto(verificacion, hayDocumento: trabajo.documento != nil) }

@@ -11,11 +11,11 @@ final class RecorridoUITests: XCTestCase {
     private func arrancar(
         _ extra: [String] = [], idioma: String = "es", oscuro: Bool = false, letra: String? = nil
     ) {
-        XCUIDevice.shared.appearance = oscuro ? .dark : .light
         app = XCUIApplication()
         app.launchArguments = [
             "-pruebasUI", "-AppleLanguages", "(\(idioma))", "-AppleLocale", idioma == "es" ? "es_ES" : "en_GB"
         ] + extra
+        if oscuro { app.launchArguments.append("-oscuro") }
         if let letra { app.launchArguments += ["-UIPreferredContentSizeCategoryName", letra] }
         app.launch()
     }
@@ -93,9 +93,35 @@ final class RecorridoUITests: XCTestCase {
         app.swipeUp()
         captura("08-export-limpio-abajo")
 
+        elemento("export.guardar").tap()
+        let permitir = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons
+            .matching(NSPredicate(format: "label IN {'Allow', 'Permitir', 'OK'}")).firstMatch
+        if permitir.waitForExistence(timeout: 10) {
+            captura("09-permiso-fotos")
+            permitir.tap()
+        }
+        XCTAssertTrue(app.buttons["Guardada en Fotos"].waitForExistence(timeout: 15))
+        captura("09-guardada")
+
         elemento("export.compartir").tap()
         sleep(3)
         captura("09-hoja-compartir")
+    }
+
+    /// Si el lector no pudo mirar la imagen, no puede parecer «limpio» ni dejar compartir.
+    func testSinComprobarNoSePareceALimpio() {
+        arrancar(["-comprobacionFallida"])
+        abrirMuestra("a")
+        elemento("resultado.publicable").tap()
+        esperar("editor.comprobar").tap()
+        XCTAssertEqual(esperar("export.veredicto", 90).label, "No hemos podido comprobar la imagen")
+        XCTAssertFalse(elemento("export.compartir").exists)
+        XCTAssertFalse(elemento("export.guardar").exists)
+        sleep(1)
+        captura("15-export-sin-comprobar")
+        elemento("export.repetir").tap()
+        XCTAssertTrue(app.staticTexts["No queda ningún código legible"].waitForExistence(timeout: 90))
+        XCTAssertTrue(elemento("export.compartir").waitForExistence(timeout: 5))
     }
 
     func testSiSeDestapaElCodigoNoDejaCompartirSinConfirmar() {
@@ -180,7 +206,7 @@ final class RecorridoUITests: XCTestCase {
         waitForExpectations(timeout: 10)
         captura("33-pegar-valido")
         seguir.tap()
-        XCTAssertEqual(esperar("resultado.ruta").label, "De Madrid a Gran Canaria Island")
+        XCTAssertEqual(esperar("resultado.ruta").label, "De Madrid a Gran Canaria")
         XCTAssertFalse(elemento("resultado.publicable").exists, "Sin imagen no hay nada que tapar")
         captura("34-resultado-sin-imagen")
     }
@@ -300,5 +326,16 @@ final class RecorridoUITests: XCTestCase {
         icono.tap()
         sleep(12)
         captura("81-extension")
+        let publicable = app.buttons["Crear versión publicable"].firstMatch
+        guard publicable.exists else { return XCTFail("La extensión no ha leído la tarjeta") }
+        publicable.tap()
+        sleep(3)
+        captura("82-extension-editor")
+        app.buttons["Comprobar y exportar"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["No queda ningún código legible"].waitForExistence(timeout: 90))
+        sleep(1)
+        captura("83-extension-export")
+        app.buttons["Hecho"].firstMatch.tap()
+        XCTAssertFalse(app.staticTexts["No queda ningún código legible"].waitForExistence(timeout: 3))
     }
 }

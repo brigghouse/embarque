@@ -80,12 +80,26 @@ final class TrabajoTapado: Identifiable, Hashable {
         if seleccion == id { seleccion = nil }
     }
 
-    /// Añade lo que el verificador todavía lee en la imagen final, ya activado y seleccionado.
+    /// Tapa lo que el verificador todavía lee en la imagen final: reactiva la zona que ya hubiera en
+    /// ese sitio o añade una nueva, y la deja seleccionada.
     func taparPendientes(_ pendientes: [ZonaTapada]) {
         guard !pendientes.isEmpty else { return }
         marcarCambio()
-        zonas.append(contentsOf: pendientes)
-        seleccion = pendientes.first?.id
+        var primera: UUID?
+        for pendiente in pendientes {
+            let centro = CGPoint(x: pendiente.rect.midX, y: pendiente.rect.midY)
+            if let indice = zonas.firstIndex(where: {
+                !$0.activa && $0.origen == pendiente.origen && $0.rect.contains(centro)
+            }) {
+                zonas[indice].activa = true
+                zonas[indice].rect = zonas[indice].rect.union(pendiente.rect)
+                primera = primera ?? zonas[indice].id
+            } else {
+                zonas.append(pendiente)
+                primera = primera ?? pendiente.id
+            }
+        }
+        seleccion = primera
     }
 
     func nombre(_ zona: ZonaTapada) -> String {
@@ -122,6 +136,7 @@ struct EditorVista: View {
     @State private var publicacion: PublicacionLista?
     @State private var foco: UUID?
     @State private var altoBandeja: CGFloat = 220
+    @Environment(\.dynamicTypeSize) private var tamano
     @State private var altoAlEmpezar: CGFloat?
 
     var body: some View {
@@ -133,6 +148,8 @@ struct EditorVista: View {
                 .overlay(alignment: .top) {
                     if ayudaVisible {
                         Aviso(tipo: .informacion, texto: Texto.t("editor.ayuda"))
+                            // Va encima de la imagen: con la letra más grande la taparía entera.
+                            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                             .padding(Tema.Hueco.s)
                             .allowsHitTesting(false)
                     }
@@ -199,7 +216,7 @@ struct EditorVista: View {
     // MARK: Bandeja «Qué se tapa»
 
     private func bandeja(maximo: CGFloat) -> some View {
-        let alto = min(max(altoBandeja, 150), max(maximo, 150))
+        let alto = min(max(tamano.isAccessibilitySize ? altoBandeja + 60 : altoBandeja, 150), max(maximo, 150))
         return VStack(spacing: 0) {
             Capsule()
                 .fill(Estilo.borde)
