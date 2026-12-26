@@ -17,6 +17,11 @@ public struct LectorCodigos: LectorCodigosProtocolo {
     /// Con `false` hace solo la primera pasada.
     public var exhaustivo: Bool
 
+    /// Lado mayor de las copias que se hacen para mirar mejor. Una extensión de compartir tiene unos
+    /// 120 MB en total y cada pasada de Vision gasta varias veces lo que ocupa la copia.
+    var ladoDeCopia = Self.ladoDeCopiaHabitual
+    static let ladoDeCopiaHabitual: CGFloat = Bundle.main.bundlePath.hasSuffix(".appex") ? 1500 : 2400
+
     public init(exhaustivo: Bool = true) {
         self.exhaustivo = exhaustivo
     }
@@ -53,15 +58,16 @@ public struct LectorCodigos: LectorCodigosProtocolo {
             if aporta { nombres.append(nombre) }
         }
 
-        guard let directas = detectar(imagen.cgImage, revision: nil, vista: nil) else {
+        guard let directas = autoreleasepool(invoking: { detectar(imagen.cgImage, revision: nil, vista: nil) }) else {
             return ([], "ninguna", false)
         }
         sumar(directas, "directa")
         guard exhaustivo else { return (halladas, nombres.first ?? "ninguna", true) }
 
         let predeterminada = VNDetectBarcodesRequest.defaultRevision
-        for revision in VNDetectBarcodesRequest.supportedRevisions where revision != predeterminada {
-            sumar(detectar(imagen.cgImage, revision: revision, vista: nil) ?? [], "revisión \(revision)")
+        let anteriores = VNDetectBarcodesRequest.supportedRevisions.filter { $0 != predeterminada }
+        for revision in anteriores {
+            sumar(autoreleasepool { detectar(imagen.cgImage, revision: revision, vista: nil) } ?? [], "revisión \(revision)")
         }
         var ejecutado = true
         func mirar(_ vista: Vista) {
@@ -72,11 +78,17 @@ public struct LectorCodigos: LectorCodigosProtocolo {
                 }
                 // Un código sin contenido en una copia retocada suele ser ruido; en la original, no.
                 sumar(vistas.filter { !$0.carga.isEmpty }, vista.nombre)
+                // Las versiones anteriores del lector aciertan con códigos torcidos que la actual no ve.
+                guard vista.conTodasLasRevisiones else { return }
+                for revision in anteriores {
+                    let mas = detectar(copia, revision: revision, vista: vista) ?? []
+                    sumar(mas.filter { !$0.carga.isEmpty }, "\(vista.nombre), revisión \(revision)")
+                }
             }
         }
-        Vista.todas(para: imagen).forEach(mirar)
+        Vista.todas(para: imagen, lado: ladoDeCopia).forEach(mirar)
         if aFondo, halladas.isEmpty, max(imagen.ancho, imagen.alto) >= 2000 {
-            for vista in Vista.trozos(de: imagen, partes: 4) where halladas.isEmpty { mirar(vista) }
+            for vista in Vista.trozos(de: imagen, partes: 4, lado: ladoDeCopia) where halladas.isEmpty { mirar(vista) }
         }
         return (halladas, nombres.isEmpty ? "ninguna" : nombres.joined(separator: " + "), ejecutado)
     }
@@ -102,8 +114,8 @@ public struct LectorCodigos: LectorCodigosProtocolo {
     private func detectar(_ imagen: CGImage, revision: Int?, vista: Vista?) -> [LecturaCodigo]? {
         let peticion = VNDetectBarcodesRequest()
         if let revision { peticion.revision = revision }
-        // Cada revisión conoce unas simbologías: pedir otra es un error.
-        if let admitidas = try? peticion.supportedSymbologies() {
+        // Las revisiones anteriores solo buscan los cuatro códigos de las tarjetas.
+        if revision == nil, let admitidas = try? peticion.supportedSymbologies() {
             peticion.symbologies = admitidas.filter { Self.simbologias[$0] != nil }
         } else {
             peticion.symbologies = [.pdf417, .aztec, .qr, .dataMatrix]
@@ -140,6 +152,7 @@ private struct Vista {
     let transformacion: CGAffineTransform
     let tamanoOriginal: CGSize
     var negativo = false
+    var conTodasLasRevisiones = false
 
     func enOriginal(_ punto: CGPoint) -> CGPoint {
         let p = punto.applying(transformacion.inverted())
@@ -165,11 +178,11 @@ private struct Vista {
         return contexto.makeImage()
     }
 
-    static func todas(para imagen: ImagenTarjeta) -> [Vista] {
+    static func todas(para imagen: ImagenTarjeta, lado ladoDeCopia: CGFloat) -> [Vista] {
         let w = CGFloat(imagen.ancho), h = CGFloat(imagen.alto), mayor = max(w, h)
         let tamano = CGSize(width: w, height: h)
-        // Las pequeñas se amplían al doble; las grandes no pasan de 2400 px de lado por la memoria.
-        let escala = mayor < 1500 ? 2 : min(1, 2400 / mayor)
+        // Las pequeñas se amplían al doble; las grandes se reducen por la memoria.
+        let escala = mayor < 1500 ? 2 : min(1, ladoDeCopia / mayor)
         let margen = max(32, (mayor * escala * 0.1).rounded())
         func con(_ nombre: String, espejo: Bool = false, negativo: Bool = false) -> Vista {
             let ancho = w * escala + 2 * margen, alto = h * escala + 2 * margen
@@ -180,23 +193,28 @@ private struct Vista {
             }
             return Vista(nombre: nombre, ancho: Int(ancho), alto: Int(alto), transformacion: t, tamanoOriginal: tamano, negativo: negativo)
         }
+        func margen() -> Vista {
+            var vista = con("con margen")
+            vista.conTodasLasRevisiones = true
+            return vista
+        }
         let lado = (w + h) * escala / 2.0.squareRoot()
         let giro = CGAffineTransform(translationX: -w / 2, y: -h / 2)
             .concatenating(CGAffineTransform(scaleX: escala, y: escala))
             .concatenating(CGAffineTransform(rotationAngle: .pi / 4))
             .concatenating(CGAffineTransform(translationX: lado / 2, y: lado / 2))
         var vistas = [
-            con("con margen"), con("negativo", negativo: true), con("espejo", espejo: true),
+            margen(), con("negativo", negativo: true), con("espejo", espejo: true),
             Vista(nombre: "girada 45°", ancho: Int(lado), alto: Int(lado), transformacion: giro, tamanoOriginal: tamano)
         ]
-        if mayor >= 1000 { vistas += trozos(de: imagen, partes: 2) }
+        if mayor >= 1000 { vistas += trozos(de: imagen, partes: 2, lado: ladoDeCopia) }
         return vistas
     }
 
     /// Trozos de 1/`partes` de cada lado, solapados a la mitad y ampliados.
-    static func trozos(de imagen: ImagenTarjeta, partes: Int) -> [Vista] {
+    static func trozos(de imagen: ImagenTarjeta, partes: Int, lado: CGFloat) -> [Vista] {
         let w = CGFloat(imagen.ancho) / CGFloat(partes), h = CGFloat(imagen.alto) / CGFloat(partes)
-        let aumento = min(3, 2400 / max(w, h))
+        let aumento = min(3, lado / max(w, h))
         let pasos = 0...(2 * partes - 2)
         return pasos.flatMap { fila in
             pasos.map { columna in
@@ -237,7 +255,7 @@ public struct DetectorTexto: Sendable {
         guard let primera = pequenas.first else { return nil }
         let zona = Geometria.ampliar(pequenas.dropFirst().reduce(primera.caja) { $0.union($1.caja) }, fraccion: 0.15)
         let recorte = Geometria.enPixeles(zona, ancho: imagen.ancho, alto: imagen.alto)
-        let aumento = min(4, 2400 / max(recorte.width, recorte.height))
+        let aumento = min(4, LectorCodigos.ladoDeCopiaHabitual / max(recorte.width, recorte.height))
         guard aumento >= 1.3, let trozo = imagen.cgImage.cropping(to: recorte),
               let contexto = Lienzo.nuevo(ancho: Int(recorte.width * aumento), alto: Int(recorte.height * aumento)) else { return nil }
         contexto.interpolationQuality = .high

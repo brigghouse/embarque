@@ -88,13 +88,16 @@ final class AdversasVisionTests: XCTestCase {
             print("ADV memoria \(nombre): de \(antes) a un pico de \(vigia.parar()) MB, queda en \(Self.huella())")
             return resultado
         }
-        let imagen = try medir("abrir 48 MP") { try ImagenTarjeta(datos: datos, ladoMaximo: 2400) }
+        let imagen = try medir("abrir 48 MP") { try ImagenTarjeta(datos: datos, ladoMaximo: 2016) }
         _ = medir("código, una pasada") { LectorCodigos(exhaustivo: false).leer(imagen) }
-        _ = medir("código, todas") { LectorCodigos().leer(imagen) }
+        var lector = LectorCodigos()
+        lector.ladoDeCopia = 1500
+        _ = medir("código, todas, como en la extensión") { lector.leer(imagen) }
         _ = medir("texto") { DetectorTexto().detectar(imagen, espejo: false) }
         _ = medir("texto, segunda vez") { DetectorTexto().detectar(imagen, espejo: false) }
-        let analisis = try medir("todo") { try Analizador.analizarAhora(datos: datos, ladoMaximo: 2400) }
-        XCTAssertLessThanOrEqual(max(analisis.imagen.ancho, analisis.imagen.alto), 2400)
+        _ = medir("código, todas, como en la app") { LectorCodigos().leer(imagen) }
+        let analisis = try medir("todo") { try Analizador.analizarAhora(datos: datos, ladoMaximo: 2016) }
+        XCTAssertLessThanOrEqual(max(analisis.imagen.ancho, analisis.imagen.alto), 2016)
     }
 
     private func foto(ancho: Int, alto: Int, tipo: String) throws -> Data {

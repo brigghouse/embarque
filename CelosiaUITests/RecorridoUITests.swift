@@ -341,10 +341,10 @@ final class RecorridoUITests: XCTestCase {
             throw XCTSkip("La hoja del sistema no enseña la extensión en este simulador")
         }
         icono.tap()
-        sleep(12)
-        captura("81-extension")
         let publicable = app.buttons["Crear versión publicable"].firstMatch
-        guard publicable.exists else { return XCTFail("La extensión no ha leído la tarjeta") }
+        let leida = publicable.waitForExistence(timeout: 90)
+        captura("81-extension")
+        guard leida else { return XCTFail("La extensión no ha leído la tarjeta") }
         publicable.tap()
         sleep(3)
         captura("82-extension-editor")

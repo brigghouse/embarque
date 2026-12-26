@@ -5,8 +5,9 @@ import UIKit
 /// P11 · Extensión de compartir: recibe una imagen o un PDF, enseña lo que lleva y deja taparlo.
 /// No guarda nada en el historial ni comparte contenedor con la app.
 final class CompartirViewController: UIViewController {
-    /// Las extensiones tienen poca memoria: la imagen se reduce antes de analizarla.
-    private static let ladoMaximo = 2400
+    /// Las extensiones tienen poca memoria: la imagen se reduce al abrirla. Con 2016 (la cuarta parte de
+    /// una foto de 48 MP) el descodificador de JPEG no llega a crear la imagen grande.
+    private static let ladoMaximo = 2016
 
     private let lectura = Lectura()
 

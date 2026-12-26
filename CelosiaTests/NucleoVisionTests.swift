@@ -128,6 +128,7 @@ final class NucleoVisionTests: XCTestCase {
     }
 
     func testLaFotoGiradaTapaElCodigo() throws {
+        print("VISION girada: \(LectorCodigos().leerConDetalle(try imagen("tarjeta-B-girada.jpg")).estrategia)")
         let analisis = Analizador.analizar(try imagen("tarjeta-B-girada.jpg"))
         XCTAssertEqual(analisis.documento?.textoBruto, try muestra("tarjeta-B-girada.jpg").cadena)
         let publicacion = try Publicador.publicarAhora(
