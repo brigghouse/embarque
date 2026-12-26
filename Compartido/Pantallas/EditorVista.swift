@@ -308,6 +308,7 @@ struct EditorVista: View {
                             SelloRiesgo(riesgo: riesgo, soloRombos: true)
                         }
                     }
+                    .padding(.vertical, Tema.Hueco.xs)
                     .frame(minHeight: 52)
                     .contentShape(Rectangle())
                 }

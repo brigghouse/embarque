@@ -1622,13 +1622,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black diamond: no longer readable. The rest, such as route or date, may still show on the pass."
+            "value": "Solid diamond with no colour: no longer readable. The rest, such as route or date, may still show on the pass."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rombo negro: ya no se lee. Los demás, como la ruta o la fecha, pueden seguir a la vista en el papel."
+            "value": "Rombo relleno y sin color: ya no se lee. Los demás, como la ruta o la fecha, pueden seguir a la vista en el papel."
           }
         }
       }
