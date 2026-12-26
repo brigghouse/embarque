@@ -1,0 +1,36 @@
+name: sonda-camara
+on: { push: { branches: [sonda-camara] } }
+permissions: { contents: read }
+jobs:
+  sonda:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Compilar
+        run: |
+          mkdir Sonda.app && cp sonda/Info.plist Sonda.app/
+          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator sonda/Sonda.swift -o Sonda.app/Sonda
+          codesign -s - --force Sonda.app
+      - name: Probar
+        run: |
+          mkdir -p salida; B=com.brighouse.sonda
+          U=$(xcrun simctl create lab "iPhone 13"); xcrun simctl bootstatus "$U" -b >/dev/null
+          xcrun simctl install "$U" Sonda.app; xcrun simctl privacy "$U" grant camera "$B"
+          npm i -g serve-sim@0.1.50 >/dev/null
+          serve-sim camera --help > salida/ayuda.txt 2>&1 || true
+          serve-sim camera "$B" -d "$U" --file "$PWD/sonda/escenas/mesa-vacia.jpg" 2>&1 | tee salida/camara.txt
+          sleep 12; xcrun simctl io "$U" screenshot salida/00-mesa.png
+          D=$(xcrun simctl get_app_container "$U" "$B" data)
+          for f in sonda/escenas/embarque-*; do
+            n=$(basename "$f"); echo "== $n" | tee -a "$D/Documents/sonda.txt"
+            serve-sim camera switch "$PWD/$f" -d "$U" 2>&1 | tee -a salida/camara.txt
+            sleep 7; xcrun simctl io "$U" screenshot "salida/$n.png"
+          done
+          cat "$D/Documents/sonda.txt" | tee salida/sonda.txt
+          serve-sim camera status -d "$U" | tee -a salida/camara.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sonda, path: salida, retention-days: 3 }
