@@ -105,19 +105,27 @@ struct ExportacionVista: View {
                 prepararArchivo()
             }
         } message: {
-            Text(Texto.t(veredicto == .sinComprobar ? "export.sinComprobar.confirmar" : "export.exportarIgual.confirmar"))
+            Text(Texto.t(textoConfirmar))
         }
     }
 
     // MARK: Veredicto
 
+    private var textoConfirmar: String {
+        switch veredicto {
+        case .sinComprobar: "export.sinComprobar.confirmar"
+        case .limpioSoloCodigos: "export.soloCodigos.confirmar"
+        default: "export.exportarIgual.confirmar"
+        }
+    }
+
     private var textos: (titulo: String, cuerpo: String?) {
         switch veredicto {
         case .limpio: (Texto.t("export.limpio"), Texto.t("export.limpio.cuerpo"))
-        case .limpioSoloCodigos: (Texto.t("export.limpio"), Texto.t("export.soloCodigos.cuerpo"))
+        case .limpioSoloCodigos: (Texto.t("export.soloCodigos"), Texto.t("export.soloCodigos.cuerpo"))
         case .quedaCodigo: (Texto.t("export.quedaCodigo"), nil)
         case .quedaTexto(let items):
-            (Texto.t("export.quedaTexto", items.map(Formato.nombre(item:)).formatted(.list(type: .and))), nil)
+            (Texto.t("export.quedaTexto", items.map(Formato.nombre(item:)).formatted(.list(type: .and).locale(Texto.region))), nil)
         case .sinComprobar: (Texto.t("export.sinComprobar"), Texto.t("export.sinComprobar.cuerpo"))
         case .metadatos: (Texto.t("export.metadatos"), Texto.t("export.metadatos.cuerpo"))
         }
@@ -125,9 +133,9 @@ struct ExportacionVista: View {
 
     private var icono: (nombre: String, color: Color) {
         switch veredicto {
-        case .limpio, .limpioSoloCodigos: ("checkmark.circle.fill", Tema.Tinte.persiana)
+        case .limpio: ("checkmark.circle.fill", Tema.Tinte.persiana)
         case .quedaCodigo, .quedaTexto: ("exclamationmark.triangle.fill", Tema.Tinte.riesgoAlto)
-        case .sinComprobar, .metadatos: ("questionmark.diamond.fill", Tema.Tinte.riesgoMedio)
+        case .sinComprobar, .metadatos, .limpioSoloCodigos: ("questionmark.diamond.fill", Tema.Tinte.riesgoMedio)
         }
     }
 
@@ -184,7 +192,7 @@ struct ExportacionVista: View {
                     if let url = URL(string: UIApplication.openSettingsURLString) { abrir(url) }
                 }
             }
-            if veredicto.permiteCompartir || aceptada {
+            if sePuedeCompartir {
                 compartir
             } else if veredicto == .sinComprobar || veredicto == .metadatos {
                 BotonPrincipal(
@@ -198,9 +206,13 @@ struct ExportacionVista: View {
                     volver()
                 }
                 .accessibilityIdentifier(Identificadores.exportVolver)
-                exportarIgual
+                if veredicto.admiteConfirmacion { exportarIgual }
             }
         }
+    }
+
+    private var sePuedeCompartir: Bool {
+        veredicto.permiteCompartir || (aceptada && veredicto.admiteConfirmacion)
     }
 
     private var exportarIgual: some View {
@@ -226,7 +238,7 @@ struct ExportacionVista: View {
 
     /// Solo se escribe el archivo temporal si se puede compartir: sin él no hay botón.
     private func prepararArchivo() {
-        guard archivo == nil, veredicto.permiteCompartir || aceptada else { return }
+        guard archivo == nil, sePuedeCompartir else { return }
         archivo = try? Publicador.escribirTemporal(lista.publicacion)
         falloArchivo = archivo == nil
     }

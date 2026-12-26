@@ -41,7 +41,8 @@ enum Exposicion {
 /// propio: ni se parece a «limpio» ni deja compartir como si lo fuera.
 enum Veredicto: Equatable, Sendable {
     case limpio
-    /// Limpio de códigos, pero sin tarjeta leída no se sabe qué textos son sensibles.
+    /// No se lee ningún código, pero tampoco se leyó la tarjeta: puede haber uno borroso o cortado que
+    /// otra app sí lea, y no se sabe qué textos son sensibles. No basta para darla por buena.
     case limpioSoloCodigos
     case quedaCodigo
     case quedaTexto(items: [Int])
@@ -65,5 +66,8 @@ enum Veredicto: Equatable, Sendable {
     }
 
     /// Solo entonces se puede compartir sin una confirmación expresa.
-    var permiteCompartir: Bool { self == .limpio || self == .limpioSoloCodigos }
+    var permiteCompartir: Bool { self == .limpio }
+
+    /// Con un código legible no hay salida: quien lo lea tiene la tarjeta entera, y taparlo es un toque.
+    var admiteConfirmacion: Bool { self != .quedaCodigo }
 }

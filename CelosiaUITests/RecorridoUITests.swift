@@ -86,7 +86,7 @@ final class RecorridoUITests: XCTestCase {
 
         elemento("editor.comprobar").tap()
         let veredicto = esperar("export.veredicto", 90)
-        XCTAssertEqual(veredicto.label, "No queda ningún código legible")
+        XCTAssertEqual(veredicto.label, "Nuestro lector ya no lee ningún código")
         sleep(2)
         captura("07-export-limpio")
         XCTAssertTrue(elemento("export.compartir").exists)
@@ -120,11 +120,11 @@ final class RecorridoUITests: XCTestCase {
         sleep(1)
         captura("15-export-sin-comprobar")
         elemento("export.repetir").tap()
-        XCTAssertTrue(app.staticTexts["No queda ningún código legible"].waitForExistence(timeout: 90))
+        XCTAssertTrue(app.staticTexts["Nuestro lector ya no lee ningún código"].waitForExistence(timeout: 90))
         XCTAssertTrue(elemento("export.compartir").waitForExistence(timeout: 5))
     }
 
-    func testSiSeDestapaElCodigoNoDejaCompartirSinConfirmar() {
+    func testSiSeDestapaElCodigoNoDejaCompartir() {
         arrancar()
         abrirMuestra("a")
         elemento("resultado.publicable").tap()
@@ -137,18 +137,14 @@ final class RecorridoUITests: XCTestCase {
         XCTAssertFalse(elemento("export.guardar").exists)
         captura("11-export-queda-codigo")
 
-        elemento("export.igual").tap()
-        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10))
-        captura("12-export-confirmar")
-        app.alerts.buttons["Cancelar"].tap()
-        XCTAssertFalse(elemento("export.compartir").exists)
+        XCTAssertFalse(elemento("export.igual").exists, "Con un código legible no hay forma de exportar")
 
         elemento("export.volver").tap()
         esperar("editor.comprobar")
         captura("13-editor-vuelta")
         elemento("editor.comprobar").tap()
         sleep(1)
-        let limpio = app.staticTexts["No queda ningún código legible"]
+        let limpio = app.staticTexts["Nuestro lector ya no lee ningún código"]
         XCTAssertTrue(limpio.waitForExistence(timeout: 90))
         captura("14-export-tras-tapar")
     }
@@ -224,12 +220,33 @@ final class RecorridoUITests: XCTestCase {
         elemento("editor.comprobar").tap()
         esperar("export.veredicto", 90)
         captura("43-export-sin-tarjeta")
+        XCTAssertFalse(elemento("export.compartir").exists, "Sin leer la tarjeta hace falta confirmarlo")
+        elemento("export.igual").tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10))
+        captura("43-export-confirmar")
+        app.alerts.buttons["Exportar de todos modos"].tap()
+        XCTAssertTrue(elemento("export.compartir").waitForExistence(timeout: 10))
     }
 
     func testImportarPDF() {
         arrancar(["-importar", "tarjeta-A.pdf"])
         esperar("resultado.ruta", 90)
         captura("44-pdf")
+    }
+
+    /// La captura del conmutador de apps no puede enseñar la tarjeta.
+    func testElConmutadorNoEnsenaLaTarjeta() {
+        arrancar()
+        abrirMuestra("b")
+        let sistema = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let abajo = sistema.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.998))
+        let medio = sistema.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        abajo.press(forDuration: 0.1, thenDragTo: medio, withVelocity: .slow, thenHoldForDuration: 1)
+        sleep(2)
+        captura("45-conmutador")
+        app.activate()
+        XCTAssertTrue(elemento("resultado.ruta").waitForExistence(timeout: 20))
+        captura("46-de-vuelta")
     }
 
     // MARK: Bienvenida, historial y ajustes
@@ -288,7 +305,7 @@ final class RecorridoUITests: XCTestCase {
         esperar("editor.comprobar")
         captura("62-en-editor")
         elemento("editor.comprobar").tap()
-        XCTAssertEqual(esperar("export.veredicto", 90).label, "No readable code is left")
+        XCTAssertEqual(esperar("export.veredicto", 90).label, "Our reader can no longer read any code")
         sleep(2)
         captura("63-en-export")
     }
@@ -332,10 +349,10 @@ final class RecorridoUITests: XCTestCase {
         sleep(3)
         captura("82-extension-editor")
         app.buttons["Comprobar y exportar"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["No queda ningún código legible"].waitForExistence(timeout: 90))
+        XCTAssertTrue(app.staticTexts["Nuestro lector ya no lee ningún código"].waitForExistence(timeout: 90))
         sleep(1)
         captura("83-extension-export")
         app.buttons["Hecho"].firstMatch.tap()
-        XCTAssertFalse(app.staticTexts["No queda ningún código legible"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.staticTexts["Nuestro lector ya no lee ningún código"].waitForExistence(timeout: 3))
     }
 }

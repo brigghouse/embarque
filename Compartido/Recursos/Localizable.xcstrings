@@ -970,6 +970,23 @@
         }
       }
     },
+    "editor.pagina": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The PDF has %1$lld pages. Only page %2$lld is prepared; the others are not exported."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El PDF tiene %1$lld páginas. Solo se prepara la %2$lld; las demás no se exportan."
+          }
+        }
+      }
+    },
     "editor.pequena": {
       "extractionState": "manual",
       "localizations": {
@@ -1027,13 +1044,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We couldn't recognise text in the image. Cover by hand what you want hidden."
+            "value": "We couldn't recognise text in the image, and we won't be able to check it afterwards. Cover by hand what you want hidden."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hemos reconocido texto en la imagen. Tapa a mano lo que quieras ocultar."
+            "value": "No hemos reconocido texto en la imagen, y tampoco podremos comprobarlo después. Tapa a mano lo que quieras ocultar."
           }
         }
       }
@@ -1639,13 +1656,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No readable code is left"
+            "value": "Our reader can no longer read any code"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No queda ningún código legible"
+            "value": "Nuestro lector ya no lee ningún código"
           }
         }
       }
@@ -1656,13 +1673,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We ran the reader on the final image again and it read nothing."
+            "value": "We read the final image again. We don't recognise your name, booking reference, ticket, frequent flyer or bag numbers either. We don't cover route, flight or date."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hemos vuelto a pasar el lector por la imagen final y no ha leído nada."
+            "value": "Hemos releído la imagen final. Tampoco reconocemos tu nombre, el localizador ni los números del billete, de viajero o de maleta. La ruta, el vuelo y la fecha no los tapamos."
           }
         }
       }
@@ -1820,19 +1837,53 @@
         }
       }
     },
+    "export.soloCodigos": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We read no code, but that isn't enough"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No leemos ningún código, pero no basta"
+          }
+        }
+      }
+    },
+    "export.soloCodigos.confirmar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have you checked that no codes, name, booking reference or other numbers are showing?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Has mirado que no queden códigos, tu nombre, el localizador ni otros números a la vista?"
+          }
+        }
+      }
+    },
     "export.soloCodigos.cuerpo": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We only looked for codes. Without reading your pass we don't know which text is sensitive: check it yourself."
+            "value": "We couldn't read your pass. Another app may still read a blurred or cropped code, and we don't know which text is sensitive. If you see a code or your details, cover them."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo hemos buscado códigos. Sin leer tu tarjeta no sabemos qué textos son sensibles: revísalos tú."
+            "value": "No hemos podido leer tu tarjeta. Un código borroso o cortado todavía puede leerlo otra app, y no sabemos qué textos son sensibles. Si ves un código o datos tuyos, tápalos."
           }
         }
       }
@@ -2557,13 +2608,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They come from OurAirports (ourairports.com), which releases its data into the public domain."
+            "value": "Airports come from OurAirports (ourairports.com), which releases its data into the public domain. City names come from Wikidata (wikidata.org), under CC0."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Proceden de OurAirports (ourairports.com), que publica sus datos en el dominio público."
+            "value": "Los aeropuertos proceden de OurAirports (ourairports.com), que publica sus datos en el dominio público. Los nombres de las ciudades, de Wikidata (wikidata.org), con licencia CC0."
           }
         }
       }

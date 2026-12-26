@@ -73,6 +73,8 @@ targets:
         excludes: ["*.md"]
       - path: Celosia/Recursos/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # El permiso de Fotos, también en inglés.
+      - path: Celosia/Recursos/InfoPlist.xcstrings
     dependencies:
       - package: CelosiaKit
         product: CelosiaKit

@@ -165,7 +165,7 @@ struct AvisoParcial: View {
             let nombre = Formato.nombre(item: campo.item)
             if !nombres.contains(nombre) { nombres.append(nombre) }
         }
-        if !nombres.isEmpty { return Texto.t("resultado.parcial", nombres.formatted(.list(type: .and))) }
+        if !nombres.isEmpty { return Texto.t("resultado.parcial", nombres.formatted(.list(type: .and).locale(Texto.region))) }
         return documento.avisos.first?.mensaje.texto()
     }
 }
