@@ -329,6 +329,11 @@ final class RecorridoUITests: XCTestCase {
         captura("60-en-inicio")
         abrirMuestra("d")
         captura("61-en-resultado")
+        tocar("campo.7")
+        esperar("detalle.nombre")
+        sleep(1)
+        captura("61-en-detalle")
+        atras()
         elemento("resultado.publicable").tap()
         esperar("editor.comprobar")
         captura("62-en-editor")
@@ -399,16 +404,27 @@ final class RecorridoUITests: XCTestCase {
 
     // MARK: Extensión de compartir
 
+    /// El título de Inicio también dice «Celosía»: vale el de la hoja, que está más abajo.
+    private func iconoEnLaHoja() -> XCUIElement? {
+        let candidatos = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Celosía'"))
+        for _ in 0..<8 {
+            for indice in 0..<candidatos.count {
+                let candidato = candidatos.element(boundBy: indice)
+                guard candidato.exists, candidato.elementType != .application else { continue }
+                let marco = candidato.frame
+                if marco.minY > app.frame.height * 0.4, marco.height < 200, candidato.isHittable { return candidato }
+            }
+            sleep(2)
+        }
+        return nil
+    }
+
     /// Abre la hoja del sistema con una tarjeta ficticia y entra en la extensión de verdad.
     func testLaExtensionLeeLoCompartido() throws {
         arrancar(["-compartir", "tarjeta-B.png"])
         sleep(6)
         captura("80-hoja-del-sistema")
-        let icono = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == 'Celosía' AND elementType != %d", XCUIElement.ElementType.application.rawValue))
-            .allElementsBoundByIndex.last { $0.frame.minY > app.frame.height * 0.4 }
-        // El título de Inicio también dice «Celosía»: vale el de la hoja, que está más abajo.
-        guard let icono else {
+        guard let icono = iconoEnLaHoja() else {
             throw XCTSkip("La hoja del sistema no enseña la extensión en este simulador")
         }
         icono.tap()
