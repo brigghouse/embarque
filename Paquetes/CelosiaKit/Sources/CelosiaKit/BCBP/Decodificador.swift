@@ -12,12 +12,18 @@ public enum BCBPDecodificador {
         BCBPFechas.completar(try decodificar(texto), referencia: referencia)
     }
 
+    static let longitudMaxima = 4096
+
     /// `true` si el texto parece una tarjeta de embarque (se decodifica sin error).
     public static func esTarjeta(_ texto: String) -> Bool {
         (try? decodificar(texto)) != nil
     }
 
     public static func decodificar(_ texto: String) throws -> BCBPDocumento {
+        // El mayor texto posible (cuatro tramos con todos los bloques llenos) no llega a 1500 caracteres.
+        guard texto.unicodeScalars.prefix(longitudMaxima + 1).count <= longitudMaxima else {
+            throw BCBPError.demasiadoLargo
+        }
         var escalares = Array(texto.unicodeScalars)
         while let ultimo = escalares.last, ultimo == "\n" || ultimo == "\r" {
             escalares.removeLast()

@@ -12,6 +12,8 @@ final class CompartirViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Restos de una exportación que el sistema cerró a medias.
+        Publicador.borrarTemporales()
         let anfitrion = UIHostingController(rootView: CompartirVista(lectura: lectura) { [weak self] in
             Publicador.borrarTemporales()
             self?.extensionContext?.completeRequest(returningItems: nil)
@@ -27,6 +29,10 @@ final class CompartirViewController: UIViewController {
         ])
         anfitrion.didMove(toParent: self)
 
+        let centro = NotificationCenter.default
+        centro.addObserver(self, selector: #selector(correrPersiana), name: .NSExtensionHostWillResignActive, object: nil)
+        centro.addObserver(self, selector: #selector(subirPersiana), name: .NSExtensionHostDidBecomeActive, object: nil)
+
         let elementos = (extensionContext?.inputItems ?? []).compactMap { $0 as? NSExtensionItem }
         let proveedores = Proveedores(lista: elementos.flatMap { $0.attachments ?? [] })
         Task {
@@ -34,6 +40,26 @@ final class CompartirViewController: UIViewController {
                 try await ExtractorCompartido.datos(de: proveedores.lista)
             }
         }
+    }
+
+    /// Como en la app: la tarjeta no debe salir en el conmutador de apps.
+    private var persiana: UIView?
+
+    @objc private func correrPersiana() {
+        guard persiana == nil else { return }
+        let tapa = PersianaVista(frame: view.bounds)
+        view.addSubview(tapa)
+        persiana = tapa
+        // Una hoja abierta (el detalle de un campo) queda por encima de esta vista.
+        presentedViewController?.view.isHidden = true
+        children.first?.presentedViewController?.view.isHidden = true
+    }
+
+    @objc private func subirPersiana() {
+        persiana?.removeFromSuperview()
+        persiana = nil
+        presentedViewController?.view.isHidden = false
+        children.first?.presentedViewController?.view.isHidden = false
     }
 }
 

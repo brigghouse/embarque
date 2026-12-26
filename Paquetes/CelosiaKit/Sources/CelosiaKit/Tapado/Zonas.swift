@@ -5,6 +5,8 @@ import Foundation
 
 public enum Simbologia: String, Sendable, CaseIterable, Codable {
     case pdf417, aztec, qr, dataMatrix
+    /// Código de barras de una dimensión: etiquetas de equipaje, billetes, tarjetas de socio.
+    case lineal
 }
 
 /// Un código leído en una imagen.
@@ -44,11 +46,40 @@ public struct TextoReconocido: Equatable, Sendable {
     public var caja: CGRect
     /// Vacío si el reconocedor no da cajas por palabra: entonces se usa la línea entera.
     public var palabras: [PalabraReconocida]
+    /// Cómo hay que girar la imagen para leerla.
+    public var giro: GiroTexto
 
-    public init(texto: String, caja: CGRect, palabras: [PalabraReconocida] = []) {
+    public init(texto: String, caja: CGRect, palabras: [PalabraReconocida] = [], giro: GiroTexto = .derecho) {
+        self.giro = giro
         self.texto = texto
         self.caja = caja
         self.palabras = palabras
+    }
+}
+
+/// Sentido en que está escrito un texto. Las cajas son siempre de la imagen sin girar.
+public enum GiroTexto: Sendable, CaseIterable {
+    case derecho, haciaAbajo, haciaArriba, invertido, espejo
+
+    /// De la imagen girada a la imagen original (normalizado, origen arriba a la izquierda).
+    func enOriginal(_ r: CGRect) -> CGRect {
+        switch self {
+        case .derecho: r
+        // Se lee de arriba abajo: la imagen se giró a la izquierda para leerlo.
+        case .haciaAbajo: CGRect(x: 1 - r.maxY, y: r.minX, width: r.height, height: r.width)
+        case .haciaArriba: CGRect(x: r.minY, y: 1 - r.maxX, width: r.height, height: r.width)
+        case .invertido: CGRect(x: 1 - r.maxX, y: 1 - r.maxY, width: r.width, height: r.height)
+        case .espejo: CGRect(x: 1 - r.maxX, y: r.minY, width: r.width, height: r.height)
+        }
+    }
+
+    /// De la imagen original a la girada: la inversa.
+    func enGirada(_ r: CGRect) -> CGRect {
+        switch self {
+        case .derecho, .invertido, .espejo: enOriginal(r)
+        case .haciaAbajo: GiroTexto.haciaArriba.enOriginal(r)
+        case .haciaArriba: GiroTexto.haciaAbajo.enOriginal(r)
+        }
     }
 }
 

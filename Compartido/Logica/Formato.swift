@@ -40,13 +40,13 @@ enum Formato {
     static func fechaLarga(_ fecha: Date) -> String {
         var estilo = Date.FormatStyle.dateTime.day().month(.abbreviated).year()
         estilo.timeZone = BCBPFechas.calendario.timeZone
-        return fecha.formatted(estilo)
+        return fecha.formatted(estilo.locale(Texto.region))
     }
 
     static func fechaCorta(_ fecha: Date) -> String {
         var estilo = Date.FormatStyle.dateTime.day().month(.abbreviated)
         estilo.timeZone = BCBPFechas.calendario.timeZone
-        return fecha.formatted(estilo)
+        return fecha.formatted(estilo.locale(Texto.region))
     }
 
     static func anio(_ fecha: Date) -> Int { BCBPFechas.calendario.component(.year, from: fecha) }
@@ -61,16 +61,23 @@ enum Formato {
     }
 }
 
-/// Ciudad de cada aeropuerto (OurAirports, dominio público). Si no está, se enseña solo el código.
+/// Ciudad de cada aeropuerto en el idioma de la app (OurAirports y Wikidata, sin derechos reservados).
+/// Si no se sabe su nombre en ese idioma, se enseña solo el código.
 enum Aeropuertos {
-    private static let ciudades: [String: String] = {
+    private struct Ciudad: Decodable {
+        let es: String?
+        let en: String?
+    }
+
+    private static let ciudades: [String: Ciudad] = {
         guard let url = Bundle.main.url(forResource: "aeropuertos", withExtension: "json"),
               let datos = try? Data(contentsOf: url) else { return [:] }
-        return (try? JSONDecoder().decode([String: String].self, from: datos)) ?? [:]
+        return (try? JSONDecoder().decode([String: Ciudad].self, from: datos)) ?? [:]
     }()
 
-    static func ciudad(_ codigo: String) -> String? {
-        ciudades[codigo.trimmingCharacters(in: .whitespaces).uppercased()]
+    static func ciudad(_ codigo: String, idioma: String = Texto.idioma) -> String? {
+        let ciudad = ciudades[codigo.trimmingCharacters(in: .whitespaces).uppercased()]
+        return idioma == "es" ? ciudad?.es : ciudad?.en
     }
 }
 

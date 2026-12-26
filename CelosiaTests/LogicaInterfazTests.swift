@@ -33,6 +33,9 @@ final class LogicaInterfazTests: XCTestCase {
     func testSoloLimpioPermiteCompartir() {
         XCTAssertTrue(Veredicto(ResultadoVerificacion(), hayDocumento: true).permiteCompartir)
         XCTAssertEqual(Veredicto(ResultadoVerificacion(), hayDocumento: false), .limpioSoloCodigos)
+        XCTAssertFalse(Veredicto.limpioSoloCodigos.permiteCompartir, "Sin leer la tarjeta no se da por buena")
+        XCTAssertFalse(Veredicto.quedaCodigo.admiteConfirmacion, "Con un código legible no hay salida")
+        XCTAssertTrue(Veredicto.sinComprobar.admiteConfirmacion)
         XCTAssertEqual(Veredicto(ResultadoVerificacion(codigos: [codigo()]), hayDocumento: true), .quedaCodigo)
         // Un código a la vista pesa más que no haber podido mirar el texto.
         XCTAssertEqual(
@@ -46,6 +49,27 @@ final class LogicaInterfazTests: XCTestCase {
     func testUnFicheroIlegibleQuedaSinComprobar() {
         let resultado = Verificador().verificar(datos: Data("no es una imagen".utf8), documento: nil)
         XCTAssertEqual(Veredicto(resultado, hayDocumento: true), .sinComprobar)
+    }
+
+    // MARK: Conmutador de apps
+
+    @MainActor
+    func testLaPersianaTapaTodaLaPantalla() throws {
+        Persiana.compartida.bajar()
+        let ventana = try XCTUnwrap(Persiana.compartida.ventana)
+        XCTAssertFalse(ventana.isHidden)
+        XCTAssertGreaterThan(ventana.windowLevel, .alert)
+        XCTAssertEqual(ventana.rootViewController?.view.isOpaque, true)
+        XCTAssertEqual(ventana.rootViewController?.view.backgroundColor?.cgColor.alpha, 1)
+        Persiana.compartida.subir()
+        XCTAssertNil(Persiana.compartida.ventana)
+    }
+
+    // MARK: Fechas
+
+    func testLaFechaVaEnElIdiomaDeLosTextos() throws {
+        let fecha = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-06-21T12:00:00Z"))
+        XCTAssertEqual(Formato.fechaLarga(fecha), Texto.idioma == "es" ? "21 jun 2026" : Formato.fechaLarga(fecha))
     }
 
     // MARK: Medidor
@@ -181,8 +205,9 @@ final class LogicaInterfazTests: XCTestCase {
     }
 
     func testCiudadesDeLosAeropuertosDeLasMuestras() {
-        XCTAssertEqual(Aeropuertos.ciudad("MAD"), "Madrid")
-        XCTAssertEqual(Aeropuertos.ciudad("LHR"), "London")
+        XCTAssertEqual(Aeropuertos.ciudad("MAD", idioma: "es"), "Madrid")
+        XCTAssertEqual(Aeropuertos.ciudad("LHR", idioma: "es"), "Londres")
+        XCTAssertEqual(Aeropuertos.ciudad("LHR", idioma: "en"), "London")
         XCTAssertNil(Aeropuertos.ciudad("ZZZ"))
         for muestra in Muestra.todas { XCTAssertNotNil(muestra.datos(), muestra.id) }
     }

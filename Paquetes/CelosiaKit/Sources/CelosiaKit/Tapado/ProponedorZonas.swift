@@ -12,7 +12,7 @@ public enum ProponedorZonas {
     public static let margenTexto: CGFloat = 0.18
 
     /// - Parameters:
-    ///   - documento: la tarjeta decodificada; sin ella solo se proponen los códigos.
+    ///   - documento: la tarjeta decodificada; sin ella, los códigos y lo que un rótulo impreso delata (`PatronesSensibles`).
     ///   - tamano: tamaño de la imagen en píxeles (para que el margen del texto sea igual en horizontal y vertical).
     public static func proponer(
         lecturas: [LecturaCodigo], textos: [TextoReconocido], documento: BCBPDocumento?,
@@ -21,14 +21,8 @@ public enum ProponedorZonas {
         var zonas: [ZonaTapada] = lecturas.map { lectura in
             ZonaTapada(rect: Geometria.ampliar(lectura.caja, fraccion: margenCodigo), origen: .codigo)
         }
-        guard let documento else { return zonas }
-
-        let valores = ValoresSensibles.de(documento)
-        var deTexto: [(item: Int, rect: CGRect)] = []
-        for linea in textos {
-            for coincidencia in BuscadorDeValores.buscar(valores, en: linea) {
-                deTexto.append((coincidencia.valor.item, ampliarTexto(coincidencia.caja, tamano: tamano)))
-            }
+        let deTexto = BuscadorDeTextos.buscar(textos, documento: documento).map {
+            (item: $0.item, rect: ampliarTexto($0.caja, tamano: tamano))
         }
         // Las coincidencias que se pisan (apellido y nombre completo, billete con y sin prefijo) se funden.
         var fundidas: [(item: Int, rect: CGRect)] = []
@@ -53,7 +47,7 @@ public enum ProponedorZonas {
 
     static func ampliarTexto(_ caja: CGRect, tamano: CGSize) -> CGRect {
         let ancho = max(tamano.width, 1), alto = max(tamano.height, 1)
-        let margenPixeles = caja.height * alto * margenTexto
+        let margenPixeles = min(caja.height * alto, caja.width * ancho) * margenTexto
         return Geometria.recortar(caja.insetBy(dx: -margenPixeles / ancho, dy: -margenPixeles / alto))
     }
 }

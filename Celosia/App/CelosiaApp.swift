@@ -12,6 +12,7 @@ struct CelosiaApp: App {
         }
         // Restos de una exportación que se cerró a medias.
         Publicador.borrarTemporales()
+        Persiana.compartida.vigilar()
         _historial = State(initialValue: Historial(enMemoria: Lanzamiento.pruebas))
     }
 

@@ -9,9 +9,28 @@ public struct ValorSensible: Equatable, Hashable, Sendable {
     public let item: Int
     /// Normalizado: mayúsculas, solo letras y cifras.
     public let texto: String
-    /// `true` para valores cortos (2 o 3 caracteres, como un nombre «ANA»): solo cuentan si una
-    /// palabra impresa es exactamente ese valor. Los demás cuentan también dentro de un texto más largo.
-    public let soloPalabraEntera: Bool
+    /// Cómo se compara con lo impreso.
+    public let modo: Modo
+
+    public enum Modo: Hashable, Sendable {
+        /// Basta con que aparezca dentro de un texto más largo.
+        case dentro
+        /// Valores cortos (2 o 3 caracteres, como un nombre «ANA»): una palabra impresa es justo ese valor.
+        case palabraEntera
+        /// Al revés: una palabra impresa es el principio o el final del valor. Las aerolíneas pegan
+        /// los nombres («LOPEZGARCIA») y el papel los separa, a veces en dos líneas.
+        case trozo
+        /// Una palabra impresa empieza por el valor: el código corta el nombre a 20 caracteres.
+        case comienzo
+    }
+
+    public var soloPalabraEntera: Bool { modo == .palabraEntera }
+
+    init(item: Int, texto: String, modo: Modo) {
+        self.item = item
+        self.texto = texto
+        self.modo = modo
+    }
 }
 
 /// Qué valores de una tarjeta hay que buscar en el texto impreso (PLAN 7, regla 4).
@@ -31,7 +50,16 @@ public enum ValoresSensibles {
             let corto = normalizado.count < longitudMinima
             guard normalizado.count >= (cortoPermitido ? 2 : longitudMinima) else { return }
             guard vistos.insert("\(corto)|\(normalizado)").inserted else { return }
-            valores.append(ValorSensible(item: item, texto: normalizado, soloPalabraEntera: corto))
+            valores.append(ValorSensible(item: item, texto: normalizado, modo: corto ? .palabraEntera : .dentro))
+            // «MUELLER» en el código es «MÜLLER» en el papel.
+            if item == 11 {
+                let sinDiptongos = normalizado.replacingOccurrences(of: "AE", with: "A")
+                    .replacingOccurrences(of: "OE", with: "O").replacingOccurrences(of: "UE", with: "U")
+                if sinDiptongos != normalizado, sinDiptongos.count >= longitudMinima,
+                   vistos.insert("false|\(sinDiptongos)").inserted {
+                    valores.append(ValorSensible(item: item, texto: sinDiptongos, modo: .dentro))
+                }
+            }
         }
 
         for tramo in documento.tramos {
@@ -61,6 +89,19 @@ public enum ValoresSensibles {
             }
         }
         if documento.apellido == nil { anadir(11, documento.nombre) }
+        // Nombres pegados: cada parte, sin el tratamiento que la aerolínea le haya añadido («JOHNMR»).
+        for parte in partes(apellido) + partesPila {
+            let sinTratamiento = quitarTratamientoPegado(parte)
+            if sinTratamiento != parte { anadir(11, sinTratamiento, cortoPermitido: true) }
+            if sinTratamiento.count > longitudMinima {
+                valores.append(ValorSensible(item: 11, texto: sinTratamiento, modo: .trozo))
+            }
+        }
+        // El campo mide 20: si viene lleno, la última parte puede estar cortada.
+        if let campo = documento.campo(11), campo.estado == .completo, !campo.valorBruto.hasSuffix(" "),
+           let ultima = partes(campo.valorBruto).last, ultima.count >= 3 {
+            valores.append(ValorSensible(item: 11, texto: ultima, modo: .comienzo))
+        }
 
         for tramo in documento.tramos {
             anadir(143, tramo.numeroDocumento)
@@ -87,10 +128,19 @@ public enum ValoresSensibles {
         return valores
     }
 
+    static func quitarTratamientoPegado(_ parte: String) -> String {
+        for sufijo in ["MSTR", "MISS", "MRS", "MR", "MS"] where parte.hasSuffix(sufijo) {
+            let resto = String(parte.dropLast(sufijo.count))
+            return resto.count >= 3 ? resto : parte
+        }
+        return parte
+    }
+
     /// Mayúsculas, sin acentos y solo letras y cifras ASCII (sin espacios, guiones ni barras).
     public static func normalizar(_ texto: String) -> String {
         var salida = String.UnicodeScalarView()
-        for escalar in texto.uppercased().unicodeScalars {
+        // Al descomponer, la tilde queda como un carácter aparte y se descarta: vale para cualquier idioma.
+        for escalar in texto.uppercased().decomposedStringWithCanonicalMapping.unicodeScalars {
             if let plano = sinAcento[escalar] {
                 salida.append(plano)
             } else if (48...57).contains(escalar.value) || (65...90).contains(escalar.value) {
@@ -115,14 +165,13 @@ public enum ValoresSensibles {
             .filter { !$0.isEmpty }
     }
 
+    /// Letras latinas que no se descomponen en letra y tilde.
     private static let sinAcento: [Unicode.Scalar: Unicode.Scalar] = [
-        "Á": "A", "À": "A", "Â": "A", "Ä": "A", "Ã": "A", "É": "E", "È": "E", "Ê": "E", "Ë": "E",
-        "Í": "I", "Ì": "I", "Î": "I", "Ï": "I", "Ó": "O", "Ò": "O", "Ô": "O", "Ö": "O", "Õ": "O",
-        "Ú": "U", "Ù": "U", "Û": "U", "Ü": "U", "Ñ": "N", "Ç": "C"
+        "Ł": "L", "Ø": "O", "Đ": "D", "Ð": "D", "Ħ": "H", "Ŧ": "T", "İ": "I"
     ]
 
     private static let confundibles: [Unicode.Scalar: Unicode.Scalar] = [
-        "O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "Z": "2", "S": "5", "B": "8"
+        "O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "Z": "2", "S": "5", "B": "8", "G": "6"
     ]
 }
 
@@ -153,16 +202,21 @@ enum BuscadorDeValores {
         for valor in valores {
             let aguja = ValoresSensibles.esqueleto(valor.texto)
             guard !aguja.isEmpty else { continue }
-            if valor.soloPalabraEntera {
-                for (indice, esqueleto) in esqueletos.enumerated() where esqueleto == aguja {
+            if valor.modo != .dentro {
+                for (indice, esqueleto) in esqueletos.enumerated() where encaja(esqueleto, aguja, valor.modo) {
                     coincidencias.append(Coincidencia(valor: valor, caja: palabras[indice].caja))
                 }
                 continue
             }
+            // Una persona sigue leyendo un localizador aunque el reconocedor falle en un carácter.
+            // Con letra pequeña falla en dos («WSXHOP» por «W3XH8P»). En un número solo se admite uno: hay
+            // menos cifras que letras y dos números distintos se parecerían demasiado.
+            let conLetras = valor.item == 7 && valor.texto.utf8.contains { (65...90).contains($0) }
+            let fallos = aguja.count >= 10 || (aguja.count >= 6 && conLetras) ? 2 : (aguja.count >= 6 ? 1 : 0)
             guard corrido.count >= aguja.count else { continue }
             var inicio = 0
             while inicio + aguja.count <= corrido.count {
-                if corrido[inicio..<(inicio + aguja.count)].elementsEqual(aguja) {
+                if seParecen(corrido[inicio..<(inicio + aguja.count)], aguja, fallos: fallos) {
                     let primera = duenio[inicio], ultima = duenio[inicio + aguja.count - 1]
                     var caja = palabras[primera].caja
                     for indice in primera...ultima { caja = caja.union(palabras[indice].caja) }
@@ -174,5 +228,24 @@ enum BuscadorDeValores {
             }
         }
         return coincidencias
+    }
+
+    private static func encaja(_ palabra: [UInt8], _ valor: [UInt8], _ modo: ValorSensible.Modo) -> Bool {
+        switch modo {
+        case .dentro, .palabraEntera: palabra == valor
+        case .trozo:
+            palabra.count >= ValoresSensibles.longitudMinima && palabra.count < valor.count
+                && (valor.starts(with: palabra) || valor.reversed().starts(with: palabra.reversed()))
+        case .comienzo: palabra.starts(with: valor)
+        }
+    }
+
+    private static func seParecen(_ trozo: ArraySlice<UInt8>, _ aguja: [UInt8], fallos: Int) -> Bool {
+        var distintos = 0
+        for (a, b) in zip(trozo, aguja) where a != b {
+            distintos += 1
+            if distintos > fallos { return false }
+        }
+        return true
     }
 }

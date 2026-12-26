@@ -11,6 +11,8 @@ final class TrabajoTapado: Identifiable, Hashable {
     let documento: BCBPDocumento?
     let textoDisponible: Bool
     let hayTexto: Bool
+    /// Página que se prepara, si venía de un PDF de varias.
+    var pagina: (numero: Int, total: Int)?
 
     private(set) var zonas: [ZonaTapada]
     private var anteriores: [[ZonaTapada]] = []
@@ -22,6 +24,7 @@ final class TrabajoTapado: Identifiable, Hashable {
         textoDisponible = analisis.textoDisponible
         hayTexto = !analisis.textos.isEmpty
         zonas = analisis.zonas
+        pagina = analisis.pagina
     }
 
     init(imagen: ImagenTarjeta, documento: BCBPDocumento?, zonas: [ZonaTapada]) {
@@ -146,10 +149,8 @@ struct EditorVista: View {
                     withAnimation(Tema.Movimiento.rapido) { ayudaVisible = false }
                 }
                 .overlay(alignment: .top) {
-                    if ayudaVisible {
+                    if ayudaVisible, !tamano.isAccessibilitySize {
                         Aviso(tipo: .informacion, texto: Texto.t("editor.ayuda"))
-                            // Va encima de la imagen: con la letra más grande la taparía entera.
-                            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                             .padding(Tema.Hueco.s)
                             .allowsHitTesting(false)
                     }
@@ -275,6 +276,13 @@ struct EditorVista: View {
 
     @ViewBuilder private var avisos: some View {
         VStack(spacing: Tema.Hueco.xs) {
+            // Encima de la imagen la taparía casi entera con la letra grande.
+            if ayudaVisible, tamano.isAccessibilitySize {
+                Aviso(tipo: .informacion, texto: Texto.t("editor.ayuda"))
+            }
+            if let pagina = trabajo.pagina {
+                Aviso(tipo: .aviso, texto: Texto.t("editor.pagina", pagina.total, pagina.numero))
+            }
             if !trabajo.textoDisponible || !trabajo.hayTexto {
                 Aviso(tipo: .aviso, texto: Texto.t("editor.sinTexto"))
             } else if trabajo.documento == nil {
