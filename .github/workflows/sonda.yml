@@ -3,7 +3,7 @@ on: { push: { branches: [sonda-camara] } }
 permissions: { contents: read }
 jobs:
   sonda:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +30,8 @@ jobs:
             sleep 7; xcrun simctl io "$U" screenshot "salida/$n.png"
           done
           cat "$D/Documents/sonda.txt" | tee salida/sonda.txt
+          serve-sim --detach "$U" > salida/visor.txt 2>&1 || true; serve-sim ax -d "$U" | head -c 3000 > salida/ax.json || true
+          UDID=$U python3 sonda/probar.py sonda/guion.json sonda/escenas salida/guion | tee salida/guion.txt || true
           serve-sim camera status -d "$U" | tee -a salida/camara.txt || true
       - uses: actions/upload-artifact@v4
         if: always()

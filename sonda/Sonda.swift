@@ -12,7 +12,7 @@ struct Pantalla: View {
         ZStack(alignment: .bottom) {
             Vista(sesion: c.sesion).ignoresSafeArea()
             Text(c.texto).font(.footnote.monospaced()).padding().background(.thinMaterial)
-                .accessibilityIdentifier("lectura")
+                .accessibilityIdentifier(c.texto.hasPrefix("LEIDO") ? "leido" : "lectura")
         }.task { await c.arrancar() }
     }
 }
