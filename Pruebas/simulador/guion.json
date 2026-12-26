@@ -1,0 +1,15 @@
+{
+ "bundle": "com.brighouse.celosia",
+ "antes": ["?bienvenida.seguir", "inicio.escanear"],
+ "listo": "resultado.ruta",
+ "casos": {
+  "embarque-papel-pdf417": "MUESTRA/ANA",
+  "embarque-papel-aztec": "EJEMPLO/LUIS",
+  "embarque-papel-qr": "MUESTRA/ANA",
+  "embarque-otro-movil": "EJEMPLO/LUIS",
+  "embarque-poca-luz": "MUESTRA/ANA",
+  "embarque-girada": "MUESTRA/ANA",
+  "embarque-ilegible": null,
+  "mesa-vacia": null
+ }
+}
