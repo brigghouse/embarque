@@ -31,24 +31,10 @@ jobs:
           swift --version
           swift test --package-path Paquetes/CelosiaKit
 
-  # Vision de verdad contra las imágenes hostiles, sin simulador. Otra versión de macOS: otra cola.
-  nucleo-vision:
-    runs-on: macos-15
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Imágenes hostiles
-        run: |
-          swift test --package-path Paquetes/CelosiaKit --filter AdversasVisionTests > "$RUNNER_TEMP/vision.log" 2>&1 || fallo=1
-          grep -aE "ADV|error|Executed" "$RUNNER_TEMP/vision.log" || true
-          exit ${fallo:-0}
-
   # El Mac queda para compilar la app y pasar sus pruebas en el simulador.
   pruebas:
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -58,6 +44,14 @@ jobs:
         run: |
           xcodebuild -version
           swift --version
+
+      # Sin simulador: allí la versión actual del lector de códigos no devuelve nada. Va en este trabajo y no
+      # en otro para no pedir dos Mac.
+      - name: Imágenes hostiles con Vision en macOS
+        run: |
+          swift test --package-path Paquetes/CelosiaKit --filter AdversasVisionTests > "$RUNNER_TEMP/vision.log" 2>&1 || fallo=1
+          grep -aE "ADV|error|Executed" "$RUNNER_TEMP/vision.log" || true
+          exit ${fallo:-0}
 
       - name: Generar el proyecto con XcodeGen
         run: |
