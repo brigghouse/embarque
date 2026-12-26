@@ -46,6 +46,10 @@ class Lamina:
         self.im.paste(im, (x, y))
         self.codigos.append((x, y, x + im.width, y + im.height))
 
+    def rotulado(self, x, y, rotulo, valor, tam, sensible):
+        self.texto(x, y, rotulo, tam)
+        self.texto(x + int(self.d.textlength(rotulo + " ", font=ImageFont.truetype(F, tam))), y, valor, tam, False, sensible)
+
     def texto(self, x, y, t, tam=34, negrita=False, sensible=None, color="black"):
         f = ImageFont.truetype(FB if negrita else F, tam)
         self.d.text((x, y), t, font=f, fill=color)
@@ -133,11 +137,11 @@ def principal():
     e.pega(codigo(MUELLER, BF.QRCode, 8), 1000, 100)
     e.texto(60, 60, "PASAJERO", 24); e.texto(60, 92, "Björn Müller", 40, True, 11)
     e.texto(60, 200, "LOCALIZADOR", 24); e.texto(60, 232, "H7RT2W", 44, True, 7)
-    e.texto(60, 340, "ETKT 999 2400000017", 34, False, 143)
-    e.texto(60, 430, "FQTV YY 555000111", 34, False, 236)
+    e.rotulado(60, 340, "ETKT", "999 2400000017", 34, 143)
+    e.rotulado(60, 430, "FQTV YY", "555000111", 34, 236)
     e.texto(60, 520, "SALIDA/DEPARTURE 10:40   PUERTA/GATE B12", 30)
-    e.texto(60, 620, "INFANT: PEREZ/LUCIA MISS", 34, False, 11)
-    e.texto(60, 710, "BAG TAG 0999 000123", 34, False, 23)
+    e.rotulado(60, 620, "INFANT:", "PEREZ/LUCIA MISS", 34, 11)
+    e.rotulado(60, 710, "BAG TAG", "0999 000123", 34, 23)
     guarda("impresos-extra.png", e.im, e.codigos, e.textos)
     # 8. Nombre pegado y cortado en el código; en el papel, en dos líneas.
     n = Lamina(1500, 700)

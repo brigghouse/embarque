@@ -26,7 +26,7 @@ public struct AnalisisTarjeta: Sendable {
 public enum Analizador {
     /// Síncrono y lento (Vision): llámalo fuera del hilo principal o usa `analizar(datos:)`.
     public static func analizar(_ imagen: ImagenTarjeta, referencia: Date = Date()) -> AnalisisTarjeta {
-        let lecturas = LectorCodigos().leer(imagen)
+        let lecturas = LectorCodigos().leerConDetalle(imagen, aFondo: true).lecturas
         var documento: BCBPDocumento?
         var lectura: LecturaCodigo?
         var problema: ProblemaLectura?

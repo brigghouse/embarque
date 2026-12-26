@@ -1,7 +1,6 @@
 #if canImport(Vision) && canImport(CoreGraphics) && canImport(ImageIO)
 import CoreGraphics
 import Foundation
-import ImageIO
 import Vision
 
 public protocol LectorCodigosProtocolo: Sendable {
@@ -28,8 +27,10 @@ public struct LectorCodigos: LectorCodigosProtocolo {
 
     /// Como `leer`, y además dice qué pasadas aportaron algo y si Vision llegó a ejecutarse.
     /// `ejecutado` es `false` si falló cualquiera de las pasadas básicas: no se da por mirado lo que no se miró.
+    /// - Parameter aFondo: si no aparece nada en una imagen grande, busca además en trozos de un cuarto. Son
+    ///   49 pasadas más: vale para abrir una foto, no para la comprobación, donde no encontrar nada es lo normal.
     public func leerConDetalle(
-        _ imagen: ImagenTarjeta
+        _ imagen: ImagenTarjeta, aFondo: Bool = false
     ) -> (lecturas: [LecturaCodigo], estrategia: String, ejecutado: Bool) {
         var halladas: [LecturaCodigo] = []
         var nombres: [String] = []
@@ -63,7 +64,7 @@ public struct LectorCodigos: LectorCodigosProtocolo {
             sumar(detectar(imagen.cgImage, revision: revision, vista: nil) ?? [], "revisión \(revision)")
         }
         var ejecutado = true
-        for vista in Vista.todas(para: imagen) {
+        func mirar(_ vista: Vista) {
             autoreleasepool {
                 guard let copia = vista.dibujar(imagen), let vistas = detectar(copia, revision: nil, vista: vista) else {
                     ejecutado = false
@@ -72,6 +73,10 @@ public struct LectorCodigos: LectorCodigosProtocolo {
                 // Un código sin contenido en una copia retocada suele ser ruido; en la original, no.
                 sumar(vistas.filter { !$0.carga.isEmpty }, vista.nombre)
             }
+        }
+        Vista.todas(para: imagen).forEach(mirar)
+        if aFondo, halladas.isEmpty, max(imagen.ancho, imagen.alto) >= 2000 {
+            for vista in Vista.trozos(de: imagen, partes: 4) where halladas.isEmpty { mirar(vista) }
         }
         return (halladas, nombres.isEmpty ? "ninguna" : nombres.joined(separator: " + "), ejecutado)
     }
@@ -184,26 +189,30 @@ private struct Vista {
             con("con margen"), con("negativo", negativo: true), con("espejo", espejo: true),
             Vista(nombre: "girada 45°", ancho: Int(lado), alto: Int(lado), transformacion: giro, tamanoOriginal: tamano)
         ]
-        // Trozos de media imagen, solapados, ampliados.
-        if mayor >= 1000 {
-            let aumento = min(3, 2400 / (mayor / 2))
-            for fila in 0...2 {
-                for columna in 0...2 {
-                    vistas.append(Vista(
-                        nombre: "trozo", ancho: Int(w / 2 * aumento), alto: Int(h / 2 * aumento),
-                        transformacion: CGAffineTransform(translationX: -w / 4 * CGFloat(columna), y: -h / 4 * CGFloat(fila))
-                            .concatenating(CGAffineTransform(scaleX: aumento, y: aumento)),
-                        tamanoOriginal: tamano
-                    ))
-                }
+        if mayor >= 1000 { vistas += trozos(de: imagen, partes: 2) }
+        return vistas
+    }
+
+    /// Trozos de 1/`partes` de cada lado, solapados a la mitad y ampliados.
+    static func trozos(de imagen: ImagenTarjeta, partes: Int) -> [Vista] {
+        let w = CGFloat(imagen.ancho) / CGFloat(partes), h = CGFloat(imagen.alto) / CGFloat(partes)
+        let aumento = min(3, 2400 / max(w, h))
+        let pasos = 0...(2 * partes - 2)
+        return pasos.flatMap { fila in
+            pasos.map { columna in
+                Vista(
+                    nombre: "trozo 1/\(partes)", ancho: Int(w * aumento), alto: Int(h * aumento),
+                    transformacion: CGAffineTransform(translationX: -w / 2 * CGFloat(columna), y: -h / 2 * CGFloat(fila))
+                        .concatenating(CGAffineTransform(scaleX: aumento, y: aumento)),
+                    tamanoOriginal: imagen.tamano
+                )
             }
         }
-        return vistas
     }
 }
 
 /// Reconoce el texto impreso de una imagen, línea a línea y con la caja de cada palabra. Mira la imagen
-/// en todos los sentidos: el resguardo de muchas tarjetas lleva el nombre en vertical.
+/// también en espejo. El texto girado lo lee Vision por su cuenta (comprobado a 33°, 90°, 180° y 270°).
 public struct DetectorTexto: Sendable {
     public init() {}
 
@@ -211,29 +220,26 @@ public struct DetectorTexto: Sendable {
     /// - Returns: `nil` si el reconocimiento no pudo ejecutarse (no es lo mismo que «no hay texto»).
     public func detectar(_ imagen: ImagenTarjeta) -> [TextoReconocido]? {
         var todas: [TextoReconocido] = []
-        for giro in GiroTexto.allCases {
-            guard let lineas = autoreleasepool(invoking: { detectar(imagen, giro: giro) }) else { return nil }
+        for espejo in [false, true] {
+            guard let lineas = autoreleasepool(invoking: { detectar(imagen, espejo: espejo) }) else { return nil }
             todas += lineas
         }
         return todas
     }
 
-    private static func orientacion(_ giro: GiroTexto) -> CGImagePropertyOrientation {
-        switch giro {
-        case .derecho: .up
-        case .haciaAbajo: .left
-        case .haciaArriba: .right
-        case .invertido: .down
-        case .espejo: .upMirrored
-        }
+    private static func giro(_ observacion: VNRecognizedTextObservation) -> GiroTexto {
+        // Vision mide hacia arriba.
+        let dx = observacion.topRight.x - observacion.topLeft.x, dy = observacion.topRight.y - observacion.topLeft.y
+        if abs(dx) >= abs(dy) { return dx >= 0 ? .derecho : .invertido }
+        return dy < 0 ? .haciaAbajo : .haciaArriba
     }
 
-    func detectar(_ imagen: ImagenTarjeta, giro: GiroTexto) -> [TextoReconocido]? {
+    func detectar(_ imagen: ImagenTarjeta, espejo: Bool) -> [TextoReconocido]? {
         let peticion = VNRecognizeTextRequest()
         peticion.recognitionLevel = .accurate
         // Sin corrección de idioma: un localizador «K9QF3M» no es una palabra y no debe «arreglarse».
         peticion.usesLanguageCorrection = false
-        let manejador = VNImageRequestHandler(cgImage: imagen.cgImage, orientation: Self.orientacion(giro), options: [:])
+        let manejador = VNImageRequestHandler(cgImage: imagen.cgImage, orientation: espejo ? .upMirrored : .up, options: [:])
         do {
             try manejador.perform([peticion])
         } catch {
@@ -244,6 +250,11 @@ public struct DetectorTexto: Sendable {
         for observacion in observaciones {
             guard let candidato = observacion.topCandidates(1).first else { continue }
             let texto = candidato.string
+            // Vision no gira las cajas: solo hace falta saber hacia dónde se lee la línea.
+            let giro = espejo ? GiroTexto.espejo : Self.giro(observacion)
+            func enImagen(_ caja: CGRect) -> CGRect {
+                espejo ? GiroTexto.espejo.enOriginal(Self.voltear(caja)) : Self.voltear(caja)
+            }
             var palabras: [PalabraReconocida] = []
             var completas = true
             var inicio: String.Index?
@@ -257,7 +268,7 @@ public struct DetectorTexto: Sendable {
                     let rango = comienzo..<indice
                     if let rectangulo = try? candidato.boundingBox(for: rango) {
                         palabras.append(PalabraReconocida(
-                            texto: String(texto[rango]), caja: giro.enOriginal(Self.voltear(rectangulo.boundingBox))
+                            texto: String(texto[rango]), caja: enImagen(rectangulo.boundingBox)
                         ))
                     } else {
                         completas = false
@@ -268,7 +279,7 @@ public struct DetectorTexto: Sendable {
                 indice = texto.index(after: indice)
             }
             lineas.append(TextoReconocido(
-                texto: texto, caja: giro.enOriginal(Self.voltear(observacion.boundingBox)),
+                texto: texto, caja: enImagen(observacion.boundingBox),
                 palabras: completas ? palabras : [], giro: giro
             ))
         }
