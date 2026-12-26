@@ -49,9 +49,11 @@ jobs:
           for PAR in "grande:$GRANDE:1320x2868" "medio:$MEDIO:1206x2622"; do
             IFS=: read -r NOMBRE UDID MEDIDA <<< "$PAR"
             xcrun simctl bootstatus "$UDID" -b
+            # Recién creado, el simulador se atasca a veces en el primer recorrido: por eso el reintento de abajo.
             xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4
             xcodebuild test-without-building -project Celosia.xcodeproj -scheme Celosia \
               -destination "id=$UDID" -derivedDataPath "$RUNNER_TEMP/dd" -parallel-testing-enabled NO \
+              -retry-tests-on-failure -test-iterations 2 \
               -only-testing:CelosiaUITests/RecorridoUITests/testTiendaEspanol -only-testing:CelosiaUITests/RecorridoUITests/testTiendaIngles \
               -resultBundlePath "$RUNNER_TEMP/$NOMBRE.xcresult" > "$RUNNER_TEMP/$NOMBRE.log" 2>&1 \
               || { grep -E "error:|Test Case" "$RUNNER_TEMP/$NOMBRE.log" | tail -30; exit 1; }
