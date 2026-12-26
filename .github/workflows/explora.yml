@@ -9,4 +9,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
-      - run: swift test --package-path Paquetes/CelosiaKit --filter AdversasVisionTests 2>&1 | grep -E "ADV|error|Executed|warning: var" 
+      - run: |
+          swift test --package-path Paquetes/CelosiaKit --filter AdversasVisionTests 2>&1 | grep -E "ADV|error|Executed"
