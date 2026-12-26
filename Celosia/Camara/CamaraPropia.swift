@@ -1,6 +1,7 @@
 import AVFoundation
 import CelosiaKit
 import CoreImage
+import CoreImage.CIFilterBuiltins
 import SwiftUI
 
 /// Lo que da el escáner. Con imagen, la tarjeta se puede tapar sin elegir otra foto.
@@ -11,9 +12,40 @@ struct CapturaTarjeta: Sendable {
 
 /// Lectura de un fotograma, aparte de la cámara para poder probarla.
 enum LecturaFotograma {
+    static func contexto() -> CIContext { CIContext(options: [.cacheIntermediates: false, .workingColorSpace: NSNull()]) }
+
     static func imagen(_ buffer: CVPixelBuffer, contexto: CIContext) -> ImagenTarjeta? {
         let fotograma = CIImage(cvPixelBuffer: buffer)
         return contexto.createCGImage(fotograma, from: fotograma.extent).map(ImagenTarjeta.init(cgImage:))
+    }
+
+    /// Busca un código y, si la escena está oscura, otra vez con la imagen aclarada.
+    static func leer(_ imagen: ImagenTarjeta, contexto: CIContext) -> LecturaCodigo? {
+        if let lectura = LectorCodigos.leerFotograma(imagen) { return lectura }
+        return aclarada(imagen, contexto: contexto).flatMap(LectorCodigos.leerFotograma)
+    }
+
+    /// `nil` si ya tiene luz de sobra.
+    private static func aclarada(_ imagen: ImagenTarjeta, contexto: CIContext) -> ImagenTarjeta? {
+        let original = CIImage(cgImage: imagen.cgImage)
+        let maximo = CIFilter.areaMaximum()
+        maximo.inputImage = original
+        maximo.extent = original.extent
+        guard let salida = maximo.outputImage else { return nil }
+        var pixel = [UInt8](repeating: 0, count: 4)
+        contexto.render(salida, toBitmap: &pixel, rowBytes: 4, bounds: CGRect(x: 0, y: 0, width: 1, height: 1),
+                        format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
+        let blanco = CGFloat(pixel[0...2].max() ?? 0) / 255
+        guard blanco > 0.05, blanco < 0.6 else { return nil }
+        // El papel pasa a blanco. Se trabaja en los valores tal cual, sin gestión de color.
+        let ganancia = 0.95 / blanco
+        let matriz = CIFilter.colorMatrix()
+        matriz.inputImage = original
+        matriz.rVector = CIVector(x: ganancia, y: 0, z: 0, w: 0)
+        matriz.gVector = CIVector(x: 0, y: ganancia, z: 0, w: 0)
+        matriz.bVector = CIVector(x: 0, y: 0, z: ganancia, w: 0)
+        guard let clara = matriz.outputImage else { return nil }
+        return contexto.createCGImage(clara, from: original.extent).map(ImagenTarjeta.init(cgImage:))
     }
 
     /// De la imagen (0 a 1) a la vista que la enseña llenando todo el hueco.
@@ -40,7 +72,7 @@ final class CamaraPropia: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     let sesion = AVCaptureSession()
     private let cola = DispatchQueue(label: "com.brighouse.celosia.camara", qos: .userInitiated)
     private let salida = AVCaptureVideoDataOutput()
-    private let contexto = CIContext(options: [.cacheIntermediates: false])
+    private let contexto = LecturaFotograma.contexto()
     private let avisar: @MainActor @Sendable (Suceso) -> Void
     private var preparada = false
     private var parada = false
@@ -110,7 +142,7 @@ final class CamaraPropia: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
                 Task { @MainActor in entregar(imagen) }
                 return
             }
-            if let lectura = LectorCodigos.leerFotograma(imagen) {
+            if let lectura = LecturaFotograma.leer(imagen, contexto: contexto) {
                 enviar(.codigo(lectura, imagen))
             } else {
                 enviar(.nada)

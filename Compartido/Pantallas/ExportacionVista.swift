@@ -39,6 +39,7 @@ struct ExportacionVista: View {
 
     @Environment(\.dismiss) private var volver
     @Environment(\.openURL) private var abrir
+    @Environment(\.dynamicTypeSize) private var tamano
     @State private var verificacion: ResultadoVerificacion
     /// La persona ha aceptado exportar una imagen que no ha pasado la comprobación.
     @State private var aceptada = false
@@ -68,6 +69,7 @@ struct ExportacionVista: View {
             VStack(alignment: .leading, spacing: 20) {
                 VistaPrevia(imagen: lista.publicacion.imagen, marcas: verificacion.zonasPorTapar)
                 resultado
+                if tamano.isAccessibilitySize, sePuedeCompartir { botonGuardar }
                 Text(Texto.t("export.aviso")).font(.footnote).foregroundStyle(.secondary)
             }
             .padding(20)
@@ -216,6 +218,11 @@ struct ExportacionVista: View {
             .botonPrincipal()
             .accessibilityIdentifier(Identificadores.exportCompartir)
         }
+        // Con letra muy grande, dos botones fijos taparían media pantalla.
+        if !tamano.isAccessibilitySize { botonGuardar }
+    }
+
+    private var botonGuardar: some View {
         Button { guardar() } label: {
             EtiquetaAncha(
                 titulo: Texto.t(guardado == .guardada ? "export.guardada" : "export.guardar"),

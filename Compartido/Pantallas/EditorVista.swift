@@ -58,10 +58,31 @@ final class TrabajoTapado: Identifiable, Hashable {
         if !zonas.contains(where: { $0.id == seleccion }) { seleccion = nil }
     }
 
-    func activar(_ id: UUID, _ activa: Bool) {
-        guard let indice = zonas.firstIndex(where: { $0.id == id }), zonas[indice].activa != activa else { return }
+    func activar(_ id: UUID, _ activa: Bool) { activar([id], activa) }
+
+    func activar(_ ids: [UUID], _ activa: Bool) {
+        let cambian = zonas.indices.filter { ids.contains(zonas[$0].id) && zonas[$0].activa != activa }
+        guard !cambian.isEmpty else { return }
         marcarCambio()
-        zonas[indice].activa = activa
+        for indice in cambian { zonas[indice].activa = activa }
+    }
+
+    /// Un dato, con todos los sitios en que sale (matriz y talón). Cada zona dibujada a mano va aparte.
+    struct Grupo: Identifiable {
+        let id: UUID
+        var zonas: [ZonaTapada]
+    }
+
+    var grupos: [Grupo] {
+        var grupos: [Grupo] = []
+        for zona in zonas {
+            if zona.origen != .manual, let indice = grupos.firstIndex(where: { $0.zonas[0].origen == zona.origen }) {
+                grupos[indice].zonas.append(zona)
+            } else {
+                grupos.append(Grupo(id: zona.id, zonas: [zona]))
+            }
+        }
+        return grupos
     }
 
     /// Cambia la forma sin apuntar otro paso de deshacer: el gesto llama antes a `marcarCambio`.
@@ -215,7 +236,7 @@ struct EditorVista: View {
                     Section { ForEach(avisos, id: \.self) { Aviso($0) } }
                 }
                 Section {
-                    ForEach(trabajo.zonas) { fila($0) }
+                    ForEach(trabajo.grupos) { fila($0) }
                 } header: {
                     if !trabajo.zonas.isEmpty { Text(Texto.t("editor.lista.titulo")) }
                 } footer: {
@@ -224,7 +245,8 @@ struct EditorVista: View {
             }
             .headerProminence(.increased)
             .onChange(of: trabajo.seleccion) { _, nueva in
-                if let nueva { withAnimation { desplazador.scrollTo(nueva) } }
+                guard let grupo = trabajo.grupos.first(where: { $0.zonas.contains { $0.id == nueva } }) else { return }
+                withAnimation { desplazador.scrollTo(grupo.id) }
             }
         }
     }
@@ -245,18 +267,27 @@ struct EditorVista: View {
         return avisos
     }
 
-    private func fila(_ zona: ZonaTapada) -> some View {
+    private func fila(_ grupo: TrabajoTapado.Grupo) -> some View {
+        let zona = grupo.zonas[0]
         let nombre = trabajo.nombre(zona)
-        let elegida = zona.id == trabajo.seleccion
+        let elegida = grupo.zonas.contains { $0.id == trabajo.seleccion }
         return HStack(spacing: 12) {
             Button {
-                trabajo.seleccion = zona.id
-                foco = zona.id
+                // Cada toque pasa al siguiente sitio en que sale el dato.
+                let actual = grupo.zonas.firstIndex { $0.id == trabajo.seleccion }
+                let siguiente = grupo.zonas[actual.map { ($0 + 1) % grupo.zonas.count } ?? 0].id
+                trabajo.seleccion = siguiente
+                foco = siguiente
             } label: {
-                Text(nombre)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
-                    .contentShape(Rectangle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(nombre)
+                    if grupo.zonas.count > 1 {
+                        Text(Texto.t("editor.sitios", grupo.zonas.count)).font(.subheadline).foregroundStyle(.secondary)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(elegida ? .isSelected : [])
@@ -271,15 +302,15 @@ struct EditorVista: View {
                 .accessibilityIdentifier(Identificadores.editorQuitar)
             }
             Toggle(nombre, isOn: Binding(
-                get: { zona.activa },
-                set: { trabajo.activar(zona.id, $0) }
+                get: { grupo.zonas.allSatisfy(\.activa) },
+                set: { trabajo.activar(grupo.zonas.map(\.id), $0) }
             ))
             .labelsHidden()
             .tint(.tinteBoton)
             .accessibilityIdentifier(Self.identificador(zona))
         }
         .listRowBackground(elegida ? Color.tinte.opacity(0.14) : nil)
-        .id(zona.id)
+        .id(grupo.id)
     }
 
     /// «zona.codigo», «zona.texto.7», «zona.manual».

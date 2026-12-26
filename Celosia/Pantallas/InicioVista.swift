@@ -40,7 +40,7 @@ struct InicioVista: View {
                     Text(Texto.t("inicio.titulo"))
                         .foregroundStyle(.secondary)
                         .listRowBackground(Color.clear)
-                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
+                        .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 0, trailing: 4))
                         .accessibilityIdentifier(Identificadores.inicioTitulo)
                 }
                 Section {
@@ -51,7 +51,6 @@ struct InicioVista: View {
                 Section {
                     CarruselMuestras { muestra in leer(.muestra) { muestra.datos() } }
                         .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
                 } header: {
                     Text(Texto.t("inicio.muestras.titulo"))
                 } footer: {
@@ -86,6 +85,7 @@ struct InicioVista: View {
             case .lectura:
                 LecturaVista(lectura: lectura, otra: elegirOtra, tapar: taparAMano) { self.hoja = nil }
                     .presentationDetents([.medium, .large])
+                    .presentationBackground(Color(.systemBackground))
             case .pegar:
                 PegarVista { documento in
                     alCerrar = { camino.append(.tarjeta(SesionTarjeta(documento: documento))) }
@@ -269,7 +269,8 @@ private struct CarruselMuestras: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.viewAligned)
-        .scrollClipDisabled()
+        .contentMargins(.horizontal, 16, for: .scrollContent)
+        .contentMargins(.vertical, 16, for: .scrollContent)
         .accessibilityIdentifier(Identificadores.inicioMuestras)
         .task {
             for muestra in Muestra.todas where miniaturas[muestra.id] == nil {
@@ -295,7 +296,7 @@ private struct CarruselMuestras: View {
                 Text(Texto.t("inicio.muestra.\(muestra.id)")).font(.footnote).foregroundStyle(.secondary)
             }
         }
-        .frame(width: 280)
+        .frame(width: 268)
         .contentShape(Rectangle())
     }
 }

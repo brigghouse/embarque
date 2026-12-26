@@ -61,12 +61,12 @@ final class NucleoVisionTests: XCTestCase {
         let esperado = try XCTUnwrap(JSONSerialization.jsonObject(
             with: Data(contentsOf: carpeta.appendingPathComponent("esperado.json"))) as? [String: Any])
         XCTAssertEqual(esperado.count, 8)
-        let contexto = CIContext()
+        let contexto = LecturaFotograma.contexto()
         for (nombre, texto) in esperado.sorted(by: { $0.key < $1.key }) {
             let foto = try ImagenTarjeta(datos: Data(contentsOf: carpeta.appendingPathComponent(nombre + ".jpg")))
             let fotograma = try XCTUnwrap(LecturaFotograma.imagen(try buffer(foto), contexto: contexto))
             XCTAssertEqual(fotograma.tamano, foto.tamano)
-            let lectura = LectorCodigos.leerFotograma(fotograma)
+            let lectura = LecturaFotograma.leer(fotograma, contexto: contexto)
             print("VISION escena \(nombre): \(lectura?.simbologia.rawValue ?? "nada")")
             XCTAssertEqual(lectura?.carga, texto as? String, nombre)
         }

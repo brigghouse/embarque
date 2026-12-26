@@ -43,24 +43,29 @@ final class RecorridoUITests: XCTestCase {
 
     /// Desplaza hasta que se pueda tocar. La zona inferior fija tapa el final de la pantalla.
     private func tocar(_ id: String) {
-        let destino = esperar(id)
-        for _ in 0..<8 where !destino.isHittable || destino.frame.midY > app.frame.height * 0.72 {
-            app.swipeUp(velocity: .slow)
+        let destino = elemento(id)
+        _ = destino.waitForExistence(timeout: 5)
+        // Las listas sueltan las filas que no se ven: se avanza poco a poco para no pasarse.
+        for _ in 0..<12 where !destino.exists || !destino.isHittable || destino.frame.midY > app.frame.height * 0.78 {
+            let desde = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+            desde.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
         }
-        destino.tap()
+        esperar(id, 2).tap()
     }
 
     private func abrirMuestra(_ letra: String) {
         let destino = esperar("muestra.\(letra)")
+        if esperar("inicio.muestras").frame.midY > app.frame.height * 0.75 { app.swipeUp(velocity: .slow) }
         for _ in 0..<6 where !destino.isHittable || destino.frame.midX > app.frame.width {
-            destino.frame.minY > app.frame.height * 0.7 ? app.swipeUp(velocity: .slow) : elemento("muestra.b").swipeLeft()
+            elemento("inicio.muestras").swipeLeft(velocity: .slow)
         }
         destino.tap()
         esperar("resultado.ruta", 90)
     }
 
     private func atras() {
-        app.navigationBars.buttons.firstMatch.tap()
+        // La última barra: con una hoja abierta, la primera es la de la pantalla de debajo.
+        app.navigationBars.element(boundBy: app.navigationBars.count - 1).buttons.firstMatch.tap()
         sleep(1)
     }
 
@@ -209,11 +214,11 @@ final class RecorridoUITests: XCTestCase {
         app.buttons["Hecho"].firstMatch.tap()
         sleep(1)
         captura("32-pegar-error")
-        XCTAssertFalse(elemento("pegar.seguir").isEnabled)
+        XCTAssertFalse(app.buttons["pegar.seguir"].isEnabled)
 
         UIPasteboard.general.string = "M1MUESTRA/ANA         ETRZ7K2 MADLPAXX 9041 045Y014C0027 000"
         app.buttons.matching(NSPredicate(format: "label IN {'Pegar', 'Paste'}")).firstMatch.tap()
-        let seguir = elemento("pegar.seguir")
+        let seguir = app.buttons["pegar.seguir"]
         expectation(for: NSPredicate(format: "isEnabled == true"), evaluatedWith: seguir)
         waitForExpectations(timeout: 10)
         captura("33-pegar-valido")
@@ -296,16 +301,15 @@ final class RecorridoUITests: XCTestCase {
         elemento("ajustes.limites").tap()
         sleep(1)
         captura("54-limites")
-        app.navigationBars.buttons.firstMatch.tap()
+        atras()
         esperar("ajustes.privacidad").tap()
         sleep(1)
         captura("55-privacidad")
-        app.navigationBars.buttons.firstMatch.tap()
+        atras()
         esperar("ajustes.licencias").tap()
         sleep(1)
         captura("56-licencias")
-        app.navigationBars.buttons.firstMatch.tap()
-        sleep(1)
+        atras()
         app.swipeUp()
         XCTAssertTrue(esperar("ajustes.web.privacidad").isHittable, "La política tiene que abrirse desde la app")
         captura("57-ajustes-web")
@@ -402,8 +406,9 @@ final class RecorridoUITests: XCTestCase {
         captura("80-hoja-del-sistema")
         let icono = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label == 'Celosía' AND elementType != %d", XCUIElement.ElementType.application.rawValue))
-            .firstMatch
-        guard icono.waitForExistence(timeout: 15) else {
+            .allElementsBoundByIndex.last { $0.frame.minY > app.frame.height * 0.4 }
+        // El título de Inicio también dice «Celosía»: vale el de la hoja, que está más abajo.
+        guard let icono else {
             throw XCTSkip("La hoja del sistema no enseña la extensión en este simulador")
         }
         icono.tap()

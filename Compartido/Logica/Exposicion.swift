@@ -3,12 +3,15 @@ import CoreGraphics
 import Foundation
 
 enum Exposicion {
-    /// Los campos de riesgo alto con valor, sin repetir: el mismo valor en dos tramos cuenta una vez,
-    /// igual que en `ResumenExposicion`.
+    /// Los campos de riesgo alto con valor, sin repetir: el mismo valor en dos tramos cuenta una vez.
+    /// El código de la aerolínea y el del programa no se cuentan aparte de su número: solos no dicen nada.
     static func altos(_ documento: BCBPDocumento) -> [BCBPCampo] {
+        let conValor = Set(documento.campos.filter { $0.estado != .vacio }.map(\.item))
+        let sobran = Set([(142, 143), (20, 236)].filter { conValor.contains($0.1) }.map(\.0))
         var vistos = Set<String>()
         return documento.campos.filter { campo in
-            campo.riesgo == .alto && campo.estado != .vacio && vistos.insert("\(campo.item)|\(campo.valorLimpio)").inserted
+            campo.riesgo == .alto && campo.estado != .vacio && !sobran.contains(campo.item)
+                && vistos.insert("\(campo.item)|\(campo.valorLimpio)").inserted
         }
     }
 

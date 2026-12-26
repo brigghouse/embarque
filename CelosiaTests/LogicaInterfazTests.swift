@@ -90,6 +90,12 @@ final class LogicaInterfazTests: XCTestCase {
         XCTAssertEqual(Exposicion.altos(documento).count, ResumenExposicion(documento).altos)
     }
 
+    func testElCodigoDeLaAerolineaNoCuentaAparteDelBillete() throws {
+        let documento = try BCBPDecodificador.decodificar(
+            "M1EJEMPLO/LUIS MR     EK9QF3M LPALHRXX 9318 172Y023A0102 04D>7180WM6171BXX 09990001230022A999240000001701XX XX XX00012345678    1PCNTRSLZ")
+        XCTAssertEqual(Set(Exposicion.altos(documento).map(\.item)), [7, 11, 143, 236])
+    }
+
     func testCadaDatoEncuentraSuSitioEnLaFoto() {
         let codigo = LecturaCodigo(carga: "x", simbologia: .aztec, esquinas: [.zero, CGPoint(x: 0.5, y: 0.5)])
         let impreso = CGRect(x: 0.6, y: 0.6, width: 0.1, height: 0.1)
@@ -172,6 +178,18 @@ final class LogicaInterfazTests: XCTestCase {
         trabajo.deshacer()
         trabajo.deshacer()
         XCTAssertEqual(trabajo.zonas, [codigo])
+        XCTAssertFalse(trabajo.puedeDeshacer)
+    }
+
+    @MainActor
+    func testUnDatoRepetidoSeDestapaDeUnaVezYSeDeshaceDeUnaVez() throws {
+        let zonas = [0.1, 0.5].map { ZonaTapada(rect: CGRect(x: $0, y: 0, width: 0.1, height: 0.1), origen: .texto(item: 7)) }
+        let trabajo = try trabajo(zonas + [ZonaTapada(rect: CGRect(x: 0.8, y: 0.8, width: 0.1, height: 0.1), origen: .codigo)])
+        XCTAssertEqual(trabajo.grupos.map(\.zonas.count), [2, 1])
+        trabajo.activar(trabajo.grupos[0].zonas.map(\.id), false)
+        XCTAssertEqual(trabajo.zonas.map(\.activa), [false, false, true])
+        trabajo.deshacer()
+        XCTAssertEqual(trabajo.zonas.map(\.activa), [true, true, true])
         XCTAssertFalse(trabajo.puedeDeshacer)
     }
 

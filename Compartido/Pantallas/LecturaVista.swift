@@ -49,7 +49,7 @@ struct LecturaVista: View {
             ContentUnavailableView {
                 Label(fallo.titulo, systemImage: fallo.icono).accessibilityIdentifier(Identificadores.falloTitulo)
             } description: {
-                Text(fallo.cuerpo)
+                Text(fallo.cuerpo).fixedSize(horizontal: false, vertical: true)
             } actions: {
                 if let otra {
                     Button(Texto.t("error.elegirOtra"), action: otra).botonPrincipal()

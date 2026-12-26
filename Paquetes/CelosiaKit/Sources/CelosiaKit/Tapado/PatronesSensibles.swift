@@ -13,8 +13,10 @@ struct TextoSensible: Equatable {
 enum BuscadorDeTextos {
     static func buscar(_ textos: [TextoReconocido], documento: BCBPDocumento?) -> [TextoSensible] {
         let valores = documento.map(ValoresSensibles.de) ?? []
+        // Al revés, «27 OCT» se lee «TOO 15»: la secuencia, de cuatro cifras, ahí solo da falsos avisos.
+        let valoresEnEspejo = valores.filter { $0.item != 107 }
         return textos.flatMap { linea in
-            BuscadorDeValores.buscar(valores, en: linea).map { TextoSensible(item: $0.valor.item, caja: $0.caja) }
+            BuscadorDeValores.buscar(linea.giro == .espejo ? valoresEnEspejo : valores, en: linea).map { TextoSensible(item: $0.valor.item, caja: $0.caja) }
         } + PatronesSensibles.buscar(textos)
     }
 }
@@ -176,7 +178,9 @@ enum PatronesSensibles {
             let cercanas = linea.filter { $0.caja.maxX > rotulo.minX - rotulo.height }
             guard let primera = cercanas.first else { continue }
             let hueco = primera.caja.minY - rotulo.maxY
-            let alto = max(rotulo.height, primera.caja.height)
+            // El doble del rótulo como mucho: con los aeropuertos en letra enorme justo debajo, un nombre
+            // ya tapado se confundía con ellos.
+            let alto = min(max(rotulo.height, primera.caja.height), 2 * rotulo.height)
             guard hueco > -0.3 * alto, hueco < 0.9 * alto, primera.caja.minX < rotulo.maxX + rotulo.height else { continue }
             if mejor == nil || hueco < mejor!.hueco { mejor = (hueco, cercanas) }
         }

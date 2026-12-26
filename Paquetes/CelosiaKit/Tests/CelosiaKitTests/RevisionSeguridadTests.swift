@@ -83,6 +83,21 @@ final class RevisionSeguridadTests: XCTestCase {
         XCTAssertEqual(items([linea("Tel. 928 123 456")]), [])
     }
 
+    /// Nombre ya tapado y, debajo, los aeropuertos en letra enorme: no son el nombre.
+    func testLosAeropuertosEnGrandeNoSeTomanPorElNombre() {
+        XCTAssertEqual(items([linea("Nombre Name", y: 0.1, alto: 0.03), linea("MAD LPA", y: 0.22, alto: 0.14)]), [])
+        XCTAssertTrue(items([linea("Nombre Name", y: 0.1, alto: 0.03), linea("PEREZ LUIS", y: 0.14, alto: 0.05)]).contains(11))
+    }
+
+    /// «27 OCT» leído al revés es «TOO 15», y la secuencia de la tarjeta es 0015.
+    func testLaSecuenciaNoSeBuscaEnEspejo() throws {
+        let documento = try BCBPDecodificador.decodificar("M1PRUEBA/MARTA        EQ4ZT8P BCNFRAXX 9120 300J002K0015 000")
+        var fecha = linea("TOO 15")
+        XCTAssertEqual(items([fecha], documento), [107])
+        fecha.giro = .espejo
+        XCTAssertEqual(items([fecha], documento), [])
+    }
+
     func testElGiroVaYVuelve() {
         let r = CGRect(x: 0.1, y: 0.2, width: 0.3, height: 0.05)
         for giro in GiroTexto.allCases {

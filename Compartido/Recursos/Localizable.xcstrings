@@ -1208,6 +1208,23 @@
         }
       }
     },
+    "editor.sitios" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In %lld places"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En %lld sitios"
+          }
+        }
+      }
+    },
     "editor.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
