@@ -235,7 +235,7 @@ public enum CatalogoCampos {
             "The “>” sign that opens the optional data and announces the version number.")),
         D(9, T("Versión del formato", "Format version"),
           T("La edición del estándar con la que se generó el código. Celosía se guía por los tamaños de cada bloque, así que suele poder leer también las que no conoce.",
-            "The edition of the standard the code was generated with. Celosía reads all of them by sizes, including ones it does not know yet.")),
+            "The edition of the standard the code was generated with. Celosía goes by the size of each block, so it can usually read editions it does not know too.")),
         D(10, T("Tamaño del bloque único", "Size of the unique block"),
           T("Cuántos caracteres ocupan los datos opcionales que aparecen una sola vez en la tarjeta.",
             "How many characters the optional data that appears once per pass takes up.")),
