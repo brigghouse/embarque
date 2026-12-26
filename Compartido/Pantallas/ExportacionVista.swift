@@ -48,6 +48,8 @@ struct ExportacionVista: View {
     @State private var guardado: GuardadoEnFotos.Resultado?
     @State private var guardando = false
     @State private var falloArchivo = false
+    /// Último veredicto anunciado: su cambio dispara la vibración.
+    @State private var anunciado: Veredicto?
 
     init(lista: PublicacionLista, trabajo: TrabajoTapado, alTerminar: (() -> Void)? = nil) {
         self.lista = lista
@@ -82,11 +84,12 @@ struct ExportacionVista: View {
             }
         }
         .pantallaCelosia()
-        .sensoryFeedback(trigger: veredicto, initial: true) { _, nuevo in
-            nuevo.permiteCompartir ? .success : .warning
+        .sensoryFeedback(trigger: anunciado) { _, nuevo in
+            nuevo.map { $0.permiteCompartir ? .success : .warning }
         }
         .onAppear {
             prepararArchivo()
+            anunciado = veredicto
             AccessibilityNotification.Announcement(textos.titulo).post()
         }
         .onDisappear {
@@ -236,6 +239,7 @@ struct ExportacionVista: View {
             }.value
             repitiendo = false
             prepararArchivo()
+            anunciado = veredicto
             AccessibilityNotification.Announcement(textos.titulo).post()
         }
     }

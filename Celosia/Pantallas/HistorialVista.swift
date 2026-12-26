@@ -8,10 +8,15 @@ struct HistorialVista: View {
     @ScaledMetric(relativeTo: .title) private var tamanoRuta: CGFloat = 28
     @State private var confirmando = false
 
-    private var grupos: [(anio: Int, vuelos: [RegistroVuelo])] {
+    private struct Grupo: Identifiable {
+        let id: Int
+        let vuelos: [RegistroVuelo]
+    }
+
+    private var grupos: [Grupo] {
         Dictionary(grouping: historial.vuelos) { Formato.anio($0.fecha ?? $0.creado) }
             .sorted { $0.key > $1.key }
-            .map { (anio: $0.key, vuelos: $0.value) }
+            .map { Grupo(id: $0.key, vuelos: $0.value) }
     }
 
     var body: some View {
@@ -57,7 +62,7 @@ struct HistorialVista: View {
                 .listRowInsets(EdgeInsets())
                 .listRowSeparator(.hidden)
             }
-            ForEach(grupos, id: \.anio) { grupo in
+            ForEach(grupos) { grupo in
                 Section {
                     ForEach(grupo.vuelos) { vuelo in
                         fila(vuelo)
@@ -69,7 +74,7 @@ struct HistorialVista: View {
                             }
                     }
                 } header: {
-                    Rotulo(String(grupo.anio))
+                    Rotulo(String(grupo.id))
                 }
             }
             Section {
