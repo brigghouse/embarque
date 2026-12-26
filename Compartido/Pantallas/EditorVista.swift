@@ -11,6 +11,8 @@ final class TrabajoTapado: Identifiable, Hashable {
     let documento: BCBPDocumento?
     let textoDisponible: Bool
     let hayTexto: Bool
+    /// El texto es demasiado pequeño para fiarse de la comprobación.
+    var letraPequena = false
     /// Página que se prepara, si venía de un PDF de varias.
     var pagina: (numero: Int, total: Int)?
 
@@ -25,6 +27,7 @@ final class TrabajoTapado: Identifiable, Hashable {
         hayTexto = !analisis.textos.isEmpty
         zonas = analisis.zonas
         pagina = analisis.pagina
+        letraPequena = analisis.letraPequena
     }
 
     init(imagen: ImagenTarjeta, documento: BCBPDocumento?, zonas: [ZonaTapada]) {
@@ -204,7 +207,8 @@ struct EditorVista: View {
         Task {
             do {
                 let resultado = try await Publicador.publicar(
-                    trabajo.imagen, zonas: trabajo.zonas, documento: trabajo.documento, formato: Ajustes.calidad.formato, trama: Tema.Tapado.tramaEnExportacion
+                    trabajo.imagen, zonas: trabajo.zonas, documento: trabajo.documento, formato: Ajustes.calidad.formato, trama: Tema.Tapado.tramaEnExportacion,
+                    letraPequena: trabajo.letraPequena
                 )
                 publicacion = PublicacionLista(resultado)
             } catch {
@@ -288,7 +292,9 @@ struct EditorVista: View {
             } else if trabajo.documento == nil {
                 Aviso(tipo: .aviso, texto: Texto.t("editor.sinTarjeta"))
             }
-            if trabajo.imagenPequena {
+            if trabajo.letraPequena {
+                Aviso(tipo: .aviso, texto: Texto.t("editor.letraPequena"))
+            } else if trabajo.imagenPequena {
                 Aviso(tipo: .aviso, texto: Texto.t("editor.pequena"))
             }
         }

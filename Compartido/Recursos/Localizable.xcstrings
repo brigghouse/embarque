@@ -936,6 +936,23 @@
         }
       }
     },
+    "editor.letraPequena": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text is very small, so we can't rely on what we read. Cover your name, booking reference and numbers by hand, or use a closer photo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La letra es muy pequeña y no podemos fiarnos de lo que leemos. Tapa a mano tu nombre, el localizador y los números, o usa una foto más cercana."
+          }
+        }
+      }
+    },
     "editor.lista.titulo": {
       "extractionState": "manual",
       "localizations": {
@@ -1629,6 +1646,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guardar en Fotos"
+          }
+        }
+      }
+    },
+    "export.letraPequena.cuerpo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We read no code, but the text is so small that we may miss details a person could see. Zoom in and check."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No leemos ningún código, pero la letra es tan pequeña que quizá se nos escape algún dato que una persona sí vería. Amplía la imagen y míralo."
           }
         }
       }

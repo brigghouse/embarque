@@ -83,6 +83,20 @@ public enum GiroTexto: Sendable, CaseIterable {
     }
 }
 
+public extension [TextoReconocido] {
+    /// `true` si la letra es tan pequeña que el reconocedor se salta líneas que una persona sí lee. Con ella,
+    /// no encontrar un dato en la imagen final no demuestra nada. Se mira en la imagen **sin tapar**: en la
+    /// tapada quedan sobre todo los rótulos, que siempre son pequeños.
+    func letraPequena(en tamano: CGSize) -> Bool {
+        let altos = filter { $0.giro != .espejo }.map { linea in
+            linea.giro == .derecho || linea.giro == .invertido
+                ? linea.caja.height * tamano.height : linea.caja.width * tamano.width
+        }.sorted()
+        guard !altos.isEmpty else { return false }
+        return altos[altos.count / 2] < 18
+    }
+}
+
 /// Un rectángulo que se tapa en la versión publicable.
 public struct ZonaTapada: Equatable, Sendable, Identifiable {
     public enum Origen: Equatable, Hashable, Sendable {

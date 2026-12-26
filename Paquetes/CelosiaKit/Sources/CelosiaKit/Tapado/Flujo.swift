@@ -20,6 +20,8 @@ public struct AnalisisTarjeta: Sendable {
     public let zonas: [ZonaTapada]
     /// Página analizada y total, si venía de un PDF de varias. Las demás páginas no se exportan.
     public var pagina: (numero: Int, total: Int)?
+    /// La comprobación del texto no es de fiar: pásalo a `Publicador` y a `Verificador`.
+    public var letraPequena: Bool { textos.letraPequena(en: imagen.tamano) }
 }
 
 /// Abrir → leer → decodificar → proponer zonas. Sin red y sin escribir en disco.
@@ -92,12 +94,15 @@ public struct Verificador: Sendable {
     /// - Parameters:
     ///   - datos: el archivo exportado, tal como se va a compartir.
     ///   - documento: la tarjeta, para saber qué valores buscar en el texto. Sin ella solo se buscan códigos.
-    public func verificar(datos: Data, documento: BCBPDocumento?) -> ResultadoVerificacion {
+    ///   - letraPequena: el texto se busca igual, pero no encontrar nada no cuenta como comprobado.
+    public func verificar(datos: Data, documento: BCBPDocumento?, letraPequena: Bool = false) -> ResultadoVerificacion {
         let metadatos = Metadatos.encontrados(en: datos)
         guard let imagen = try? ImagenTarjeta(datos: datos) else {
             return ResultadoVerificacion(metadatos: metadatos, textoComprobado: false, codigoComprobado: false)
         }
-        return verificar(imagen: imagen, documento: documento, metadatos: metadatos)
+        var resultado = verificar(imagen: imagen, documento: documento, metadatos: metadatos)
+        if letraPequena { resultado.textoComprobado = false }
+        return resultado
     }
 
     public func verificar(
@@ -134,13 +139,13 @@ public enum Publicador {
     /// - Throws: `ErrorPublicacion`.
     public static func publicarAhora(
         _ imagen: ImagenTarjeta, zonas: [ZonaTapada], documento: BCBPDocumento?,
-        formato: FormatoExportacion = .jpeg(calidad: 0.92), trama: Bool = true
+        formato: FormatoExportacion = .jpeg(calidad: 0.92), trama: Bool = true, letraPequena: Bool = false
     ) throws -> Publicacion {
         guard let tapada = Renderizador.tapar(imagen, zonas: zonas, trama: trama),
               let datos = Renderizador.codificar(tapada, formato: formato) else {
             throw ErrorPublicacion.sinImagen
         }
-        let verificacion = Verificador().verificar(datos: datos, documento: documento)
+        let verificacion = Verificador().verificar(datos: datos, documento: documento, letraPequena: letraPequena)
         return Publicacion(datos: datos, formato: formato, imagen: tapada, verificacion: verificacion)
     }
 
@@ -148,10 +153,10 @@ public enum Publicador {
     /// - Throws: `ErrorPublicacion`.
     public static func publicar(
         _ imagen: ImagenTarjeta, zonas: [ZonaTapada], documento: BCBPDocumento?,
-        formato: FormatoExportacion = .jpeg(calidad: 0.92), trama: Bool = true
+        formato: FormatoExportacion = .jpeg(calidad: 0.92), trama: Bool = true, letraPequena: Bool = false
     ) async throws -> Publicacion {
         try await Task.detached(priority: .userInitiated) {
-            try publicarAhora(imagen, zonas: zonas, documento: documento, formato: formato, trama: trama)
+            try publicarAhora(imagen, zonas: zonas, documento: documento, formato: formato, trama: trama, letraPequena: letraPequena)
         }.value
     }
 

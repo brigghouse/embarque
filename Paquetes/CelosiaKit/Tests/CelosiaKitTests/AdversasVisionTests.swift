@@ -42,7 +42,7 @@ final class AdversasVisionTests: XCTestCase {
         let inicio = Date()
         let analisis = try Analizador.analizarAhora(datos: datos)
         let tiempo = Date().timeIntervalSince(inicio)
-        let publicacion = try Publicador.publicarAhora(analisis.imagen, zonas: analisis.zonas, documento: analisis.documento)
+        let publicacion = try Publicador.publicarAhora(analisis.imagen, zonas: analisis.zonas, documento: analisis.documento, letraPequena: analisis.letraPequena)
         let v = publicacion.verificacion
         print("ADV \(archivo) \(String(format: "%.1f", tiempo)) s; pasadas: \(LectorCodigos().leerConDetalle(analisis.imagen, aFondo: true).estrategia); documento \(analisis.documento != nil)")
         print("ADV   textos: \(analisis.textos.map { "\($0.texto) [\($0.giro)]" })")
@@ -58,6 +58,7 @@ final class AdversasVisionTests: XCTestCase {
             if f < 0.85 { descubiertos.append("«\(t.texto)» al \(f)") }
         }
         print("ADV   descubierto: \(descubiertos); limpio \(v.limpio)")
+        XCTAssertEqual(analisis.letraPequena, archivo == "pequena.jpg", archivo, line: linea)
         XCTAssertEqual(analisis.pagina?.numero, verdad.pagina, archivo, line: linea)
         // Sin tarjeta leída la app nunca da la imagen por buena (`Veredicto.limpioSoloCodigos`).
         XCTAssertFalse(v.limpio && !descubiertos.isEmpty && analisis.documento != nil, "\(archivo): da por bueno \(descubiertos)", line: linea)
@@ -66,7 +67,7 @@ final class AdversasVisionTests: XCTestCase {
 
     func testGirada90() throws { try comprobar("girada-90.png") }
     func testGirada33() throws { try comprobar("girada-33.jpg") }
-    func testPequena() throws { try comprobar("pequena.jpg") }
+    func testPequena() throws { try comprobar("pequena.jpg", cubreTodo: false) }
     func testBorrosa() throws { try comprobar("borrosa.jpg", cubreTodo: false) }
     func testDoble() throws { try comprobar("doble.png") }
     func testCortada() throws { try comprobar("cortada.png", cubreTodo: false) }

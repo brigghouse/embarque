@@ -111,6 +111,9 @@ struct ExportacionVista: View {
 
     // MARK: Veredicto
 
+    /// El lector funcionó, pero con esa letra no encontrar nada no prueba nada: repetirlo no sirve.
+    private var soloLetraPequena: Bool { trabajo.letraPequena && verificacion.codigoComprobado }
+
     private var textoConfirmar: String {
         switch veredicto {
         case .sinComprobar: "export.sinComprobar.confirmar"
@@ -126,7 +129,8 @@ struct ExportacionVista: View {
         case .quedaCodigo: (Texto.t("export.quedaCodigo"), nil)
         case .quedaTexto(let items):
             (Texto.t("export.quedaTexto", items.map(Formato.nombre(item:)).formatted(.list(type: .and).locale(Texto.region))), nil)
-        case .sinComprobar: (Texto.t("export.sinComprobar"), Texto.t("export.sinComprobar.cuerpo"))
+        case .sinComprobar:
+            (Texto.t("export.sinComprobar"), Texto.t(soloLetraPequena ? "export.letraPequena.cuerpo" : "export.sinComprobar.cuerpo"))
         case .metadatos: (Texto.t("export.metadatos"), Texto.t("export.metadatos.cuerpo"))
         }
     }
@@ -194,7 +198,7 @@ struct ExportacionVista: View {
             }
             if sePuedeCompartir {
                 compartir
-            } else if veredicto == .sinComprobar || veredicto == .metadatos {
+            } else if (veredicto == .sinComprobar && !soloLetraPequena) || veredicto == .metadatos {
                 BotonPrincipal(
                     titulo: Texto.t(repitiendo ? "comun.cargando.comprobando" : "export.repetir"), cargando: repitiendo
                 ) { repetir() }
@@ -246,10 +250,10 @@ struct ExportacionVista: View {
     private func repetir() {
         repitiendo = true
         let datos = lista.publicacion.datos
-        let documento = trabajo.documento
+        let documento = trabajo.documento, letraPequena = trabajo.letraPequena
         Task {
             verificacion = await Task.detached(priority: .userInitiated) {
-                Verificador().verificar(datos: datos, documento: documento)
+                Verificador().verificar(datos: datos, documento: documento, letraPequena: letraPequena)
             }.value
             repitiendo = false
             prepararArchivo()

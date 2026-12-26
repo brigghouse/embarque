@@ -73,6 +73,7 @@ final class NucleoVisionTests: XCTestCase {
     func testLaPropuestaCubreElCodigoDeLasCuatroTarjetas() throws {
         for archivo in Self.tarjetas {
             let analisis = Analizador.analizar(try imagen(archivo))
+            XCTAssertFalse(analisis.letraPequena, archivo)
             let caja = try XCTUnwrap(muestra(archivo).cajaCodigo).rect
             let zona = try XCTUnwrap(analisis.zonas.first { $0.origen == .codigo }, archivo).rect
             // La caja del manifiesto incluye el margen blanco: basta con cubrir su centro casi entero.
