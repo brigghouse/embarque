@@ -19,14 +19,12 @@ enum Formato {
         [operadora, numero].map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: " ")
     }
 
-    static func ruta(_ origen: String, _ destino: String) -> String { origen + " → " + destino }
-
     /// Nombre del campo («Localizador»), del catálogo del núcleo.
     static func nombre(item: Int) -> String {
         CatalogoCampos.ficha(item: item)?.nombre.texto() ?? Texto.t("campo.generico", item)
     }
 
-    static func nombre(_ riesgo: BCBPRiesgo) -> String { Texto.t("riesgo.\(riesgo.rawValue)") }
+    static func nombreRiesgo(_ riesgo: BCBPRiesgo) -> String { CatalogoCampos.nombre(riesgo).texto() }
     static func nombre(_ seccion: BCBPSeccion) -> String { Texto.t("grupo.\(seccion.rawValue)") }
 
     /// Valor para enseñar: sin relleno; `nil` si la aerolínea no lo rellenó.
@@ -51,13 +49,12 @@ enum Formato {
 
     static func anio(_ fecha: Date) -> Int { BCBPFechas.calendario.component(.year, from: fecha) }
 
-    /// «XX 9041 · 14 feb · 14C · Y», para el historial.
+    /// «XX 9041, 14 feb, 14C», para el historial.
     static func resumen(_ vuelo: RegistroVuelo) -> String {
         var partes = [Self.vuelo(operadora: vuelo.operadora, numero: vuelo.vuelo)]
         if let fecha = vuelo.fecha { partes.append(fechaCorta(fecha)) }
         if let asiento = vuelo.asiento.flatMap(asiento) { partes.append(asiento) }
-        partes.append(vuelo.cabina)
-        return partes.filter { !$0.isEmpty }.joined(separator: " · ")
+        return partes.filter { !$0.isEmpty }.joined(separator: ", ")
     }
 }
 

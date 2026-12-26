@@ -54,7 +54,7 @@ public struct ResultadoVerificacion: Equatable, Sendable {
 /// La parte del verificador que no depende de Vision: decide con lo que se leyó en la imagen final.
 public enum EvaluadorVerificacion {
     /// No recibe las zonas a propósito: algo legible cuenta aunque caiga dentro de una zona, porque
-    /// eso querría decir que la zona no se pintó bien. La trama no necesita ninguna excepción.
+    /// eso querría decir que la zona no se pintó bien.
     public static func evaluar(
         lecturas: [LecturaCodigo], textos: [TextoReconocido], documento: BCBPDocumento?,
         tamano: CGSize = CGSize(width: 1, height: 1),

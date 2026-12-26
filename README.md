@@ -31,7 +31,8 @@ describir el formato.
 | `Compartido/` | Tema, componentes, textos y pantallas que usan la app y la extensión |
 | `Paquetes/CelosiaKit/` | Paquete Swift local con el núcleo (BCBP, lectura con Vision, tapado, verificador, historial) y sus pruebas |
 | `CelosiaTests/`, `CelosiaUITests/` | Pruebas unitarias de la app y pruebas de interfaz |
-| `Diseno/` | Material del diseño |
+| `Pruebas/escenas/` | Fotogramas simulados de la cámara, con lo que debe leerse en cada uno |
+| `Diseno/` | Icono y su generador, y capturas de la ficha |
 | `.github/workflows/ci.yml` | Compila para el simulador y pasa las pruebas en `macos-26` |
 | `.github/workflows/release.yml` | Compila en Release sin firmar y comprueba argumentos de prueba, extensión y privacidad |
 | `.github/workflows/capturas.yml` | Capturas de la ficha, a mano |
@@ -55,11 +56,14 @@ Sin Mac: cada push a `main` lanza el flujo `ci` en GitHub Actions.
 
 ## Datos de prueba
 
-Las tarjetas de muestra y los vectores de las pruebas son inventados, salvo los dos ejemplos
+Las tarjetas de muestra (aerolínea incluida) y los vectores de las pruebas son inventados, salvo los dos ejemplos
 públicos de la *BCBP Implementation Guide* de IATA, que solo se usan en las pruebas.
 
 Las ciudades de los aeropuertos (`Compartido/Recursos/aeropuertos.json`) salen de
 [OurAirports](https://ourairports.com/data/), dominio público, y de Wikidata, CC0, con `herramientas/generar_aeropuertos.py`.
+
+El icono parte del código de barras de [Lucide](https://lucide.dev) (ISC). Las tarjetas de muestra usan Inter y B612
+(SIL OFL 1.1, con su licencia en `herramientas/fuentes/`) y un avión de [Phosphor Icons](https://phosphoricons.com) (MIT).
 
 ## Licencia
 

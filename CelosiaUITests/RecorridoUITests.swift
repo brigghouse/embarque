@@ -51,8 +51,17 @@ final class RecorridoUITests: XCTestCase {
     }
 
     private func abrirMuestra(_ letra: String) {
-        tocar("muestra.\(letra)")
+        let destino = esperar("muestra.\(letra)")
+        for _ in 0..<6 where !destino.isHittable || destino.frame.midX > app.frame.width {
+            destino.frame.minY > app.frame.height * 0.7 ? app.swipeUp(velocity: .slow) : elemento("muestra.b").swipeLeft()
+        }
+        destino.tap()
         esperar("resultado.ruta", 90)
+    }
+
+    private func atras() {
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(1)
     }
 
     // MARK: Recorrido principal
@@ -63,20 +72,27 @@ final class RecorridoUITests: XCTestCase {
         captura("01-inicio")
         abrirMuestra("b")
         captura("02-resultado")
-        XCTAssertTrue(elemento("medidor").exists)
+        XCTAssertTrue(elemento("resultado.altos").exists)
 
         tocar("campo.7")
         esperar("detalle.nombre")
-        captura("03-detalle-media")
+        sleep(1)
+        captura("03-detalle")
         app.swipeUp()
         esperar("detalle.consejo")
-        captura("04-detalle-grande")
-        elemento("cerrar").tap()
+        captura("04-detalle-abajo")
+        atras()
 
-        for paso in 1...4 {
-            app.swipeUp()
-            captura("05-resultado-\(paso)")
-        }
+        esperar("resultado.ruta")
+        app.swipeUp()
+        captura("05-resultado-1")
+        app.swipeUp()
+        captura("05-resultado-2")
+        tocar("resultado.todos")
+        esperar("campo.11")
+        sleep(1)
+        captura("05-todos")
+        atras()
 
         elemento("resultado.publicable").tap()
         esperar("editor.comprobar")
@@ -153,7 +169,7 @@ final class RecorridoUITests: XCTestCase {
         arrancar()
         abrirMuestra("c")
         captura("20-resultado-dos-tramos")
-        elemento("tramo.2").tap()
+        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "resultado.ruta").count, 2, "Un vuelo por tramo")
         elemento("resultado.publicable").tap()
         let lienzo = esperar("editor.lienzo")
         let a = lienzo.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.48))
@@ -253,26 +269,25 @@ final class RecorridoUITests: XCTestCase {
 
     func testBienvenidaHistorialYAjustes() {
         arrancar(["-conBienvenida"])
-        for paso in 1...3 {
-            let seguir = esperar("bienvenida.seguir")
-            sleep(1)
-            captura("50-bienvenida-\(paso)")
-            seguir.tap()
-        }
-        esperar("inicio.historial").tap()
+        let seguir = esperar("bienvenida.seguir")
+        sleep(3)
+        captura("50-bienvenida")
+        seguir.tap()
+        tocar("inicio.historial")
         sleep(1)
         captura("51-historial-vacio")
-        esperar("cerrar").tap()
+        atras()
+        app.swipeDown()
         abrirMuestra("c")
         elemento("resultado.guardar").tap()
         captura("52-guardado")
-        app.navigationBars.buttons.firstMatch.tap()
-        esperar("inicio.historial").tap()
+        atras()
+        tocar("inicio.historial")
         esperar("vuelo")
         sleep(1)
         XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "vuelo").count, 2)
         captura("53-historial")
-        esperar("cerrar").tap()
+        atras()
 
         esperar("inicio.ajustes").tap()
         esperar("ajustes.borrarDatos")
@@ -297,16 +312,16 @@ final class RecorridoUITests: XCTestCase {
         app.swipeDown()
         esperar("ajustes.borrarDatos").tap()
         app.alerts.buttons["Borrar todos los datos"].tap()
-        esperar("bienvenida.saltar").tap()
-        esperar("inicio.historial").tap()
-        XCTAssertTrue(app.staticTexts["Aquí no hay nada, y está bien"].waitForExistence(timeout: 10))
+        esperar("bienvenida.seguir").tap()
+        tocar("inicio.historial")
+        XCTAssertTrue(app.staticTexts["Ningún vuelo guardado"].waitForExistence(timeout: 10))
     }
 
     // MARK: Inglés, oscuro y letra grande
 
     func testInglesOscuro() {
         arrancar(idioma: "en", oscuro: true)
-        XCTAssertEqual(esperar("inicio.titulo").label, "What's in your boarding pass?")
+        XCTAssertEqual(esperar("inicio.titulo").label, "See what your boarding pass holds and cover it before you share it.")
         captura("60-en-inicio")
         abrirMuestra("d")
         captura("61-en-resultado")
@@ -356,14 +371,8 @@ final class RecorridoUITests: XCTestCase {
     private func capturasDeTienda(_ prefijo: String, idioma: String) {
         arrancar(idioma: idioma)
         esperar("inicio.titulo")
-        // Inicio no se usa: en el simulador avisa de que no hay cámara.
-        esperar("inicio.ajustes").tap()
-        esperar("ajustes.limites").tap()
         sleep(2)
-        captura(prefijo + "-5-limites")
-        app.navigationBars.buttons.firstMatch.tap()
-        esperar("cerrar").tap()
-        sleep(1)
+        captura(prefijo + "-5-inicio")
         abrirMuestra("b")
         sleep(1)
         captura(prefijo + "-1-resultado")
@@ -371,10 +380,9 @@ final class RecorridoUITests: XCTestCase {
         // Recién arrancado, el simulador grande pierde a veces el primer toque.
         if !elemento("detalle.nombre").waitForExistence(timeout: 15) { elemento("campo.7").tap() }
         esperar("detalle.nombre")
-        app.swipeUp()
         sleep(1)
         captura(prefijo + "-2-detalle")
-        elemento("cerrar").tap()
+        atras()
         esperar("resultado.publicable").tap()
         esperar("editor.comprobar")
         sleep(1)
@@ -399,14 +407,14 @@ final class RecorridoUITests: XCTestCase {
             throw XCTSkip("La hoja del sistema no enseña la extensión en este simulador")
         }
         icono.tap()
-        let publicable = app.buttons["Crear versión publicable"].firstMatch
+        let publicable = app.buttons["Tapar y compartir"].firstMatch
         let leida = publicable.waitForExistence(timeout: 90)
         captura("81-extension")
         guard leida else { return XCTFail("La extensión no ha leído la tarjeta") }
         publicable.tap()
         sleep(3)
         captura("82-extension-editor")
-        app.buttons["Comprobar y exportar"].firstMatch.tap()
+        app.buttons["Comprobar"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Nuestro lector ya no lee ningún código"].waitForExistence(timeout: 90))
         sleep(1)
         captura("83-extension-export")

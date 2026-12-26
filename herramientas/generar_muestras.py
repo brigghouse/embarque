@@ -6,10 +6,9 @@ Salida: Celosia/Recursos/Muestras/ (códigos sueltos, tarjetas ficticias, casos 
 la cadena no coincide.
 
 Dependencias, con versiones fijadas para que la salida sea reproducible:
-    pip install zxing-cpp==2.3.0 Pillow==13.0.0
+    pip install zxing-cpp==2.3.0 Pillow==13.0.0 playwright   (y Google Chrome)
     zxing-cpp: Apache-2.0. Pillow: MIT-CMU (HPND).
-Tipografía de las tarjetas: DejaVu Sans Mono (licencia libre Bitstream Vera / DejaVu), la del
-sistema (paquete fonts-dejavu-core). No se incluye en la app: solo queda dibujada en las imágenes.
+La maqueta de la tarjeta, sus tipografías y sus licencias están en `tarjeta_html.py`.
 
 Personas, reservas y billetes son inventados. El diseño de la tarjeta es propio: no imita a
 ninguna aerolínea y lleva la palabra MUESTRA.
@@ -25,14 +24,13 @@ import time
 from pathlib import Path
 
 import zxingcpp
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
+
+import tarjeta_html
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "Celosia" / "Recursos" / "Muestras"
-FUENTE = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
-FUENTE_NEGRITA = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 SEMILLA = 20261224
-ANCHO, ALTO = 1600, 700
 
 # Vectores A-D del plan (sección 8). Los espacios cuentan.
 CADENAS = {
@@ -61,10 +59,6 @@ CONDICIONALES = {
 }
 URL_QR_WEB = "https://example.com/"
 MODULO_MINIMO = 4
-
-
-def fuente(tamano: int, negrita: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(FUENTE_NEGRITA if negrita else FUENTE, tamano)
 
 
 def obligatorios(cadena: str) -> dict:
@@ -117,67 +111,26 @@ def caja_normalizada(caja: tuple, ancho: int, alto: int) -> dict:
     }
 
 
-def tarjeta(letra: str) -> tuple[Image.Image, dict]:
-    """Dibuja la tarjeta ficticia y devuelve la imagen y sus cajas (en píxeles)."""
+# Lo que una tarjeta impresa lleva y el código no. Horas y puertas inventadas.
+IMPRESO = {
+    "A": {"ciudad_origen": "Madrid", "ciudad_destino": "Gran Canaria", "fecha": "14 FEB", "hora": "07:35", "puerta": "H12"},
+    "B": {"ciudad_origen": "Gran Canaria", "ciudad_destino": "Londres", "fecha": "21 JUN", "hora": "10:25", "puerta": "B14"},
+    "C": {"ciudad_origen": "Barcelona", "ciudad_destino": "Fráncfort", "fecha": "27 OCT", "hora": "16:10", "puerta": "A07"},
+    "D": {"ciudad_origen": "Madrid", "ciudad_destino": "Gran Canaria", "fecha": "14 FEB", "hora": "07:35", "puerta": "H12"},
+}
+
+
+def maqueta(letra: str) -> str:
     cadena = CADENAS[letra]
-    datos = obligatorios(cadena)
+    datos = obligatorios(cadena) | IMPRESO[letra]
     extra = CONDICIONALES[letra]
     simbologia, formato = SIMBOLOGIAS[letra]
-
-    imagen = Image.new("RGB", (ANCHO, ALTO), (250, 248, 242))
-    dibujo = ImageDraw.Draw(imagen)
-    tinta, tenue = (24, 26, 30), (110, 112, 118)
-    dibujo.rectangle((0, 0, ANCHO - 1, ALTO - 1), outline=tinta, width=3)
-    dibujo.rectangle((0, 0, ANCHO, 84), fill=tinta)
-    dibujo.text((40, 20), "TARJETA DE EMBARQUE / BOARDING PASS", font=fuente(36, True), fill=(250, 248, 242))
-    dibujo.text((1250, 20), "MUESTRA", font=fuente(36, True), fill=(250, 248, 242))
-    dibujo.line((990, 84, 990, ALTO), fill=tenue, width=2)
-
-    cajas_texto: list[dict] = []
-
-    def campo(x: int, y: int, etiqueta: str, valor: str, item: int | None, tamano: int = 40) -> None:
-        dibujo.text((x, y), etiqueta, font=fuente(20), fill=tenue)
-        tipo = fuente(tamano, True)
-        dibujo.text((x, y + 30), valor, font=tipo, fill=tinta)
-        if item is not None and valor:
-            cajas_texto.append({"item": item, "texto": valor, "caja": dibujo.textbbox((x, y + 30), valor, font=tipo)})
-
-    # Nombre: apellido y nombre de pila como cajas separadas (se proponen tapar los dos).
-    dibujo.text((40, 110), "PASAJERO / PASSENGER", font=fuente(20), fill=tenue)
-    tipo_nombre = fuente(44, True)
-    dibujo.text((40, 140), datos["apellido"], font=tipo_nombre, fill=tinta)
-    cajas_texto.append({"item": 11, "texto": datos["apellido"],
-                        "caja": dibujo.textbbox((40, 140), datos["apellido"], font=tipo_nombre)})
-    x_pila = 40 + int(dibujo.textlength(datos["apellido"] + " ", font=tipo_nombre))
-    dibujo.text((x_pila, 140), datos["pila"], font=tipo_nombre, fill=tinta)
-    cajas_texto.append({"item": 11, "texto": datos["pila"],
-                        "caja": dibujo.textbbox((x_pila, 140), datos["pila"], font=tipo_nombre)})
-
-    campo(40, 230, "DE / FROM", datos["origen"], None, 72)
-    campo(300, 230, "A / TO", datos["destino"], None, 72)
-    campo(560, 230, "VUELO / FLIGHT", f'{datos["operadora"]} {datos["vuelo"]}', None, 56)
-    campo(40, 380, "DÍA / DAY", datos["dia"], None)
-    campo(240, 380, "CABINA / CABIN", datos["cabina"], None)
-    campo(480, 380, "ASIENTO / SEAT", datos["asiento"], None)
-    campo(740, 380, "SEC. / SEQ", datos["secuencia"], 107)
-    campo(40, 490, "LOCALIZADOR / BOOKING REF", datos["localizador"], 7)
-    if 142 in extra:
-        campo(480, 490, "BILLETE / TICKET", extra[142], 142)
-    if 236 in extra:
-        campo(40, 590, "VIAJERO FRECUENTE / FREQUENT FLYER", extra[236], 236, 34)
-    if 23 in extra:
-        campo(560, 590, "EQUIPAJE / BAG TAG", extra[23], 23, 34)
-
-    # Código, centrado en la columna derecha.
-    imagen_codigo = codigo(formato, cadena, 520)
-    hueco = (1000, 100, ANCHO - 10, ALTO - 20)
-    if imagen_codigo.width > hueco[2] - hueco[0] or imagen_codigo.height > hueco[3] - hueco[1]:
-        sys.exit(f"ERROR: el código de la tarjeta {letra} no cabe ({imagen_codigo.size})")
-    x = hueco[0] + (hueco[2] - hueco[0] - imagen_codigo.width) // 2
-    y = hueco[1] + (hueco[3] - hueco[1] - imagen_codigo.height) // 2
-    imagen.paste(imagen_codigo.convert("RGB"), (x, y))
-    caja_codigo = (x, y, x + imagen_codigo.width, y + imagen_codigo.height)
-    return imagen, {"codigo": caja_codigo, "texto": cajas_texto}
+    datos["vuelo"] = f'{datos["operadora"]} {datos["vuelo"]}'
+    datos["asiento"] = datos["asiento"].lstrip("0")
+    datos["operado"] = "Vuelo operado por Garoé Air."
+    datos |= {"billete": extra.get(142), "viajero": extra.get(236), "maleta": extra.get(23)}
+    lineal = simbologia == "pdf417"
+    return tarjeta_html.pagina(datos, codigo(formato, cadena, 1100 if lineal else 560), lineal)
 
 
 def comprobar_cadenas() -> None:
@@ -217,16 +170,18 @@ def main() -> None:
 
     # 2. Tarjetas ficticias.
     tarjetas: dict[str, tuple[Image.Image, dict]] = {}
+    pintadas = tarjeta_html.pintar({letra: maqueta(letra) for letra in SIMBOLOGIAS})
     for letra, (simbologia, _) in SIMBOLOGIAS.items():
         nombre = f"tarjeta-{letra}.png"
-        imagen, cajas = tarjeta(letra)
+        imagen, cajas = pintadas[letra]
         releer(imagen, CADENAS[letra], nombre)
-        imagen.save(SALIDA / nombre)
+        imagen.save(SALIDA / nombre, optimize=True)
         tarjetas[letra] = (imagen, cajas)
         oraculo[nombre] = entrada(CADENAS[letra], simbologia, imagen, cajas)
 
     # 3. La B girada 7 grados sobre un fondo de mesa, con ruido, en JPEG.
     original, _ = tarjetas["B"]
+    original = original.resize((1600, 660), Image.LANCZOS)
     girada = original.convert("RGBA").rotate(7, resample=Image.BICUBIC, expand=True)
     mesa = Image.new("RGB", (girada.width + 160, girada.height + 160), (133, 94, 66))
     pixeles_mesa = mesa.load()
@@ -265,7 +220,7 @@ def main() -> None:
 
     # 6. PDF de una página con la tarjeta A (fechas fijas para que el archivo no cambie).
     fecha = time.gmtime(1798070400)  # 2026-12-24
-    tarjetas["A"][0].save(SALIDA / "tarjeta-A.pdf", "PDF", resolution=150.0,
+    tarjetas["A"][0].save(SALIDA / "tarjeta-A.pdf", "PDF", resolution=300.0,
                           title="Tarjeta de muestra A", creationDate=fecha, modDate=fecha)
     oraculo["tarjeta-A.pdf"] = entrada(CADENAS["A"], "pdf417", tarjetas["A"][0], tarjetas["A"][1])
 

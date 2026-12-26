@@ -30,6 +30,21 @@ public struct LectorCodigos: LectorCodigosProtocolo {
         leerConDetalle(imagen).lecturas
     }
 
+    /// Una mirada rápida a un fotograma de la cámara, para repetirla varias veces por segundo.
+    /// Devuelve la tarjeta de embarque si la hay; si no, cualquier otro código que se pueda leer.
+    public static func leerFotograma(_ imagen: ImagenTarjeta) -> LecturaCodigo? {
+        let lector = LectorCodigos(exhaustivo: false)
+        let predeterminada = VNDetectBarcodesRequest.defaultRevision
+        let anteriores = VNDetectBarcodesRequest.supportedRevisions.filter { $0 != predeterminada }
+        var otro: LecturaCodigo?
+        for revision in [nil] + anteriores.map(Optional.some) {
+            let leidas = autoreleasepool { lector.detectar(imagen.cgImage, revision: revision, vista: nil) } ?? []
+            if let tarjeta = leidas.first(where: { BCBPDecodificador.esTarjeta($0.carga) }) { return tarjeta }
+            otro = otro ?? leidas.first { !$0.carga.isEmpty && $0.simbologia != .lineal }
+        }
+        return otro
+    }
+
     /// Como `leer`, y además dice qué pasadas aportaron algo y si Vision llegó a ejecutarse.
     /// `ejecutado` es `false` si falló cualquiera de las pasadas básicas: no se da por mirado lo que no se miró.
     /// - Parameter aFondo: si no aparece nada en una imagen grande, busca además en trozos de un cuarto. Son

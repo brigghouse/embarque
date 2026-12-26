@@ -5,7 +5,7 @@ import UIKit
 final class PersianaVista: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = UIColor(named: "mostrador") ?? .systemBackground
+        backgroundColor = .systemGroupedBackground
         isOpaque = true
         autoresizingMask = [.flexibleWidth, .flexibleHeight]
     }

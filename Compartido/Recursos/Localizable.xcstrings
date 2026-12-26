@@ -1,3763 +1,3593 @@
 {
-  "sourceLanguage": "es",
-  "strings": {
-    "ajustes.acerca": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About"
+  "sourceLanguage" : "es",
+  "strings" : {
+    "ajustes.acerca" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acerca de"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de"
           }
         }
       }
     },
-    "ajustes.borrarDatos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete all data"
+    "ajustes.borrarDatos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all data"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar todos los datos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar todos los datos"
           }
         }
       }
     },
-    "ajustes.borrarDatos.confirmar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History and settings are deleted. The app goes back to a fresh install."
+    "ajustes.borrarDatos.confirmar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved flights and settings are deleted. This can’t be undone."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se borran el historial y los ajustes. La app queda como recién instalada."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se borran los vuelos guardados y los ajustes. No se puede deshacer."
           }
         }
       }
     },
-    "ajustes.borrarDatos.fallo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History couldn't be deleted. The data is still on the iPhone."
+    "ajustes.borrarDatos.fallo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The flights couldn’t be deleted. They’re still on the iPhone."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido borrar el historial. Los datos siguen en el iPhone."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido borrar los vuelos. Siguen en el iPhone."
           }
         }
       }
     },
-    "ajustes.calidad": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quality"
+    "ajustes.calidad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quality"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calidad"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calidad"
           }
         }
       }
     },
-    "ajustes.calidad.alta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "High (JPEG)"
+    "ajustes.calidad.alta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High (JPEG)"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alta (JPEG)"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alta (JPEG)"
           }
         }
       }
     },
-    "ajustes.calidad.media": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium (JPEG)"
+    "ajustes.calidad.media" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium (JPEG)"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Media (JPEG)"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media (JPEG)"
           }
         }
       }
     },
-    "ajustes.calidad.sinPerdida": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Maximum (PNG)"
+    "ajustes.calidad.sinPerdida" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximum (PNG)"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Máxima (PNG)"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máxima (PNG)"
           }
         }
       }
     },
-    "ajustes.datos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Data"
+    "ajustes.datos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Datos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos"
           }
         }
       }
     },
-    "ajustes.exportacion": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export"
+    "ajustes.exportacion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportación"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportación"
           }
         }
       }
     },
-    "ajustes.guardarAuto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save every flight to history"
+    "ajustes.guardarAuto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save every flight you read"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar cada vuelo en el historial"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar cada vuelo leído"
           }
         }
       }
     },
-    "ajustes.guardarAuto.nota": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Off by default."
+    "ajustes.guardarAuto.nota" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off by default."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desactivado por defecto."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado por defecto."
           }
         }
       }
     },
-    "ajustes.licencias": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licences"
+    "ajustes.licencias" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licences"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licencias"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencias"
           }
         }
       }
     },
-    "ajustes.limites": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What Celosía doesn't detect"
+    "ajustes.limites" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What Celosía doesn't detect"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que Celosía no detecta"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que Celosía no detecta"
           }
         }
       }
     },
-    "ajustes.noAfiliacion": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía isn't affiliated with IATA or any airline. It can't be used to board and doesn't look up bookings."
+    "ajustes.noAfiliacion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía isn't affiliated with IATA or any airline. It can't be used to board and doesn't look up bookings."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía no está afiliada a IATA ni a ninguna aerolínea. No sirve para embarcar ni consulta reservas."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía no está afiliada a IATA ni a ninguna aerolínea. No sirve para embarcar ni consulta reservas."
           }
         }
       }
     },
-    "ajustes.privacidad": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy"
+    "ajustes.privacidad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacidad"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacidad"
           }
         }
       }
     },
-    "ajustes.version": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version %@"
+    "ajustes.version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versión %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión"
           }
         }
       }
     },
-    "ajustes.web": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On the web"
+    "ajustes.web" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the web"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En la web"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la web"
           }
         }
       }
     },
-    "ajustes.web.codigo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source code"
+    "ajustes.web.codigo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Código fuente"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código fuente"
           }
         }
       }
     },
-    "ajustes.web.pista": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens in your browser"
+    "ajustes.web.pista" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens in your browser"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se abre en el navegador"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre en el navegador"
           }
         }
       }
     },
-    "ajustes.web.privacidad": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy policy"
+    "ajustes.web.privacidad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Política de privacidad"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
           }
         }
       }
     },
-    "ajustes.web.soporte": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Support"
+    "ajustes.web.soporte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soporte"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte"
           }
         }
       }
     },
-    "bienvenida.1.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The barcode and the printed text carry your name, your booking reference and sometimes your frequent flyer number."
+    "bienvenida.leer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads the code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El código y el texto impreso llevan tu nombre, el localizador de la reserva y, a veces, tu número de viajero frecuente."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee el código"
           }
         }
       }
     },
-    "bienvenida.1.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your boarding pass says more than it shows"
+    "bienvenida.leer.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows every detail it holds and what someone could do with it."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu tarjeta dice más de lo que parece"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te enseña cada dato que lleva y para qué podría usarlo alguien."
           }
         }
       }
     },
-    "bienvenida.2.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía reads the code, explains each field and prepares an image with those details covered so you can share it."
+    "bienvenida.local" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stays on your iPhone"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía lee el código, te explica cada dato y prepara una imagen con esos datos tapados para que puedas compartirla."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin salir de tu iPhone"
           }
         }
       }
     },
-    "bienvenida.2.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See what it holds, then cover it"
+    "bienvenida.local.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No account, no connection. It never looks up your booking."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mira qué lleva y tápalo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin cuenta y sin conexión. No consulta tu reserva."
           }
         }
       }
     },
-    "bienvenida.3.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No account, no connection, nothing sent anywhere. The app never looks up your booking."
+    "bienvenida.muestra.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample pass with the sensitive details covered"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin cuenta, sin conexión y sin enviar nada a nadie. La app no consulta tu reserva."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjeta de muestra con los datos sensibles tapados"
           }
         }
       }
     },
-    "bienvenida.3.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It all happens on your iPhone"
+    "bienvenida.tapar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covers what’s sensitive"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todo ocurre en tu iPhone"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapa lo sensible"
           }
         }
       }
     },
-    "bienvenida.empezar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get started"
+    "bienvenida.tapar.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your name, booking reference, ticket and code, before you share the photo."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Empezar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu nombre, el localizador, el billete y el código, antes de compartir la foto."
           }
         }
       }
     },
-    "bienvenida.pagina": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Page %1$lld of %2$lld"
+    "bienvenida.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what your boarding pass reveals"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Página %1$lld de %2$lld"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira qué revela tu tarjeta de embarque"
           }
         }
       }
     },
-    "bienvenida.saltar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skip"
+    "bruto.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raw code, %lld characters"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saltar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código en bruto, %lld caracteres"
           }
         }
       }
     },
-    "bruto.a11y": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Raw code, %lld characters"
+    "campo.enTramo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, flight %2$lld"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Código en bruto, %lld caracteres"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, vuelo %2$lld"
           }
         }
       }
     },
-    "campo.generico": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Item %lld"
+    "campo.generico" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item %lld"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ítem %lld"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ítem %lld"
           }
         }
       }
     },
-    "campo.incompleto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "incomplete"
+    "campo.incompleto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "incomplete"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "incompleto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "incompleto"
           }
         }
       }
     },
-    "comun.ajustesSistema": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Settings"
+    "campo.vacio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left empty"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Ajustes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin rellenar"
           }
         }
       }
     },
-    "comun.anioDeducido": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "year inferred"
+    "comun.ajustesSistema" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "año deducido"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes"
           }
         }
       }
     },
-    "comun.borrar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
+    "comun.anioDeducido" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "year inferred"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "año deducido"
           }
         }
       }
     },
-    "comun.cancelar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancel"
+    "comun.borrar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
           }
         }
       }
     },
-    "comun.cargando.comprobando": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Checking the image…"
+    "comun.cancelar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprobando la imagen…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
           }
         }
       }
     },
-    "comun.cargando.leyendo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reading the code…"
+    "comun.cargando.comprobando" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking the image…"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leyendo el código…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando la imagen…"
           }
         }
       }
     },
-    "comun.cerrar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Close"
+    "comun.cargando.leyendo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading the code…"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cerrar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo el código…"
           }
         }
       }
     },
-    "comun.continuar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continue"
+    "comun.cerrar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Continuar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
           }
         }
       }
     },
-    "comun.deshacer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Undo"
+    "comun.continuar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deshacer"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
           }
         }
       }
     },
-    "comun.hecho": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
+    "comun.deshacer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hecho"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deshacer"
           }
         }
       }
     },
-    "comun.sinDato": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "no data"
+    "comun.hecho" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "sin dato"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecho"
           }
         }
       }
     },
-    "detalle.consejo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Advice"
+    "comun.sinDato" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no data"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consejo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sin dato"
           }
         }
       }
     },
-    "detalle.item": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Item %lld"
+    "detalle.consejo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advice"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ítem %lld"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consejo"
           }
         }
       }
     },
-    "detalle.posicion": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Positions %1$lld to %2$lld of %3$lld"
+    "detalle.enElCodigo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Posiciones %1$lld a %2$lld de %3$lld"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En el código"
           }
         }
       }
     },
-    "detalle.queEs": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What it is"
+    "detalle.impreso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It can be read in your photo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qué es"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lee en tu foto"
           }
         }
       }
     },
-    "detalle.quePuedeHacer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What someone could do with it"
+    "detalle.posicion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Positions %1$lld to %2$lld of %3$lld"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qué puede hacer alguien con esto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posiciones %1$lld a %2$lld de %3$lld"
           }
         }
       }
     },
-    "detalle.tramo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leg %lld"
+    "detalle.queEs" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What it is"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tramo %lld"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué es"
           }
         }
       }
     },
-    "detalle.vacio": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your airline left this field empty."
+    "detalle.quePuedeHacer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What someone could do with it"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu aerolínea no rellenó este dato."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué puede hacer alguien con esto"
           }
         }
       }
     },
-    "editor.a11y.abajo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move down"
+    "detalle.soloCodigo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We only found it inside the code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mover abajo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo lo hemos encontrado dentro del código"
           }
         }
       }
     },
-    "editor.a11y.agrandar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make larger"
+    "detalle.vacio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your airline left this field empty."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agrandar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu aerolínea no rellenó este dato."
           }
         }
       }
     },
-    "editor.a11y.arriba": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move up"
+    "editor.a11y.abajo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move down"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mover arriba"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover abajo"
           }
         }
       }
     },
-    "editor.a11y.derecha": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move right"
+    "editor.a11y.agrandar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make larger"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mover a la derecha"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agrandar"
           }
         }
       }
     },
-    "editor.a11y.izquierda": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Move left"
+    "editor.a11y.arriba" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move up"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mover a la izquierda"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover arriba"
           }
         }
       }
     },
-    "editor.a11y.reducir": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make smaller"
+    "editor.a11y.derecha" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move right"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reducir"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a la derecha"
           }
         }
       }
     },
-    "editor.ayuda": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap an area to turn it on or off. Drag on the image to cover something else."
+    "editor.a11y.izquierda" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move left"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toca una zona para activarla o quitarla. Arrastra sobre la imagen para tapar algo más."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover a la izquierda"
           }
         }
       }
     },
-    "editor.comprobar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check and export"
+    "editor.a11y.reducir" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make smaller"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprobar y exportar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reducir"
           }
         }
       }
     },
-    "editor.fallo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The image couldn't be prepared. Close other apps and try again."
+    "editor.ayuda" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag on the image to cover something else."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido preparar la imagen. Cierra otras apps e inténtalo otra vez."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra sobre la imagen para tapar algo más."
           }
         }
       }
     },
-    "editor.letraPequena": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The text is very small, so we can't rely on what we read. Cover your name, booking reference and numbers by hand, or use a closer photo."
+    "editor.comprobar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La letra es muy pequeña y no podemos fiarnos de lo que leemos. Tapa a mano tu nombre, el localizador y los números, o usa una foto más cercana."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobar"
           }
         }
       }
     },
-    "editor.lista.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What gets covered"
+    "editor.fallo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image couldn't be prepared. Close other apps and try again."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qué se tapa"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido preparar la imagen. Cierra otras apps e inténtalo otra vez."
           }
         }
       }
     },
-    "editor.nuevaZona": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "New area"
+    "editor.letraPequena" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text is very small, so we can't rely on what we read. Cover your name, booking reference and numbers by hand, or use a closer photo."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nueva zona"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La letra es muy pequeña y no podemos fiarnos de lo que leemos. Tapa a mano tu nombre, el localizador y los números, o usa una foto más cercana."
           }
         }
       }
     },
-    "editor.pagina": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The PDF has %1$lld pages. Only page %2$lld is prepared; the others are not exported."
+    "editor.lista.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covered"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El PDF tiene %1$lld páginas. Solo se prepara la %2$lld; las demás no se exportan."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapado"
           }
         }
       }
     },
-    "editor.pequena": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The image is small, so we may miss things. Check it carefully."
+    "editor.nuevaZona" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add area"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La imagen es pequeña y puede que no detectemos todo. Revísala bien."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadir zona"
           }
         }
       }
     },
-    "editor.quitarZona": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove area"
+    "editor.pagina" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The PDF has %1$lld pages. Only page %2$lld is prepared; the others are not exported."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitar zona"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El PDF tiene %1$lld páginas. Solo se prepara la %2$lld; las demás no se exportan."
           }
         }
       }
     },
-    "editor.sinTarjeta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't read the pass, so we don't know which text is sensitive. Cover your name, the booking reference and the other numbers by hand."
+    "editor.pequena" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image is small, so we may miss things. Check it carefully."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hemos leído la tarjeta, así que no sabemos qué textos son sensibles. Tapa a mano tu nombre, el localizador y los demás números."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La imagen es pequeña y puede que no detectemos todo. Revísala bien."
           }
         }
       }
     },
-    "editor.sinTexto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't recognise text in the image, and we won't be able to check it afterwards. Cover by hand what you want hidden."
+    "editor.quitarZona" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove area"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hemos reconocido texto en la imagen, y tampoco podremos comprobarlo después. Tapa a mano lo que quieras ocultar."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar zona"
           }
         }
       }
     },
-    "editor.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shareable version"
+    "editor.sinTarjeta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't read the pass, so we don't know which text is sensitive. Cover your name, the booking reference and the other numbers by hand."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versión publicable"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hemos leído la tarjeta, así que no sabemos qué textos son sensibles. Tapa a mano tu nombre, el localizador y los demás números."
           }
         }
       }
     },
-    "editor.zona.a11y.activa": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Covered area: %@, on"
+    "editor.sinTexto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't recognise text in the image, and we won't be able to check it afterwards. Cover by hand what you want hidden."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zona tapada: %@, activa"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hemos reconocido texto en la imagen, y tampoco podremos comprobarlo después. Tapa a mano lo que quieras ocultar."
           }
         }
       }
     },
-    "editor.zona.a11y.inactiva": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uncovered area: %@, off"
+    "editor.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover details"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zona sin tapar: %@, inactiva"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapar datos"
           }
         }
       }
     },
-    "editor.zona.codigo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Barcode"
+    "editor.zona.a11y.activa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covered area: %@, on"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Código de barras"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zona tapada: %@, activa"
           }
         }
       }
     },
-    "editor.zona.manual": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your area %lld"
+    "editor.zona.a11y.inactiva" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uncovered area: %@, off"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zona tuya %lld"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zona sin tapar: %@, inactiva"
           }
         }
       }
     },
-    "error.danado.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We read part of it. The photo may crop it, or it may be damaged."
+    "editor.zona.codigo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcode"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hemos leído una parte. Puede que la foto lo corte o que esté dañado."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código de barras"
           }
         }
       }
     },
-    "error.danado.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The code is incomplete"
+    "editor.zona.manual" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your area %lld"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El código está incompleto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zona tuya %lld"
           }
         }
       }
     },
-    "error.elegirOtra": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose another"
+    "error.danado.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We read part of it. The photo may crop it, or it may be damaged."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir otra"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemos leído una parte. Puede que la foto lo corte o que esté dañado."
           }
         }
       }
     },
-    "error.ilegible.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file isn't an image or PDF we can read."
+    "error.danado.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code is incomplete"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El archivo no es una imagen o un PDF que sepamos leer."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El código está incompleto"
           }
         }
       }
     },
-    "error.ilegible.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We can't open this image"
+    "error.elegirOtra" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No podemos abrir esta imagen"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir otra"
           }
         }
       }
     },
-    "error.noBCBP.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía only understands the standard boarding pass format."
+    "error.ilegible.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file isn't an image or PDF we can read."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía solo entiende el formato estándar de tarjetas de embarque."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo no es una imagen o un PDF que sepamos leer."
           }
         }
       }
     },
-    "error.noBCBP.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There's a code, but it isn't a boarding pass"
+    "error.ilegible.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We can't open this image"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hay un código, pero no es una tarjeta de embarque"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No podemos abrir esta imagen"
           }
         }
       }
     },
-    "error.pdfProtegido.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open it with its password in Files and share a screenshot of the page."
+    "error.noBCBP.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía only understands the standard boarding pass format."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ábrelo con su contraseña en Archivos y comparte una captura de la página."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía solo entiende el formato estándar de tarjetas de embarque."
           }
         }
       }
     },
-    "error.pdfProtegido.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This PDF is protected"
+    "error.noBCBP.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's a code, but it isn't a boarding pass"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este PDF está protegido"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay un código, pero no es una tarjeta de embarque"
           }
         }
       }
     },
-    "error.pegar.corto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Too short: %lld characters, the minimum is 60."
+    "error.pdfProtegido.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open it with its password in Files and share a screenshot of the page."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Faltan caracteres: hay %lld y el mínimo es 60."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ábrelo con su contraseña en Archivos y comparte una captura de la página."
           }
         }
       }
     },
-    "error.pegar.formato": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The text must start with \"M\". This one starts with \"%@\"."
+    "error.pdfProtegido.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This PDF is protected"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El texto debe empezar por «M». Este empieza por «%@»."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este PDF está protegido"
           }
         }
       }
     },
-    "error.pegar.tamano": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An internal size doesn't add up at position %lld. Part of the text may be missing."
+    "error.pegar.corto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too short: %lld characters, the minimum is 60."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un tamaño interno no cuadra en la posición %lld. Puede faltar parte del texto."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faltan caracteres: hay %lld y el mínimo es 60."
           }
         }
       }
     },
-    "error.pegar.tramos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After the M comes the number of legs, 1 to 4."
+    "error.pegar.formato" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text must start with \"M\". This one starts with \"%@\"."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tras la M debe ir el número de tramos, de 1 a 4."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El texto debe empezar por «M». Este empieza por «%@»."
           }
         }
       }
     },
-    "error.sinCodigo.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try a sharper photo, straight on and without glare."
+    "error.pegar.tamano" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An internal size doesn't add up at position %lld. Part of the text may be missing."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba con una foto más nítida, de frente y sin reflejos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un tamaño interno no cuadra en la posición %lld. Puede faltar parte del texto."
           }
         }
       }
     },
-    "error.sinCodigo.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We can't see a code"
+    "error.pegar.tramos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After the M comes the number of legs, 1 to 4."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No vemos ningún código"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tras la M debe ir el número de tramos, de 1 a 4."
           }
         }
       }
     },
-    "escaner.fallo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The camera isn't available. Close this and choose a photo."
+    "error.sinCodigo.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try a sharper photo, straight on and without glare."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La cámara no está disponible. Cierra y elige una foto."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba con una foto más nítida, de frente y sin reflejos."
           }
         }
       }
     },
-    "escaner.guia": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frame the code on your pass"
+    "error.sinCodigo.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We can't see a code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encuadra el código de la tarjeta"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No vemos ningún código"
           }
         }
       }
     },
-    "escaner.linterna.apagar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn flashlight off"
+    "escaner.disparar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take photo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apagar linterna"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer foto"
           }
         }
       }
     },
-    "escaner.linterna.encender": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn flashlight on"
+    "escaner.fallo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera isn’t available"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encender linterna"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara no está disponible"
           }
         }
       }
     },
-    "escaner.noBCBP": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That code isn't a boarding pass. Keep looking."
+    "escaner.fallo.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close other apps using it, or choose a photo."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ese código no es de una tarjeta de embarque. Sigue buscando."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cierra otras apps que la usen o elige una foto."
           }
         }
       }
     },
-    "escaner.preparando": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Getting the camera ready…"
+    "escaner.guia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point at the code on your pass"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preparando la cámara…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apunta al código de la tarjeta"
           }
         }
       }
     },
-    "export.aviso": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check the image before you post it. Something we didn't see may remain, such as another blurred code. We don't look for ID or passport numbers, emails or phone numbers."
+    "escaner.linterna.apagar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn flashlight off"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Revisa la imagen antes de publicarla. Puede quedar algo que no hemos visto, como otro código borroso. No buscamos DNI, pasaporte, correos ni teléfonos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apagar linterna"
           }
         }
       }
     },
-    "export.compartir": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share"
+    "escaner.linterna.encender" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn flashlight on"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartir"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encender linterna"
           }
         }
       }
     },
-    "export.errorArchivo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file to share couldn't be prepared. Your iPhone may be low on space."
+    "escaner.noBCBP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That code isn’t from a boarding pass"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido preparar el archivo para compartir. Puede que falte espacio en el iPhone."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ese código no es de una tarjeta de embarque"
           }
         }
       }
     },
-    "export.errorGuardar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The image couldn't be saved. Try again or use Share."
+    "escaner.sinPermiso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía can’t use the camera"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido guardar la imagen. Inténtalo otra vez o usa Compartir."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía no puede usar la cámara"
           }
         }
       }
     },
-    "export.exportarIgual": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Export anyway"
+    "escaner.sinPermiso.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow it in Settings, or choose a photo."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar de todos modos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da permiso en Ajustes o elige una foto."
           }
         }
       }
     },
-    "export.exportarIgual.confirmar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The image still shows details someone could read. Export it like this?"
+    "export.aviso" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the image before you post it. Something we didn't see may remain, such as another blurred code. We don't look for ID or passport numbers, emails or phone numbers."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La imagen todavía muestra datos que alguien podría leer. ¿Exportarla así?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa la imagen antes de publicarla. Puede quedar algo que no hemos visto, como otro código borroso. No buscamos DNI, pasaporte, correos ni teléfonos."
           }
         }
       }
     },
-    "export.guardada": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved to Photos"
+    "export.compartir" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardada en Fotos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
           }
         }
       }
     },
-    "export.guardar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save to Photos"
+    "export.errorArchivo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file to share couldn't be prepared. Your iPhone may be low on space."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar en Fotos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido preparar el archivo para compartir. Puede que falte espacio en el iPhone."
           }
         }
       }
     },
-    "export.letraPequena.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We read no code, but the text is so small that we may miss details a person could see. Zoom in and check."
+    "export.errorGuardar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image couldn't be saved. Try again or use Share."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No leemos ningún código, pero la letra es tan pequeña que quizá se nos escape algún dato que una persona sí vería. Amplía la imagen y míralo."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido guardar la imagen. Inténtalo otra vez o usa Compartir."
           }
         }
       }
     },
-    "export.leyenda": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solid diamond with no colour: no longer readable. The rest, such as route or date, may still show on the pass."
+    "export.exportarIgual" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export anyway"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rombo relleno y sin color: ya no se lee. Los demás, como la ruta o la fecha, pueden seguir a la vista en el papel."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar de todos modos"
           }
         }
       }
     },
-    "export.limpio": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Our reader can no longer read any code"
+    "export.exportarIgual.confirmar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image still shows details someone could read. Export it like this?"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuestro lector ya no lee ningún código"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La imagen todavía muestra datos que alguien podría leer. ¿Exportarla así?"
           }
         }
       }
     },
-    "export.limpio.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We read the final image again. We don't recognise your name, booking reference, ticket, frequent flyer or bag numbers either. We don't cover route, flight, date or seat."
+    "export.guardada" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to Photos"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hemos releído la imagen final. Tampoco reconocemos tu nombre, el localizador ni los números del billete, de viajero o de maleta. La ruta, el vuelo, la fecha y el asiento no los tapamos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardada en Fotos"
           }
         }
       }
     },
-    "export.metadatos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The file still carries hidden information"
+    "export.guardar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Photos"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El archivo todavía lleva información oculta"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar en Fotos"
           }
         }
       }
     },
-    "export.metadatos.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We found metadata that shouldn't be there. Go back and try another export quality."
+    "export.letraPequena.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We read no code, but the text is so small that we may miss details a person could see. Zoom in and check."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hemos encontrado metadatos que no deberían estar. Vuelve atrás y prueba con otra calidad de exportación."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No leemos ningún código, pero la letra es tan pequeña que quizá se nos escape algún dato que una persona sí vería. Amplía la imagen y míralo."
           }
         }
       }
     },
-    "export.quedaCodigo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A code can still be read: cover this area"
+    "export.limpio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Our reader can no longer read any code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún se lee un código: tapa esta zona"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuestro lector ya no lee ningún código"
           }
         }
       }
     },
-    "export.quedaTexto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Still readable in the image: %@"
+    "export.limpio.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We read the final image again. We don't recognise your name, booking reference, ticket, frequent flyer or bag numbers either. We don't cover route, flight, date or seat."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún se lee en la imagen: %@"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemos releído la imagen final. Tampoco reconocemos tu nombre, el localizador ni los números del billete, de viajero o de maleta. La ruta, el vuelo, la fecha y el asiento no los tapamos."
           }
         }
       }
     },
-    "export.repetir": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Check again"
+    "export.metadatos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file still carries hidden information"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volver a comprobar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El archivo todavía lleva información oculta"
           }
         }
       }
     },
-    "export.sinComprobar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't check the image"
+    "export.metadatos.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We found metadata that shouldn't be there. Go back and try another export quality."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hemos podido comprobar la imagen"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemos encontrado metadatos que no deberían estar. Vuelve atrás y prueba con otra calidad de exportación."
           }
         }
       }
     },
-    "export.sinComprobar.confirmar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing has checked whether the image still shows details. Export it like this?"
+    "export.quedaCodigo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A code can still be read: cover this area"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nadie ha comprobado si la imagen todavía muestra datos. ¿Exportarla así?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún se lee un código: tapa esta zona"
           }
         }
       }
     },
-    "export.sinComprobar.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The reader didn't work, so we don't know whether any details can still be read. Don't trust it without looking."
+    "export.quedaTexto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still readable in the image: %@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El lector no ha funcionado, así que no sabemos si todavía se lee algún dato. No la des por buena sin mirarla."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún se lee en la imagen: %@"
           }
         }
       }
     },
-    "export.sinPermisoFotos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía doesn't have permission to add photos. Allow it in Settings or use Share."
+    "export.repetir" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check again"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía no tiene permiso para añadir fotos. Puedes darlo en Ajustes o usar Compartir."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a comprobar"
           }
         }
       }
     },
-    "export.soloCodigos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We read no code, but that isn't enough"
+    "export.sinComprobar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't check the image"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No leemos ningún código, pero no basta"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hemos podido comprobar la imagen"
           }
         }
       }
     },
-    "export.soloCodigos.confirmar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Have you checked that no codes, name, booking reference or other numbers are showing?"
+    "export.sinComprobar.confirmar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing has checked whether the image still shows details. Export it like this?"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Has mirado que no queden códigos, tu nombre, el localizador ni otros números a la vista?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadie ha comprobado si la imagen todavía muestra datos. ¿Exportarla así?"
           }
         }
       }
     },
-    "export.soloCodigos.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't read your pass. Another app may still read a blurred or cropped code, and we don't know which text is sensitive. If you see a code or your details, cover them."
+    "export.sinComprobar.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The reader didn't work, so we don't know whether any details can still be read. Don't trust it without looking."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hemos podido leer tu tarjeta. Un código borroso o cortado todavía puede leerlo otra app, y no sabemos qué textos son sensibles. Si ves un código o datos tuyos, tápalos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El lector no ha funcionado, así que no sabemos si todavía se lee algún dato. No la des por buena sin mirarla."
           }
         }
       }
     },
-    "export.vista.a11y": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preview of the covered image"
+    "export.sinPermisoFotos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía doesn't have permission to add photos. Allow it in Settings or use Share."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vista previa de la imagen tapada"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía no tiene permiso para añadir fotos. Puedes darlo en Ajustes o usar Compartir."
           }
         }
       }
     },
-    "export.volver": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Go back and cover"
+    "export.soloCodigos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We read no code, but that isn't enough"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volver a tapar"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No leemos ningún código, pero no basta"
           }
         }
       }
     },
-    "ext.taparAMano": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cover by hand"
+    "export.soloCodigos.confirmar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have you checked that no codes, name, booking reference or other numbers are showing?"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tapar a mano"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Has mirado que no queden códigos, tu nombre, el localizador ni otros números a la vista?"
           }
         }
       }
     },
-    "ext.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía"
+    "export.soloCodigos.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't read your pass. Another app may still read a blurred or cropped code, and we don't know which text is sensitive. If you see a code or your details, cover them."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hemos podido leer tu tarjeta. Un código borroso o cortado todavía puede leerlo otra app, y no sabemos qué textos son sensibles. Si ves un código o datos tuyos, tápalos."
           }
         }
       }
     },
-    "ext.verTodos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See all fields"
+    "export.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver todos los campos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobación"
           }
         }
       }
     },
-    "grupo.equipaje": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baggage"
+    "export.vista.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview of the covered image"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Equipaje"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vista previa de la imagen tapada"
           }
         }
       }
     },
-    "grupo.identidad": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Identity"
+    "export.volver" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go back and cover"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Identidad"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a tapar"
           }
         }
       }
     },
-    "grupo.itinerario": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Itinerary"
+    "ext.taparAMano" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover by hand"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Itinerario"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapar a mano"
           }
         }
       }
     },
-    "grupo.reserva": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Booking"
+    "ext.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reserva"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía"
           }
         }
       }
     },
-    "grupo.seguridad": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Security"
+    "grupo.equipaje" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baggage"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seguridad"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipaje"
           }
         }
       }
     },
-    "grupo.tecnicos": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Technical"
+    "grupo.identidad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identity"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Técnicos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identidad"
           }
         }
       }
     },
-    "historial.borrarTodo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete all"
+    "grupo.itinerario" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinerary"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar todo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinerario"
           }
         }
       }
     },
-    "historial.borrarTodo.confirmar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're about to delete every saved flight (%lld). This can't be undone."
+    "grupo.reserva" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booking"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vas a borrar todos los vuelos guardados (%lld). No se puede deshacer."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reserva"
           }
         }
       }
     },
-    "historial.error": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History couldn't be opened on this iPhone. The rest of the app works as usual."
+    "grupo.seguridad" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Security"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se ha podido abrir el historial en este iPhone. El resto de la app funciona igual."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguridad"
           }
         }
       }
     },
-    "historial.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History"
+    "grupo.tecnicos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Technical"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Historial"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Técnicos"
           }
         }
       }
     },
-    "historial.totales": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld flights · %2$lld airports"
+    "historial.borrarTodo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete all"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld vuelos · %2$lld aeropuertos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar todo"
           }
         }
       }
     },
-    "historial.totales.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld flight · %2$lld airports"
+    "historial.borrarTodo.confirmar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're about to delete every saved flight (%lld). This can't be undone."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld vuelo · %2$lld aeropuertos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vas a borrar todos los vuelos guardados (%lld). No se puede deshacer."
           }
         }
       }
     },
-    "historial.vacio.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History is optional and stays on your iPhone. It only keeps route, flight, date, cabin and seat: never your name or booking reference."
+    "historial.error" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved flights couldn’t be opened. The rest of the app works as usual."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El historial es opcional y se queda en tu iPhone. Solo guarda ruta, vuelo, fecha, cabina y asiento: nunca tu nombre ni el localizador."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se han podido abrir los vuelos guardados. El resto de la app funciona igual."
           }
         }
       }
     },
-    "historial.vacio.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing here, and that's fine"
+    "historial.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved flights"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aquí no hay nada, y está bien"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelos guardados"
           }
         }
       }
     },
-    "inicio.ajustes": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings"
+    "historial.totales" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld flights, %2$lld airports"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajustes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld vuelos, %2$lld aeropuertos"
           }
         }
       }
     },
-    "inicio.archivo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Import a file"
+    "historial.totales.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld flight, %2$lld airports"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar un archivo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld vuelo, %2$lld aeropuertos"
           }
         }
       }
     },
-    "inicio.archivo.sub": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image or PDF"
+    "historial.vacio.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save them from a pass you’ve read. Only route, flight, date, cabin and seat are kept, never your name or booking reference."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Imagen o PDF"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guárdalos desde una tarjeta leída. Solo se quedan la ruta, el vuelo, la fecha, la cabina y el asiento, nunca tu nombre ni el localizador."
           }
         }
       }
     },
-    "inicio.escanear": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scan with the camera"
+    "historial.vacio.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No saved flights"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escanear con la cámara"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ningún vuelo guardado"
           }
         }
       }
     },
-    "inicio.escanear.sub": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Point at the code on your pass"
+    "inicio.ajustes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apunta al código de la tarjeta"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
           }
         }
       }
     },
-    "inicio.foto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose a photo"
+    "inicio.archivo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a file"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir una foto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir un archivo"
           }
         }
       }
     },
-    "inicio.foto.sub": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From your library; only the one you pick"
+    "inicio.escanear" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan pass"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De tu fototeca; solo la que elijas"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escanear tarjeta"
           }
         }
       }
     },
-    "inicio.historial": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History"
+    "inicio.foto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a photo"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Historial"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir una foto"
           }
         }
       }
     },
-    "inicio.muestra.a": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One leg, bare minimum"
+    "inicio.historial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un tramo, lo mínimo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historial"
           }
         }
       }
     },
-    "inicio.muestra.b": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With bag and frequent flyer"
+    "inicio.muestra.a" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One flight, no bag"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con maleta y viajero frecuente"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un vuelo, sin maleta"
           }
         }
       }
     },
-    "inicio.muestra.c": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Two legs"
+    "inicio.muestra.b" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With bag and frequent flyer"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dos tramos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con maleta y viajero frecuente"
           }
         }
       }
     },
-    "inicio.muestra.d": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With digital signature"
+    "inicio.muestra.c" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two flights in one code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Con firma digital"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dos vuelos en un código"
           }
         }
       }
     },
-    "inicio.muestra.rotulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sample"
+    "inicio.muestra.d" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With digital signature"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muestra"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con firma digital"
           }
         }
       }
     },
-    "inicio.muestras.nota": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Made-up passes. No person or booking is real."
+    "inicio.muestra.rotulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarjetas inventadas. Ninguna persona ni reserva es real."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra"
           }
         }
       }
     },
-    "inicio.muestras.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try a sample"
+    "inicio.muestras.nota" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Made-up people, bookings and airline."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probar con una muestra"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personas, reservas y aerolínea inventadas."
           }
         }
       }
     },
-    "inicio.pegar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste the code text"
+    "inicio.muestras.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try a sample"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pegar el texto del código"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba con una muestra"
           }
         }
       }
     },
-    "inicio.pegar.sub": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you already copied it"
+    "inicio.pegar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste the code text"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si ya lo tienes copiado"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pegar el texto del código"
           }
         }
       }
     },
-    "inicio.sinCamara.permiso": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía doesn't have permission to use the camera."
+    "inicio.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See what your boarding pass holds and cover it before you share it."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía no tiene permiso para usar la cámara."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mira qué lleva tu tarjeta de embarque y tápalo antes de compartirla."
           }
         }
       }
     },
-    "inicio.sinCamara.simulador": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This device has no camera. Use a photo or a sample."
+    "licencias.1.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code released under the MIT licence. © 2026 Ian Brighouse. It uses no third-party libraries, only Apple's frameworks."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este dispositivo no tiene cámara. Usa una foto o una muestra."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código publicado con licencia MIT. © 2026 Ian Brighouse. No usa bibliotecas de terceros: solo los marcos de Apple."
           }
         }
       }
     },
-    "inicio.subtitulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Read it here before you show it."
+    "licencias.1.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Léela aquí antes de enseñarla."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía"
           }
         }
       }
     },
-    "inicio.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's in your boarding pass?"
+    "licencias.2.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Airports come from OurAirports (ourairports.com), which releases its data into the public domain. City names come from Wikidata (wikidata.org), under CC0."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Qué lleva tu tarjeta de embarque?"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los aeropuertos proceden de OurAirports (ourairports.com), que publica sus datos en el dominio público. Los nombres de las ciudades, de Wikidata (wikidata.org), con licencia CC0."
           }
         }
       }
     },
-    "licencias.1.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Code released under the MIT licence. © 2026 Ian Brighouse. It uses no third-party libraries, only Apple's frameworks."
+    "licencias.2.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Airport cities"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Código publicado con licencia MIT. © 2026 Ian Brighouse. No usa bibliotecas de terceros: solo los marcos de Apple."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ciudades de los aeropuertos"
           }
         }
       }
     },
-    "licencias.1.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía"
+    "licencias.3.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laid out for this app with the Inter and B612 typefaces (SIL OFL licence) and an aeroplane from Phosphor Icons (MIT licence). Airline, names, bookings and flights are made up."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maquetadas para esta app con las tipografías Inter y B612 (licencia SIL OFL) y un avión de Phosphor Icons (licencia MIT). Aerolínea, nombres, reservas y vuelos inventados."
           }
         }
       }
     },
-    "licencias.2.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Airports come from OurAirports (ourairports.com), which releases its data into the public domain. City names come from Wikidata (wikidata.org), under CC0."
+    "licencias.3.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample passes"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los aeropuertos proceden de OurAirports (ourairports.com), que publica sus datos en el dominio público. Los nombres de las ciudades, de Wikidata (wikidata.org), con licencia CC0."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tarjetas de muestra"
           }
         }
       }
     },
-    "licencias.2.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Airport cities"
+    "licencias.4.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía reads the standard bar coded boarding pass (BCBP) format defined by IATA. The names are used only to describe it: IATA hasn't reviewed or endorsed this app, and its document isn't reproduced here."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ciudades de los aeropuertos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía lee el formato estándar de tarjetas de embarque con código de barras (BCBP) que define IATA. Los nombres se usan solo para describirlo: IATA no ha revisado ni avala esta app, y aquí no se reproduce su documento."
           }
         }
       }
     },
-    "licencias.3.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drawn for this app with the DejaVu Sans Mono typeface (Bitstream Vera licence). Names, bookings and flights are made up."
+    "licencias.4.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code format"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dibujadas para esta app con la tipografía DejaVu Sans Mono (licencia Bitstream Vera). Los nombres, las reservas y los vuelos son inventados."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato de los códigos"
           }
         }
       }
     },
-    "licencias.3.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sample passes"
+    "licencias.5.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on the barcode from Lucide (ISC licence)."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tarjetas de muestra"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parte del código de barras de Lucide (licencia ISC)."
           }
         }
       }
     },
-    "licencias.4.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía reads the standard bar coded boarding pass (BCBP) format defined by IATA. The names are used only to describe it: IATA hasn't reviewed or endorsed this app, and its document isn't reproduced here."
+    "licencias.5.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía lee el formato estándar de tarjetas de embarque con código de barras (BCBP) que define IATA. Los nombres se usan solo para describirlo: IATA no ha revisado ni avala esta app, y aquí no se reproduce su documento."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono"
           }
         }
       }
     },
-    "licencias.4.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Code format"
+    "limites.1.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That our reader, going over the final image, no longer finds any code or the details it looks for. It isn't a guarantee. Zoom in and check the whole image before you share it."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Formato de los códigos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que nuestro lector, al releer la imagen final, ya no encuentra códigos ni los datos que busca. No es una garantía. Amplía la imagen y mírala entera antes de compartirla."
           }
         }
       }
     },
-    "limites.1.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "That our reader, going over the final image, no longer finds any code or the details it looks for. It isn't a guarantee. Zoom in and check the whole image before you share it."
+    "limites.1.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the green tick means"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Que nuestro lector, al releer la imagen final, ya no encuentra códigos ni los datos que busca. No es una garantía. Amplía la imagen y mírala entera antes de compartirla."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué significa el visto verde"
           }
         }
       }
     },
-    "limites.1.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What the green tick means"
+    "limites.2.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If there are several codes and one is blurred, cropped or very small, the check may pass while that one is still showing. Another app might read it, so cover it by hand."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Qué significa el visto verde"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si hay varios códigos y uno está borroso, cortado o es muy pequeño, la comprobación puede salir bien aunque ese siga a la vista. Otra app quizá lo lea: tápalo a mano."
           }
         }
       }
     },
-    "limites.2.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If there are several codes and one is blurred, cropped or very small, the check may pass while that one is still showing. Another app might read it, so cover it by hand."
+    "limites.2.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A second code"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si hay varios códigos y uno está borroso, cortado o es muy pequeño, la comprobación puede salir bien aunque ese siga a la vista. Otra app quizá lo lea: tápalo a mano."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un segundo código"
           }
         }
       }
     },
-    "limites.2.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A second code"
+    "limites.3.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We look for the name held in the code. We may miss a different name with no label beside it, or a very short part of yours: “ANA” when the code says “ANAMARIA”."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un segundo código"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscamos el nombre que lleva el código. Se nos puede escapar otro nombre sin rótulo al lado, o una parte muy corta del tuyo: «ANA» si el código dice «ANAMARIA»."
           }
         }
       }
     },
-    "limites.3.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We look for the name held in the code. We may miss a different name with no label beside it, or a very short part of yours: “ANA” when the code says “ANAMARIA”."
+    "limites.3.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other names"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buscamos el nombre que lleva el código. Se nos puede escapar otro nombre sin rótulo al lado, o una parte muy corta del tuyo: «ANA» si el código dice «ANAMARIA»."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otros nombres"
           }
         }
       }
     },
-    "limites.3.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Other names"
+    "limites.4.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We don't look for ID or passport numbers, email addresses or phone numbers. If they appear in the photo, cover them yourself."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otros nombres"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No buscamos números de DNI o pasaporte, correos ni teléfonos. Si aparecen en la foto, tápalos tú."
           }
         }
       }
     },
-    "limites.4.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We don't look for ID or passport numbers, email addresses or phone numbers. If they appear in the photo, cover them yourself."
+    "limites.4.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID and contact details"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No buscamos números de DNI o pasaporte, correos ni teléfonos. Si aparecen en la foto, tápalos tú."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentos y contacto"
           }
         }
       }
     },
-    "limites.4.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID and contact details"
+    "limites.5.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We don't cover them for you: they tell where you are and when. If you'd rather not say, add an area over them."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Documentos y contacto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No los tapamos solos: dicen dónde estás y cuándo. Si no quieres contarlo, añade una zona encima."
           }
         }
       }
     },
-    "limites.5.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We don't cover them for you: they tell where you are and when. If you'd rather not say, add an area over them."
+    "limites.5.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route, flight, date and seat"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No los tapamos solos: dicen dónde estás y cuándo. Si no quieres contarlo, añade una zona encima."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta, vuelo, fecha y asiento"
           }
         }
       }
     },
-    "limites.5.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Route, flight, date and seat"
+    "limites.6.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía doesn't create, copy or change boarding passes, doesn't add them to Wallet and can't be used to board. Use it with your own passes or ones you're allowed to share."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ruta, vuelo, fecha y asiento"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía no crea, copia ni modifica tarjetas de embarque, no las añade a Wallet y no sirve para embarcar. Úsala con tarjetas tuyas o que tengas permiso para compartir."
           }
         }
       }
     },
-    "limites.6.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía doesn't create, copy or change boarding passes, doesn't add them to Wallet and can't be used to board. Use it with your own passes or ones you're allowed to share."
+    "limites.6.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What it is not for"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía no crea, copia ni modifica tarjetas de embarque, no las añade a Wallet y no sirve para embarcar. Úsala con tarjetas tuyas o que tengas permiso para compartir."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para qué no sirve"
           }
         }
       }
     },
-    "limites.6.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What it is not for"
+    "pegar.ayuda" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It starts with M and a digit. Spaces matter."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para qué no sirve"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empieza por M y un número. Los espacios cuentan."
           }
         }
       }
     },
-    "medidor.a11y": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exposure: %1$lld high-risk and %2$lld medium-risk fields"
+    "pegar.leer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exposición: %1$lld datos de riesgo alto y %2$lld de riesgo medio"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer"
           }
         }
       }
     },
-    "medidor.altos.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "high-risk field"
+    "pegar.marcador" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M1SURNAME/NAME…"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dato de riesgo alto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M1APELLIDO/NOMBRE…"
           }
         }
       }
     },
-    "medidor.altos.varios": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "high-risk fields"
+    "pegar.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code text"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "datos de riesgo alto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto del código"
           }
         }
       }
     },
-    "medidor.medios": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "and %lld medium-risk"
+    "pegar.valido" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks like a boarding pass with %lld legs."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "y %lld de riesgo medio"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parece una tarjeta de embarque de %lld tramos."
           }
         }
       }
     },
-    "medidor.medios.solo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld medium-risk"
+    "pegar.valido.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks like a boarding pass with one leg."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld de riesgo medio"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parece una tarjeta de embarque de un tramo."
           }
         }
       }
     },
-    "medidor.ninguno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We found no high-risk fields"
+    "privacidad.1.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía doesn't connect to the internet. It reads the code, explains it and covers the image right here. There's no account, no ads and no usage statistics. Links in Settings open in your browser, only if you tap them."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hemos encontrado datos de riesgo alto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celosía no se conecta a internet. Lee el código, lo explica y tapa la imagen aquí mismo. No hay cuenta, anuncios ni estadísticas de uso. Los enlaces de Ajustes se abren en el navegador, solo si los tocas."
           }
         }
       }
     },
-    "medidor.tapados.a11y": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld can no longer be read in the image"
+    "privacidad.1.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing leaves your iPhone"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ya no se leen en la imagen"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada sale de tu iPhone"
           }
         }
       }
     },
-    "pegar.ayuda": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The text starts with M and a digit. Spaces matter."
+    "privacidad.2.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It only sees the photo or file you pick, and keeps no copy. The covered version is written to a temporary folder so you can share it, and is deleted when you leave that screen."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El texto empieza por M y un número. Los espacios cuentan."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo ve la foto o el archivo que tú eliges, y no guarda copia. La versión tapada se escribe en una carpeta temporal para poder compartirla y se borra al salir de esa pantalla."
           }
         }
       }
     },
-    "pegar.decodificar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See what it holds"
+    "privacidad.2.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your photos"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver qué lleva"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus fotos"
           }
         }
       }
     },
-    "pegar.marcador": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "M1SURNAME/NAME…"
+    "privacidad.3.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s used only while the scanner is open. When the code is read, the app keeps that image in memory so you can cover it. Nothing is recorded or saved."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "M1APELLIDO/NOMBRE…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usa solo mientras el escáner está abierto. Al leer el código, la app se queda con esa imagen en memoria para que puedas taparla. No se graba ni se guarda."
           }
         }
       }
     },
-    "pegar.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paste the code text"
+    "privacidad.3.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pegar el texto del código"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La cámara"
           }
         }
       }
     },
-    "pegar.valido": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looks like a boarding pass with %lld legs."
+    "privacidad.4.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's optional. It keeps route, flight, date, cabin and seat. Never your name, booking reference, ticket, frequent flyer number or the image. Delete it from Saved flights or Settings. It may be part of your iPhone backup."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parece una tarjeta de embarque de %lld tramos."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es opcional. Guarda ruta, vuelo, fecha, cabina y asiento. Nunca tu nombre, el localizador, el billete, el número de viajero ni la imagen. Se borra desde Vuelos guardados o desde Ajustes. Puede formar parte de la copia de seguridad de tu iPhone."
           }
         }
       }
     },
-    "pegar.valido.uno": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looks like a boarding pass with one leg."
+    "privacidad.4.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved flights"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parece una tarjeta de embarque de un tramo."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los vuelos guardados"
           }
         }
       }
     },
-    "privacidad.1.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía doesn't connect to the internet. It reads the code, explains it and covers the image right here. There's no account, no ads and no usage statistics. Links in Settings open in your browser, only if you tap them."
+    "privacidad.5.cuerpo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you share or save an image, it leaves the app and depends on where you send it. Look at it carefully first."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celosía no se conecta a internet. Lee el código, lo explica y tapa la imagen aquí mismo. No hay cuenta, anuncios ni estadísticas de uso. Los enlaces de Ajustes se abren en el navegador, solo si los tocas."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando compartes o guardas una imagen, sale de la app y ya depende de dónde la envíes. Mírala bien antes."
           }
         }
       }
     },
-    "privacidad.1.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing leaves your iPhone"
+    "privacidad.5.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you share"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nada sale de tu iPhone"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lo que compartes"
           }
         }
       }
     },
-    "privacidad.2.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It only sees the photo or file you pick, and keeps no copy. The covered version is written to a temporary folder so you can share it, and is deleted when you leave that screen."
+    "resultado.altos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld high-risk details"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo ve la foto o el archivo que tú eliges, y no guarda copia. La versión tapada se escribe en una carpeta temporal para poder compartirla y se borra al salir de esa pantalla."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld datos de riesgo alto"
           }
         }
       }
     },
-    "privacidad.2.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your photos"
+    "resultado.altos.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One high-risk detail"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tus fotos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un dato de riesgo alto"
           }
         }
       }
     },
-    "privacidad.3.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's used only while the scanner is open, to read the code. Nothing is recorded."
+    "resultado.asiento" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seat"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se usa solo mientras el escáner está abierto, para leer el código. No se graba nada."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asiento"
           }
         }
       }
     },
-    "privacidad.3.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The camera"
+    "resultado.bruto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code text"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La cámara"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texto del código"
           }
         }
       }
     },
-    "privacidad.4.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It's optional. It keeps route, flight, date, cabin and seat. Never your name, booking reference, ticket, frequent flyer number or the image. Delete it from History or Settings. It may be part of your iPhone backup."
+    "resultado.buscar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search the data"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es opcional. Guarda ruta, vuelo, fecha, cabina y asiento. Nunca tu nombre, el localizador, el billete, el número de viajero ni la imagen. Se borra desde Historial o desde Ajustes. Puede formar parte de la copia de seguridad de tu iPhone."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar un dato"
           }
         }
       }
     },
-    "privacidad.4.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "History"
+    "resultado.fecha" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "El historial"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fecha"
           }
         }
       }
     },
-    "privacidad.5.cuerpo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When you share or save an image, it leaves the app and depends on where you send it. Look at it carefully first."
+    "resultado.foto.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your pass, with the sensitive details marked"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuando compartes o guardas una imagen, sale de la app y ya depende de dónde la envíes. Mírala bien antes."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu tarjeta, con los datos sensibles marcados"
           }
         }
       }
     },
-    "privacidad.5.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What you share"
+    "resultado.guardado" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flight saved"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que compartes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelo guardado"
           }
         }
       }
     },
-    "resultado.asiento": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seat"
+    "resultado.guardar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save flight"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asiento"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar vuelo"
           }
         }
       }
     },
-    "resultado.bruto.ocultar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hide raw code"
+    "resultado.otros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It also reveals"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ocultar código en bruto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "También revela"
           }
         }
       }
     },
-    "resultado.bruto.ver": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show raw code"
+    "resultado.parcial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We couldn't read the whole code. Missing: %@."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ver código en bruto"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hemos podido leer todo el código. Falta: %@."
           }
         }
       }
     },
-    "resultado.fecha": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Date"
+    "resultado.publicable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover and share"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fecha"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapar y compartir"
           }
         }
       }
     },
-    "resultado.guardado": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saved"
+    "resultado.publicable.sinImagen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To cover details you need a photo or PDF of the pass."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardado"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para tapar datos hace falta una foto o un PDF de la tarjeta."
           }
         }
       }
     },
-    "resultado.guardar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save to history"
+    "resultado.ruta.a11y" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %1$@ to %2$@"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar en el historial"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %1$@ a %2$@"
           }
         }
       }
     },
-    "resultado.parcial": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We couldn't read the whole code. Missing: %@."
+    "resultado.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your pass"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hemos podido leer todo el código. Falta: %@."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu tarjeta"
           }
         }
       }
     },
-    "resultado.publicable": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make a shareable version"
+    "resultado.todos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All the data"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crear versión publicable"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los datos"
           }
         }
       }
     },
-    "resultado.publicable.sinImagen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "To cover details you need a photo or PDF of the pass."
+    "resultado.vuelo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flight"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Para tapar datos necesitas una foto o un PDF de la tarjeta."
-          }
-        }
-      }
-    },
-    "resultado.ruta.a11y": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From %1$@ to %2$@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "De %1$@ a %2$@"
-          }
-        }
-      }
-    },
-    "resultado.tecnicos.mostrar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show %lld technical fields"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar %lld campos técnicos"
-          }
-        }
-      }
-    },
-    "resultado.titulo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your pass"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu tarjeta"
-          }
-        }
-      }
-    },
-    "resultado.vuelo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flight"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelo"
-          }
-        }
-      }
-    },
-    "riesgo.a11y": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ risk"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riesgo %@"
-          }
-        }
-      }
-    },
-    "riesgo.alto": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "High"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alto"
-          }
-        }
-      }
-    },
-    "riesgo.bajo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bajo"
-          }
-        }
-      }
-    },
-    "riesgo.medio": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medium"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Medio"
-          }
-        }
-      }
-    },
-    "riesgo.opaco": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opaque"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opaco"
-          }
-        }
-      }
-    },
-    "riesgo.tecnico": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Technical"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Técnico"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuelo"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

@@ -3,33 +3,41 @@ import UIKit
 import XCTest
 @testable import Celosia
 
-/// Comprueba en el SDK real lo que el diseño dejó sin verificar: símbolos y colores.
+/// Comprueba en el SDK real los símbolos, el color y las muestras.
 final class DisenoTests: XCTestCase {
-    /// Símbolos principales de la sección 7 de DISENO.md.
-    func testLosSimbolosDelDisenoExistenEnElSDK() {
+    func testLosSimbolosExistenEnElSDK() {
         let simbolos = [
-            "barcode.viewfinder", "photo", "doc", "doc.on.clipboard", "clock.arrow.circlepath",
-            "gearshape", "flashlight.on.fill", "flashlight.off.fill", "xmark", "arrow.uturn.backward",
-            "plus.rectangle", "trash", "square.and.arrow.up", "square.and.arrow.down",
-            "chevron.left.forwardslash.chevron.right"
+            "airplane", "arrow.uturn.backward", "barcode", "barcode.viewfinder", "bookmark", "bookmark.fill", "camera",
+            "checkmark", "checkmark.circle.fill", "doc.on.clipboard", "exclamationmark.triangle",
+            "exclamationmark.triangle.fill", "eye.slash", "flashlight.off.fill", "flashlight.on.fill", "folder",
+            "gearshape", "iphone", "lock.doc", "photo", "plus", "qrcode", "questionmark.circle.fill", "safari",
+            "square.and.arrow.down", "square.and.arrow.up", "trash", "xmark"
         ]
         for simbolo in simbolos {
             XCTAssertNotNil(UIImage(systemName: simbolo), "Falta el símbolo \(simbolo)")
         }
     }
 
-    /// Los 21 colores de Tema.Tinte están en el catálogo que se empaqueta con la app.
-    func testLosColoresDelTemaEstanEnElCatalogo() {
-        let colores = [
-            "mostrador", "papel", "papelHundido", "tinta", "tinta2", "tinta3", "sobreTinta", "borde",
-            "filete", "trama", "persiana", "sobrePersiana", "persianaSuave", "riesgoAlto",
-            "riesgoAltoSuave", "riesgoMedio", "riesgoMedioSuave", "riesgoBajo", "tapado",
-            "tapadoTrama", "luz"
-        ]
-        XCTAssertEqual(colores.count, 21)
-        for color in colores {
-            XCTAssertNotNil(UIColor(named: color, in: .main, compatibleWith: nil), "Falta el color \(color)")
+    func testElTinteEstaEnElCatalogoYElBotonSeLee() throws {
+        for estilo in [UIUserInterfaceStyle.light, .dark] {
+            let rasgos = UITraitCollection(userInterfaceStyle: estilo)
+            XCTAssertNotNil(UIColor(named: "tinte", in: .main, compatibleWith: rasgos))
+            let boton = try XCTUnwrap(UIColor(named: "tinteBoton", in: .main, compatibleWith: rasgos)).resolvedColor(with: rasgos)
+            XCTAssertGreaterThanOrEqual(1.05 / (luminancia(boton) + 0.05), 4.5, "Blanco sobre el botón")
         }
+    }
+
+    private func luminancia(_ color: UIColor) -> Double {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0
+        color.getRed(&r, green: &g, blue: &b, alpha: nil)
+        let lineal = [r, g, b].map { Double($0) <= 0.03928 ? Double($0) / 12.92 : pow((Double($0) + 0.055) / 1.055, 2.4) }
+        return 0.2126 * lineal[0] + 0.7152 * lineal[1] + 0.0722 * lineal[2]
+    }
+
+    /// La bienvenida tapa la muestra con las cajas del fichero de las pruebas.
+    func testLaMuestraDeLaBienvenidaTieneSusCajas() {
+        XCTAssertGreaterThan(Muestra.todas[0].cajas().count, 8)
+        XCTAssertNotNil(Muestra.todas[0].miniatura(lado: 600))
     }
 
     func testLasMuestrasVanEnElPaquete() {

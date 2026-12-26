@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 import XCTest
 @testable import Celosia
 
-/// Lógica de la interfaz: veredicto, medidor, lienzo, deshacer, pegado, textos y extractor.
+/// Lógica de la interfaz: veredicto, orden de los datos, cámara, lienzo, deshacer, pegado, textos y extractor.
 final class LogicaInterfazTests: XCTestCase {
     private static let vectorA = "M1MUESTRA/ANA         ETRZ7K2 MADLPAXX 9041 045Y014C0027 000"
 
@@ -72,26 +72,42 @@ final class LogicaInterfazTests: XCTestCase {
         XCTAssertEqual(Formato.fechaLarga(fecha), Texto.idioma == "es" ? "21 jun 2026" : Formato.fechaLarga(fecha))
     }
 
-    // MARK: Medidor
+    // MARK: Qué se enseña primero
 
-    func testElMedidorCuentaLoMismoQueElNucleo() throws {
+    func testLosDeRiesgoAltoSonLosMismosQueCuentaElNucleo() throws {
         let documento = try documentoA()
-        let marcas = Exposicion.marcas(documento)
-        let resumen = ResumenExposicion(documento)
-        XCTAssertEqual(marcas.filter(\.alto).count, resumen.altos)
-        XCTAssertEqual(marcas.filter { !$0.alto }.count, resumen.medios)
-        XCTAssertFalse(marcas.contains(where: \.tapado))
+        let altos = Exposicion.altos(documento)
+        XCTAssertEqual(altos.count, ResumenExposicion(documento).altos)
+        XCTAssertTrue(altos.contains { $0.item == 7 }, "El localizador va siempre")
+        XCTAssertTrue(Exposicion.otros(documento).contains { $0.tipo == .itinerario })
+        XCTAssertFalse(Exposicion.otros(documento).contains { $0.riesgo == .alto })
     }
 
-    func testLaRutaYLaFechaNuncaSeDanPorTapadas() throws {
-        let marcas = Exposicion.marcas(try documentoA(), verificacion: ResultadoVerificacion())
-        XCTAssertTrue(marcas.filter(\.alto).allSatisfy(\.tapado))
-        XCTAssertFalse(marcas.filter { !$0.alto }.contains(where: \.tapado))
+    func testElMismoValorEnDosTramosSeEnsenaUnaVez() throws {
+        let documento = try BCBPDecodificador.decodificar(
+            "M2PRUEBA/MARTA        EQ4ZT8P BCNFRAXX 9120 300J002K0008 000Q4ZT8P FRANRTYY 9007 301J005A0015 000")
+        XCTAssertEqual(Exposicion.altos(documento).filter { $0.item == 7 }.count, 1)
+        XCTAssertEqual(Exposicion.altos(documento).count, ResumenExposicion(documento).altos)
     }
 
-    func testSinComprobarNingunRomboSeCierra() throws {
-        let marcas = Exposicion.marcas(try documentoA(), verificacion: ResultadoVerificacion(codigoComprobado: false))
-        XCTAssertFalse(marcas.contains(where: \.tapado))
+    func testCadaDatoEncuentraSuSitioEnLaFoto() {
+        let codigo = LecturaCodigo(carga: "x", simbologia: .aztec, esquinas: [.zero, CGPoint(x: 0.5, y: 0.5)])
+        let impreso = CGRect(x: 0.6, y: 0.6, width: 0.1, height: 0.1)
+        let zonas = [ZonaTapada(rect: codigo.caja, origen: .codigo), ZonaTapada(rect: impreso, origen: .texto(item: 142))]
+        XCTAssertEqual(Exposicion.sitio(de: 143, zonas: zonas, lectura: codigo)?.rect, impreso)
+        XCTAssertEqual(Exposicion.sitio(de: 143, zonas: zonas, lectura: codigo)?.impreso, true)
+        XCTAssertEqual(Exposicion.sitio(de: 236, zonas: zonas, lectura: codigo)?.rect, codigo.caja)
+        XCTAssertEqual(Exposicion.sitio(de: 236, zonas: zonas, lectura: codigo)?.impreso, false)
+    }
+
+    // MARK: Cámara
+
+    func testElRecuadroCaeSobreElCodigoConLaImagenLlenandoLaPantalla() {
+        // La imagen, más ancha que la pantalla, se recorta por los lados.
+        let caja = LecturaFotograma.enPantalla(
+            CGRect(x: 0.4, y: 0.25, width: 0.2, height: 0.5), imagen: CGSize(width: 2000, height: 1000),
+            vista: CGSize(width: 400, height: 800))
+        XCTAssertEqual(caja, CGRect(x: 40, y: 200, width: 320, height: 400))
     }
 
     // MARK: Lienzo
@@ -199,7 +215,7 @@ final class LogicaInterfazTests: XCTestCase {
             ["%lld", "%@", "%1$lld", "%2$lld", "%3$lld", "%1$@", "%2$@"].filter(texto.contains)
         }
         let es = try tabla("es"), en = try tabla("en")
-        XCTAssertGreaterThan(es.count, 150)
+        XCTAssertGreaterThan(es.count, 140)
         XCTAssertEqual(Set(es.keys), Set(en.keys))
         for (clave, texto) in es { XCTAssertEqual(huecos(texto), huecos(en[clave] ?? ""), clave) }
     }
@@ -233,7 +249,7 @@ final class LogicaInterfazTests: XCTestCase {
     @MainActor
     func testLaImagenReducidaDeLaExtensionSeSigueLeyendo() async throws {
         let lectura = Lectura()
-        let datos = Muestra.todas[1].datos()
+        let datos = Muestra.todas[0].datos()
         await lectura.analizar(ladoMaximo: 1200) { datos }
         XCTAssertNil(lectura.fallo)
         XCTAssertEqual(lectura.analisis?.imagen.ancho, 1200)

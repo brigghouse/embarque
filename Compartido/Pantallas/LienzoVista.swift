@@ -3,12 +3,13 @@ import SwiftUI
 import UIKit
 
 /// Lienzo del editor: la imagen, las zonas y los gestos. Un dedo toca, crea, mueve y redimensiona;
-/// dos dedos amplían y desplazan. Todo se puede hacer también desde la bandeja y con acciones de VoiceOver.
+/// dos dedos amplían y desplazan. Todo se puede hacer también desde la lista y con acciones de VoiceOver.
 struct LienzoVista: View {
     let trabajo: TrabajoTapado
-    /// Zona en la que hay que centrar la vista (la elegida en la bandeja).
+    /// Zona en la que hay que centrar la vista (la elegida en la lista).
     @Binding var foco: UUID?
-    let alTocar: () -> Void
+
+    private static let toque: CGFloat = 44
 
     @State private var ampliacion: CGFloat = 1
     @State private var desplazamiento: CGSize = .zero
@@ -30,12 +31,9 @@ struct LienzoVista: View {
                     .interpolation(.high)
                     .frame(width: marco.width, height: marco.height)
                     .position(x: marco.midX, y: marco.midY)
-                ForEach(Array(trabajo.zonas.enumerated()), id: \.element.id) { _, zona in
+                ForEach(trabajo.zonas) { zona in
                     let rect = geometria.enPantalla(zona.rect)
-                    ZonaEnLienzo(
-                        zona: zona, imagen: trabajo.imagen.tamano, escala: marco.width / max(trabajo.imagen.tamano.width, 1),
-                        elegida: zona.id == trabajo.seleccion
-                    )
+                    ZonaEnLienzo(zona: zona, elegida: zona.id == trabajo.seleccion)
                     .frame(width: rect.width, height: rect.height)
                     .position(x: rect.midX, y: rect.midY)
                     .accessibilityElement(children: .ignore)
@@ -62,11 +60,10 @@ struct LienzoVista: View {
             .clipped()
             .onChange(of: foco) { _, nuevo in
                 guard let nuevo, let zona = trabajo.zonas.first(where: { $0.id == nuevo }) else { return }
-                withAnimation(Tema.Movimiento.muelle) { aplicar(self.geometria(proxy.size).centrada(en: zona.rect)) }
+                withAnimation(.snappy) { aplicar(self.geometria(proxy.size).centrada(en: zona.rect)) }
                 foco = nil
             }
         }
-        .background(Tema.Tinte.papelHundido)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(Identificadores.editorLienzo)
     }
@@ -89,7 +86,7 @@ struct LienzoVista: View {
         trabajo.zonas
             .filter { zona in
                 let rect = geometria.enPantalla(zona.rect)
-                let dx = max(0, (Tema.Forma.toque - rect.width) / 2), dy = max(0, (Tema.Forma.toque - rect.height) / 2)
+                let dx = max(0, (Self.toque - rect.width) / 2), dy = max(0, (Self.toque - rect.height) / 2)
                 return rect.insetBy(dx: -dx, dy: -dy).contains(punto)
             }
             .min { distancia($0, punto, geometria) < distancia($1, punto, geometria) }
@@ -103,22 +100,20 @@ struct LienzoVista: View {
     }
 
     private func tocar(_ punto: CGPoint, _ geometria: GeometriaLienzo) {
-        alTocar()
         guard let zona = zona(en: punto, geometria) else {
             trabajo.seleccion = nil
             return
         }
         if trabajo.seleccion == zona.id {
-            withAnimation(Tema.Movimiento.rapido) { trabajo.activar(zona.id, !zona.activa) }
+            withAnimation(.easeOut(duration: 0.18)) { trabajo.activar(zona.id, !zona.activa) }
         } else {
-            withAnimation(Tema.Movimiento.muelle) { trabajo.seleccion = zona.id }
+            withAnimation(.snappy) { trabajo.seleccion = zona.id }
         }
     }
 
     private func arrastrar(_ fase: CapaGestos.Fase, _ inicio: CGPoint, _ actual: CGPoint, _ geometria: GeometriaLienzo) {
         switch fase {
         case .empieza:
-            alTocar()
             gesto = empezar(en: inicio, geometria)
         case .cambia:
             mover(desde: inicio, hasta: actual, geometria)
@@ -142,7 +137,7 @@ struct LienzoVista: View {
                 .min { $0.1 < $1.1 }
             // En una zona pequeña el centro sigue sirviendo para mover: el asa no llega más allá de un tercio.
             let dentro = rect.contains(punto)
-            let alcance = dentro ? min(Tema.Forma.toque / 2, min(rect.width, rect.height) / 3) : Tema.Forma.toque / 2
+            let alcance = dentro ? min(Self.toque / 2, min(rect.width, rect.height) / 3) : Self.toque / 2
             if let asa, asa.1 <= alcance {
                 trabajo.marcarCambio()
                 return .redimensionar(id: elegida.id, original: elegida.rect, esquina: asa.0)
@@ -206,72 +201,35 @@ struct LienzoVista: View {
     }
 }
 
-/// Una zona sobre la imagen: tapada (igual que saldrá), rechazada o seleccionada con sus asas.
+/// Una zona sobre la imagen: tapada (igual que saldrá), destapada o seleccionada con sus asas.
 private struct ZonaEnLienzo: View {
     let zona: ZonaTapada
-    let imagen: CGSize
-    /// Puntos de pantalla por píxel de imagen.
-    let escala: CGFloat
     let elegida: Bool
-    @Environment(\.accessibilityReduceMotion) private var sinMovimiento
 
     var body: some View {
         ZStack {
-            Rectangle().fill(Tema.Tinte.tapado).opacity(zona.activa ? 1 : 0)
-            TramaZona(origen: rectEnPixeles.origin, imagen: imagen, escala: escala)
-                .trim(from: 0, to: zona.activa ? 1 : 0)
-                .stroke(Tema.Tinte.tapadoTrama, lineWidth: Trama.grosor(paso: paso) * escala)
-                .clipped()
-                .animation(sinMovimiento ? nil : Tema.Movimiento.cierre, value: zona.activa)
+            if zona.activa {
+                Rectangle().fill(.black)
+            } else {
+                Rectangle()
+                    .fill(Color.expuesto.opacity(0.18))
+                    .strokeBorder(Color.expuesto, style: StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
+            }
             if elegida {
-                contorno(StrokeStyle(lineWidth: 2))
+                Rectangle().stroke(.white, lineWidth: 4)
+                Rectangle().stroke(Color.tinteBoton, lineWidth: 2)
                 GeometryReader { proxy in
                     let rect = CGRect(origin: .zero, size: proxy.size)
                     ForEach(Esquina.allCases, id: \.self) { esquina in
                         Circle()
-                            .fill(Tema.Tinte.luz)
-                            .overlay { Circle().stroke(Estilo.negro, lineWidth: 1.5) }
+                            .fill(.white)
+                            .strokeBorder(Color.tinteBoton, lineWidth: 2)
                             .frame(width: 14, height: 14)
                             .position(esquina.punto(en: rect))
                     }
                 }
-            } else if !zona.activa {
-                contorno(StrokeStyle(lineWidth: 2, dash: [6, 4]))
             }
         }
-    }
-
-    private var rectEnPixeles: CGRect { zona.rectEnPixeles(ancho: Int(imagen.width), alto: Int(imagen.height)) }
-    private var paso: CGFloat { Trama.paso(ladoMenorImagen: min(imagen.width, imagen.height)) }
-
-    private func contorno(_ estilo: StrokeStyle) -> some View {
-        ZStack {
-            Rectangle().stroke(Estilo.negro, style: StrokeStyle(lineWidth: estilo.lineWidth + 2, dash: estilo.dash))
-            Rectangle().stroke(Tema.Tinte.luz, style: estilo)
-        }
-    }
-}
-
-/// La misma trama que pinta `Renderizador`: mismos segmentos, anclados al origen de la imagen.
-private struct TramaZona: Shape {
-    let origen: CGPoint
-    let imagen: CGSize
-    let escala: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        var trazo = Path()
-        guard escala > 0 else { return trazo }
-        let paso = Trama.paso(ladoMenorImagen: min(imagen.width, imagen.height))
-        let zona = CGRect(x: origen.x, y: origen.y, width: rect.width / escala, height: rect.height / escala)
-        guard Tema.Tapado.tramaEnExportacion, Trama.cabe(en: zona, paso: paso) else { return trazo }
-        func punto(_ p: CGPoint) -> CGPoint {
-            CGPoint(x: rect.minX + (p.x - origen.x) * escala, y: rect.minY + (p.y - origen.y) * escala)
-        }
-        for segmento in Trama.segmentos(en: zona, paso: paso) {
-            trazo.move(to: punto(segmento.desde))
-            trazo.addLine(to: punto(segmento.hasta))
-        }
-        return trazo
     }
 }
 

@@ -6,12 +6,16 @@ enum Identificadores {
     static let inicioArchivo = "inicio.archivo"
     static let inicioPegar = "inicio.pegar"
     static let inicioHistorial = "inicio.historial"
+    static let inicioMuestras = "inicio.muestras"
     static let inicioAjustes = "inicio.ajustes"
     static let bienvenidaSeguir = "bienvenida.seguir"
-    static let bienvenidaSaltar = "bienvenida.saltar"
     static let falloTitulo = "fallo.titulo"
     static let falloTapar = "fallo.tapar"
     static let cerrar = "cerrar"
+
+    static let camaraVista = "camara.vista"
+    static let camaraDisparo = "camara.disparo"
+    static let camaraCerrar = "camara.cerrar"
 
     static let pegarCampo = "pegar.campo"
     static let pegarSeguir = "pegar.seguir"
@@ -19,8 +23,7 @@ enum Identificadores {
     static let resultadoRuta = "resultado.ruta"
     static let resultadoPublicable = "resultado.publicable"
     static let resultadoGuardar = "resultado.guardar"
-    static let resultadoBruto = "resultado.bruto"
-    static let resultadoTecnicos = "resultado.tecnicos"
+    static let resultadoTodos = "resultado.todos"
 
     static let detalleNombre = "detalle.nombre"
     static let detalleQueEs = "detalle.queEs"

@@ -139,9 +139,9 @@ public enum Publicador {
     /// - Throws: `ErrorPublicacion`.
     public static func publicarAhora(
         _ imagen: ImagenTarjeta, zonas: [ZonaTapada], documento: BCBPDocumento?,
-        formato: FormatoExportacion = .jpeg(calidad: 0.92), trama: Bool = true, letraPequena: Bool = false
+        formato: FormatoExportacion = .jpeg(calidad: 0.92), letraPequena: Bool = false
     ) throws -> Publicacion {
-        guard let tapada = Renderizador.tapar(imagen, zonas: zonas, trama: trama),
+        guard let tapada = Renderizador.tapar(imagen, zonas: zonas),
               let datos = Renderizador.codificar(tapada, formato: formato) else {
             throw ErrorPublicacion.sinImagen
         }
@@ -153,10 +153,10 @@ public enum Publicador {
     /// - Throws: `ErrorPublicacion`.
     public static func publicar(
         _ imagen: ImagenTarjeta, zonas: [ZonaTapada], documento: BCBPDocumento?,
-        formato: FormatoExportacion = .jpeg(calidad: 0.92), trama: Bool = true, letraPequena: Bool = false
+        formato: FormatoExportacion = .jpeg(calidad: 0.92), letraPequena: Bool = false
     ) async throws -> Publicacion {
         try await Task.detached(priority: .userInitiated) {
-            try publicarAhora(imagen, zonas: zonas, documento: documento, formato: formato, trama: trama, letraPequena: letraPequena)
+            try publicarAhora(imagen, zonas: zonas, documento: documento, formato: formato, letraPequena: letraPequena)
         }.value
     }
 

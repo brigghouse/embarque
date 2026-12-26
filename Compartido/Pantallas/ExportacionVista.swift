@@ -2,7 +2,7 @@ import CelosiaKit
 import Photos
 import SwiftUI
 
-/// Una publicación ya hecha (imagen tapada, archivo y verificación), para navegar a P7.
+/// Una publicación ya hecha (imagen tapada, archivo y verificación), para navegar a ella.
 final class PublicacionLista: Identifiable, Hashable, Sendable {
     let id = UUID()
     let publicacion: Publicacion
@@ -31,7 +31,7 @@ enum GuardadoEnFotos {
     }
 }
 
-/// P7 · Resultado de releer la imagen final, y compartir o guardar.
+/// Resultado de releer la imagen final, y compartir o guardar.
 struct ExportacionVista: View {
     let lista: PublicacionLista
     let trabajo: TrabajoTapado
@@ -65,18 +65,17 @@ struct ExportacionVista: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Tema.Hueco.m) {
-                resguardo
+            VStack(alignment: .leading, spacing: 20) {
                 VistaPrevia(imagen: lista.publicacion.imagen, marcas: verificacion.zonasPorTapar)
-                Aviso(tipo: .informacion, texto: Texto.t("export.aviso"))
+                resultado
+                Text(Texto.t("export.aviso")).font(.footnote).foregroundStyle(.secondary)
             }
-            .padding(.horizontal, Tema.Hueco.l)
-            .padding(.top, Tema.Hueco.xs)
-            .padding(.bottom, Tema.Hueco.xxl)
-            .anchoDeContenido()
+            .padding(20)
+            .frame(maxWidth: 560)
+            .frame(maxWidth: .infinity)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { zonaInferior }
-        .navigationTitle(Texto.t("editor.titulo"))
+        .barraInferior { acciones }
+        .navigationTitle(Texto.t("export.titulo"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if let alTerminar {
@@ -85,7 +84,6 @@ struct ExportacionVista: View {
                 }
             }
         }
-        .pantallaCelosia()
         .sensoryFeedback(trigger: anunciado) { _, nuevo in
             nuevo.map { $0.permiteCompartir ? .success : .warning }
         }
@@ -137,81 +135,66 @@ struct ExportacionVista: View {
 
     private var icono: (nombre: String, color: Color) {
         switch veredicto {
-        case .limpio: ("checkmark.circle.fill", Tema.Tinte.persiana)
-        case .quedaCodigo, .quedaTexto: ("exclamationmark.triangle.fill", Tema.Tinte.riesgoAlto)
-        case .sinComprobar, .metadatos, .limpioSoloCodigos: ("questionmark.diamond.fill", Tema.Tinte.riesgoMedio)
+        case .limpio: ("checkmark.circle.fill", .green)
+        case .quedaCodigo, .quedaTexto: ("exclamationmark.triangle.fill", .expuesto)
+        case .sinComprobar, .metadatos, .limpioSoloCodigos: ("questionmark.circle.fill", .expuesto)
         }
     }
 
-    @ViewBuilder private var resguardo: some View {
-        if let documento = trabajo.documento {
-            let marcas = Exposicion.marcas(documento, verificacion: verificacion)
-            ResguardoPartido {
-                cabecera
-            } matriz: {
-                VStack(alignment: .leading, spacing: Tema.Hueco.s) {
-                    MedidorExposicion(marcas: marcas)
-                    if marcas.contains(where: \.tapado) {
-                        Text(Texto.t("export.leyenda")).font(Tema.Letra.pie).foregroundStyle(Estilo.tinta3)
-                    }
-                }
-                .padding(Tema.Hueco.m)
-            }
-        } else {
-            Resguardo(relleno: 0) { cabecera }
-        }
-    }
-
-    private var cabecera: some View {
-        HStack(alignment: .top, spacing: Tema.Hueco.s) {
+    private var resultado: some View {
+        HStack(alignment: .top, spacing: 12) {
             Image(systemName: icono.nombre)
-                .font(.system(size: 32, weight: .semibold))
+                .font(.title)
                 .foregroundStyle(icono.color)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text(textos.titulo)
-                    .font(Tema.Letra.titulo)
-                    .foregroundStyle(Tema.Tinte.tinta)
+                    .font(.title3.bold())
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier(Identificadores.exportVeredicto)
                 if let cuerpo = textos.cuerpo {
-                    Text(cuerpo).font(Tema.Letra.nota).foregroundStyle(Tema.Tinte.tinta2)
+                    Text(cuerpo).font(.subheadline).foregroundStyle(.secondary)
                 }
             }
         }
-        .padding(Tema.Hueco.m)
     }
 
     // MARK: Botones
 
-    private var zonaInferior: some View {
-        ZonaInferior {
-            if falloArchivo || guardado == .fallo {
-                Aviso(tipo: .error, texto: Texto.t(falloArchivo ? "export.errorArchivo" : "export.errorGuardar"))
-            } else if guardado == .sinPermiso {
-                Aviso(
-                    tipo: .error, texto: Texto.t("export.sinPermisoFotos"),
-                    tituloAccion: Self.enExtension ? nil : Texto.t("comun.ajustesSistema")
-                ) {
+    @ViewBuilder private var acciones: some View {
+        if falloArchivo || guardado == .fallo {
+            Aviso(Texto.t(falloArchivo ? "export.errorArchivo" : "export.errorGuardar"))
+        } else if guardado == .sinPermiso {
+            Aviso(Texto.t("export.sinPermisoFotos"))
+            if !Self.enExtension {
+                Button(Texto.t("comun.ajustesSistema")) {
                     if let url = URL(string: UIApplication.openSettingsURLString) { abrir(url) }
                 }
+                .frame(minHeight: 44)
             }
-            if sePuedeCompartir {
-                compartir
-            } else if (veredicto == .sinComprobar && !soloLetraPequena) || veredicto == .metadatos {
-                BotonPrincipal(
+        }
+        if sePuedeCompartir {
+            compartir
+        } else if (veredicto == .sinComprobar && !soloLetraPequena) || veredicto == .metadatos {
+            Button { repetir() } label: {
+                EtiquetaAncha(
                     titulo: Texto.t(repitiendo ? "comun.cargando.comprobando" : "export.repetir"), cargando: repitiendo
-                ) { repetir() }
-                .accessibilityIdentifier(Identificadores.exportRepetir)
-                exportarIgual
-            } else {
-                BotonPrincipal(titulo: Texto.t("export.volver")) {
-                    trabajo.taparPendientes(verificacion.zonasPorTapar)
-                    volver()
-                }
-                .accessibilityIdentifier(Identificadores.exportVolver)
-                if veredicto.admiteConfirmacion { exportarIgual }
+                )
             }
+            .botonPrincipal()
+            .disabled(repitiendo)
+            .accessibilityIdentifier(Identificadores.exportRepetir)
+            exportarIgual
+        } else {
+            Button {
+                trabajo.taparPendientes(verificacion.zonasPorTapar)
+                volver()
+            } label: {
+                EtiquetaAncha(titulo: Texto.t("export.volver"))
+            }
+            .botonPrincipal()
+            .accessibilityIdentifier(Identificadores.exportVolver)
+            if veredicto.admiteConfirmacion { exportarIgual }
         }
     }
 
@@ -220,22 +203,26 @@ struct ExportacionVista: View {
     }
 
     private var exportarIgual: some View {
-        BotonTexto(titulo: Texto.t("export.exportarIgual"), destructivo: true) { preguntando = true }
+        Button(Texto.t("export.exportarIgual"), role: .destructive) { preguntando = true }
+            .frame(minHeight: 44)
             .accessibilityIdentifier(Identificadores.exportIgual)
     }
 
     @ViewBuilder private var compartir: some View {
         if let archivo {
             ShareLink(item: archivo) {
-                EtiquetaBoton(titulo: Texto.t("export.compartir"), icono: "square.and.arrow.up")
+                EtiquetaAncha(titulo: Texto.t("export.compartir"), icono: "square.and.arrow.up")
             }
-            .buttonStyle(EstiloBotonPrincipal())
+            .botonPrincipal()
             .accessibilityIdentifier(Identificadores.exportCompartir)
         }
-        BotonSecundario(
-            titulo: Texto.t(guardado == .guardada ? "export.guardada" : "export.guardar"),
-            icono: guardado == .guardada ? "checkmark" : "square.and.arrow.down"
-        ) { guardar() }
+        Button { guardar() } label: {
+            EtiquetaAncha(
+                titulo: Texto.t(guardado == .guardada ? "export.guardada" : "export.guardar"),
+                icono: guardado == .guardada ? "checkmark" : "square.and.arrow.down"
+            )
+        }
+        .botonSecundario()
         .disabled(guardando || guardado == .guardada)
         .accessibilityIdentifier(Identificadores.exportGuardar)
     }
@@ -282,27 +269,20 @@ private struct VistaPrevia: View {
     let marcas: [ZonaTapada]
 
     var body: some View {
+        let forma = RoundedRectangle(cornerRadius: 12, style: .continuous)
         Image(decorative: imagen.cgImage, scale: 1)
             .resizable()
             .interpolation(.high)
             .aspectRatio(contentMode: .fit)
             .overlay {
                 GeometryReader { proxy in
-                    ForEach(marcas) { marca in
-                        let rect = CGRect(
-                            x: marca.rect.minX * proxy.size.width, y: marca.rect.minY * proxy.size.height,
-                            width: marca.rect.width * proxy.size.width, height: marca.rect.height * proxy.size.height
-                        )
-                        ZStack {
-                            Rectangle().stroke(Estilo.negro, lineWidth: 5)
-                            Rectangle().stroke(Tema.Tinte.luz, lineWidth: 3)
-                        }
-                        .frame(width: rect.width, height: rect.height)
-                        .position(x: rect.midX, y: rect.midY)
-                    }
+                    ForEach(marcas) { MarcaExpuesta(rect: $0.rect, en: proxy.size) }
                 }
             }
-            .overlay { Rectangle().stroke(Estilo.filete, lineWidth: 1) }
+            .clipShape(forma)
+            .overlay { forma.strokeBorder(Color(.separator), lineWidth: 0.5) }
+            .frame(maxHeight: 440)
+            .frame(maxWidth: .infinity)
             .accessibilityElement()
             .accessibilityLabel(Texto.t("export.vista.a11y"))
             .accessibilityAddTraits(.isImage)

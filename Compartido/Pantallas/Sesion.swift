@@ -21,7 +21,7 @@ final class SesionTarjeta: Identifiable, Hashable {
     nonisolated func hash(into hasher: inout Hasher) { hasher.combine(id) }
 }
 
-/// Por qué no hay tarjeta, con título y cuerpo propios (DISENO.md, sección 9).
+/// Por qué no hay tarjeta, con título y cuerpo propios.
 enum FalloLectura: Equatable, Sendable {
     case sinCodigo, noBCBP, danado, pdfProtegido, ilegible
 
@@ -44,6 +44,16 @@ enum FalloLectura: Equatable, Sendable {
         case .danado: "danado"
         case .pdfProtegido: "pdfProtegido"
         case .ilegible: "ilegible"
+        }
+    }
+
+    var icono: String {
+        switch self {
+        case .sinCodigo: "barcode.viewfinder"
+        case .noBCBP: "qrcode"
+        case .danado: "barcode"
+        case .pdfProtegido: "lock.doc"
+        case .ilegible: "exclamationmark.triangle"
         }
     }
 

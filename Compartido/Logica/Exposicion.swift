@@ -1,39 +1,29 @@
 import CelosiaKit
+import CoreGraphics
 import Foundation
 
-/// Un rombo del medidor: un dato distinto de riesgo alto o medio.
-struct MarcaExposicion: Identifiable, Equatable, Sendable {
-    let id: Int
-    let alto: Bool
-    var tapado = false
-}
-
 enum Exposicion {
-    /// Datos que la app no busca en el texto impreso (ruta, vuelo, fecha y comercializadora): aunque
-    /// se tape el código, pueden seguir a la vista en el papel. Nunca se marcan como tapados.
-    static let itemsSinBuscar: Set<Int> = [19, 26, 38, 42, 43, 46]
-
-    /// Un elemento por dato distinto con valor (el mismo valor en dos tramos cuenta una vez, igual
-    /// que `ResumenExposicion`). Primero los de riesgo alto.
-    /// - Parameter verificacion: resultado de releer la imagen final; sin él nada cuenta como tapado.
-    static func marcas(_ documento: BCBPDocumento, verificacion: ResultadoVerificacion? = nil) -> [MarcaExposicion] {
+    /// Los campos de riesgo alto con valor, sin repetir: el mismo valor en dos tramos cuenta una vez,
+    /// igual que en `ResumenExposicion`.
+    static func altos(_ documento: BCBPDocumento) -> [BCBPCampo] {
         var vistos = Set<String>()
-        var altos: [Bool] = []
-        var medios: [Bool] = []
-        for campo in documento.campos where campo.estado != .vacio {
-            guard campo.riesgo == .alto || campo.riesgo == .medio,
-                  vistos.insert("\(campo.item)|\(campo.valorLimpio)").inserted else { continue }
-            let tapado = verificacion.map { estaTapado(item: campo.item, $0) } ?? false
-            if campo.riesgo == .alto { altos.append(tapado) } else { medios.append(tapado) }
+        return documento.campos.filter { campo in
+            campo.riesgo == .alto && campo.estado != .vacio && vistos.insert("\(campo.item)|\(campo.valorLimpio)").inserted
         }
-        return altos.enumerated().map { MarcaExposicion(id: $0.offset, alto: true, tapado: $0.element) }
-            + medios.enumerated().map { MarcaExposicion(id: altos.count + $0.offset, alto: false, tapado: $0.element) }
     }
 
-    /// Solo se da por tapado lo que se ha comprobado: sin código legible y sin ese texto a la vista.
-    static func estaTapado(item: Int, _ resultado: ResultadoVerificacion) -> Bool {
-        resultado.codigoComprobado && resultado.textoComprobado && !resultado.quedaCodigo
-            && !itemsSinBuscar.contains(item) && !resultado.textos.contains { $0.item == item }
+    /// Lo demás que cuenta la tarjeta (ruta, equipaje, firma...), agrupado y en una frase cada cosa.
+    static func otros(_ documento: BCBPDocumento) -> [ResumenExposicion.Dato] {
+        ResumenExposicion(documento).datos.filter { $0.riesgo != .alto }
+    }
+
+    /// Dónde se lee ese dato en la imagen: su texto impreso o, si no lo hemos visto, el código entero.
+    static func sitio(de item: Int, zonas: [ZonaTapada], lectura: LecturaCodigo?) -> (rect: CGRect, impreso: Bool)? {
+        // El número de billete se imprime entero, con el código de la aerolínea delante.
+        let items = item == 142 || item == 143 ? [142, 143] : [item]
+        let impresa = zonas.first { zona in items.contains { zona.origen == .texto(item: $0) } }
+        if let impresa { return (impresa.rect, true) }
+        return lectura.map { ($0.caja, false) }
     }
 }
 

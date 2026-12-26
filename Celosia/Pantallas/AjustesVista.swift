@@ -1,7 +1,7 @@
 import CelosiaKit
 import SwiftUI
 
-/// P9 · Ajustes.
+/// Ajustes.
 struct AjustesVista: View {
     @Environment(Historial.self) private var historial
     @Environment(\.dismiss) private var cerrar
@@ -12,7 +12,7 @@ struct AjustesVista: View {
     @State private var fallo = false
 
     private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
     var body: some View {
@@ -21,11 +21,10 @@ struct AjustesVista: View {
                 Section {
                     Toggle(Texto.t("ajustes.guardarAuto"), isOn: $guardarAutomatico)
                 } header: {
-                    Rotulo(Texto.t("historial.titulo"))
+                    Text(Texto.t("historial.titulo"))
                 } footer: {
-                    pie(Texto.t("ajustes.guardarAuto.nota"))
+                    Text(Texto.t("ajustes.guardarAuto.nota"))
                 }
-                .listRowBackground(Tema.Tinte.papel)
 
                 Section {
                     Picker(Texto.t("ajustes.calidad"), selection: $calidad) {
@@ -34,50 +33,41 @@ struct AjustesVista: View {
                         }
                     }
                 } header: {
-                    Rotulo(Texto.t("ajustes.exportacion"))
+                    Text(Texto.t("ajustes.exportacion"))
                 }
-                .listRowBackground(Tema.Tinte.papel)
 
                 Section {
-                    Button(Texto.t("ajustes.borrarDatos")) { confirmando = true }
-                        .foregroundStyle(Tema.Tinte.riesgoAlto)
+                    Button(Texto.t("ajustes.borrarDatos"), role: .destructive) { confirmando = true }
                         .accessibilityIdentifier(Identificadores.ajustesBorrarDatos)
                     if fallo {
-                        Text(Texto.t("ajustes.borrarDatos.fallo"))
-                            .font(Tema.Letra.nota)
-                            .foregroundStyle(Tema.Tinte.riesgoAlto)
+                        Aviso(Texto.t("ajustes.borrarDatos.fallo"))
                     }
                 } header: {
-                    Rotulo(Texto.t("ajustes.datos"))
+                    Text(Texto.t("ajustes.datos"))
                 }
-                .listRowBackground(Tema.Tinte.papel)
 
                 Section {
                     NavigationLink(Texto.t("ajustes.limites")) { DocumentoVista(clave: "limites", parrafos: 6) }
                         .accessibilityIdentifier(Identificadores.ajustesLimites)
                     NavigationLink(Texto.t("ajustes.privacidad")) { DocumentoVista(clave: "privacidad", parrafos: 5) }
                         .accessibilityIdentifier(Identificadores.ajustesPrivacidad)
-                    NavigationLink(Texto.t("ajustes.licencias")) { DocumentoVista(clave: "licencias", parrafos: 4) }
+                    NavigationLink(Texto.t("ajustes.licencias")) { DocumentoVista(clave: "licencias", parrafos: 5) }
                         .accessibilityIdentifier(Identificadores.ajustesLicencias)
-                    Text(Texto.t("ajustes.version", version)).foregroundStyle(Tema.Tinte.tinta2)
+                    LabeledContent(Texto.t("ajustes.version"), value: version)
                 } header: {
-                    Rotulo(Texto.t("ajustes.acerca"))
+                    Text(Texto.t("ajustes.acerca"))
                 } footer: {
-                    pie(Texto.t("ajustes.noAfiliacion"))
+                    Text(Texto.t("ajustes.noAfiliacion"))
                 }
-                .listRowBackground(Tema.Tinte.papel)
 
                 Section {
                     enlaceWeb("privacidad", PaginasWeb.privacidad)
                     enlaceWeb("soporte", PaginasWeb.soporte)
                     enlaceWeb("codigo", PaginasWeb.codigo)
                 } header: {
-                    Rotulo(Texto.t("ajustes.web"))
+                    Text(Texto.t("ajustes.web"))
                 }
-                .listRowBackground(Tema.Tinte.papel)
             }
-            .foregroundStyle(Tema.Tinte.tinta)
-            .scrollContentBackground(.hidden)
             .navigationTitle(Texto.t("inicio.ajustes"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -86,7 +76,6 @@ struct AjustesVista: View {
                         .accessibilityIdentifier(Identificadores.cerrar)
                 }
             }
-            .pantallaCelosia()
         }
         .presentationDragIndicator(.visible)
         .alert(Texto.t("ajustes.borrarDatos"), isPresented: $confirmando) {
@@ -101,14 +90,10 @@ struct AjustesVista: View {
         Button {
             if let url = URL(string: direccion) { abrir(url) }
         } label: {
-            Label(Texto.t("ajustes.web.\(clave)"), systemImage: "arrow.up.right")
+            Label(Texto.t("ajustes.web.\(clave)"), systemImage: "safari")
         }
         .accessibilityHint(Texto.t("ajustes.web.pista"))
         .accessibilityIdentifier("ajustes.web.\(clave)")
-    }
-
-    private func pie(_ texto: String) -> some View {
-        Text(texto).font(Tema.Letra.pie).foregroundStyle(Estilo.tinta3)
     }
 
     private func borrar() {
@@ -139,25 +124,15 @@ struct DocumentoVista: View {
     let parrafos: Int
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Tema.Hueco.l) {
-                ForEach(1...parrafos, id: \.self) { indice in
-                    VStack(alignment: .leading, spacing: Tema.Hueco.xxs) {
-                        Text(Texto.t("\(clave).\(indice).titulo"))
-                            .font(Tema.Letra.titulo)
-                            .foregroundStyle(Tema.Tinte.tinta)
-                            .accessibilityAddTraits(.isHeader)
-                        Text(Texto.t("\(clave).\(indice).cuerpo"))
-                            .font(Tema.Letra.cuerpo)
-                            .foregroundStyle(Tema.Tinte.tinta2)
-                    }
+        List {
+            ForEach(1...parrafos, id: \.self) { indice in
+                Section(Texto.t("\(clave).\(indice).titulo")) {
+                    Text(Texto.t("\(clave).\(indice).cuerpo"))
                 }
             }
-            .padding(Tema.Hueco.l)
-            .anchoDeContenido()
         }
+        .headerProminence(.increased)
         .navigationTitle(Texto.t("ajustes.\(clave)"))
         .navigationBarTitleDisplayMode(.inline)
-        .pantallaCelosia()
     }
 }

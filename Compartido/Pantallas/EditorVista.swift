@@ -119,86 +119,75 @@ final class TrabajoTapado: Identifiable, Hashable {
             return Texto.t("editor.zona.manual", (manuales.firstIndex { $0.id == zona.id } ?? 0) + 1)
         }
     }
-
-    func riesgo(_ zona: ZonaTapada) -> BCBPRiesgo? {
-        switch zona.origen {
-        case .codigo: .alto
-        case .texto(let item): CatalogoCampos.ficha(item: item)?.riesgo
-        case .manual: nil
-        }
-    }
 }
 
-/// P6 · Editor de la versión publicable: lienzo, bandeja «qué se tapa» y botón de comprobar.
+/// Tapar datos: la imagen arriba y, debajo, un interruptor por zona.
 struct EditorVista: View {
     @Bindable var trabajo: TrabajoTapado
     /// Solo en la extensión: «Hecho» en la pantalla de exportación cierra la hoja.
     var alTerminar: (() -> Void)?
 
     @Environment(\.dismiss) private var volver
-    @State private var ayudaVisible = true
     @State private var comprobando = false
     @State private var fallo = false
     @State private var publicacion: PublicacionLista?
     @State private var foco: UUID?
-    @State private var altoBandeja: CGFloat = 220
-    @Environment(\.dynamicTypeSize) private var tamano
-    @State private var altoAlEmpezar: CGFloat?
 
     var body: some View {
         GeometryReader { proxy in
             VStack(spacing: 0) {
-                LienzoVista(trabajo: trabajo, foco: $foco) {
-                    withAnimation(Tema.Movimiento.rapido) { ayudaVisible = false }
-                }
-                .overlay(alignment: .top) {
-                    if ayudaVisible, !tamano.isAccessibilitySize {
-                        Aviso(tipo: .informacion, texto: Texto.t("editor.ayuda"))
-                            .padding(Tema.Hueco.s)
-                            .allowsHitTesting(false)
-                    }
-                }
-                bandeja(maximo: proxy.size.height * 0.6)
+                LienzoVista(trabajo: trabajo, foco: $foco)
+                    .frame(height: altoDelLienzo(en: proxy.size))
+                lista
             }
         }
-        .background(Tema.Tinte.papelHundido)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            ZonaInferior {
-                if fallo {
-                    Aviso(tipo: .error, texto: Texto.t("editor.fallo"))
-                }
-                BotonPrincipal(
-                    titulo: Texto.t(comprobando ? "comun.cargando.comprobando" : "editor.comprobar"),
-                    cargando: comprobando
-                ) { comprobar() }
-                .accessibilityIdentifier(Identificadores.editorComprobar)
+        .background(Color(.systemGroupedBackground))
+        .barraInferior {
+            if fallo { Aviso(Texto.t("editor.fallo")) }
+            Button(action: comprobar) {
+                EtiquetaAncha(
+                    titulo: Texto.t(comprobando ? "comun.cargando.comprobando" : "editor.comprobar"), cargando: comprobando
+                )
             }
+            .botonPrincipal()
+            .disabled(comprobando)
+            .accessibilityIdentifier(Identificadores.editorComprobar)
         }
         .navigationTitle(Texto.t("editor.titulo"))
         .navigationBarTitleDisplayMode(.inline)
+        // Sin el gesto de volver: arrastrar desde el borde crea una zona.
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button(Texto.t("comun.cancelar")) {
-                    volver()
-                }
+                Button(Texto.t("comun.cancelar")) { volver() }
             }
-            ToolbarItem(placement: .primaryAction) {
-                Button {
-                    withAnimation(Tema.Movimiento.rapido) { trabajo.deshacer() }
-                } label: {
-                    Image(systemName: "arrow.uturn.backward")
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button(Texto.t("comun.deshacer"), systemImage: "arrow.uturn.backward") {
+                    withAnimation { trabajo.deshacer() }
                 }
                 .disabled(!trabajo.puedeDeshacer)
-                .accessibilityLabel(Texto.t("comun.deshacer"))
                 .accessibilityIdentifier(Identificadores.editorDeshacer)
+                Button(Texto.t("editor.nuevaZona"), systemImage: "plus", action: nuevaZona)
+                    .accessibilityIdentifier(Identificadores.editorNueva)
             }
         }
-        .pantallaCelosia()
         .navigationDestination(item: $publicacion) { lista in
             ExportacionVista(lista: lista, trabajo: trabajo, alTerminar: alTerminar)
         }
-        .sensoryFeedback(.selection, trigger: trabajo.zonas.filter(\.activa).count)
+    }
+
+    /// La imagen a todo el ancho, sin pasar de algo más de media pantalla.
+    private func altoDelLienzo(en espacio: CGSize) -> CGFloat {
+        let imagen = trabajo.imagen.tamano
+        let natural = (espacio.width - 24) * imagen.height / max(imagen.width, 1) + 24
+        return min(max(natural, 190), max(espacio.height * 0.55, 1))
+    }
+
+    private func nuevaZona() {
+        let ancho: CGFloat = 1.0 / 3, alto: CGFloat = 0.2
+        withAnimation {
+            foco = trabajo.anadir(CGRect(x: (1 - ancho) / 2, y: (1 - alto) / 2, width: ancho, height: alto))
+        }
     }
 
     private func comprobar() {
@@ -206,11 +195,10 @@ struct EditorVista: View {
         fallo = false
         Task {
             do {
-                let resultado = try await Publicador.publicar(
-                    trabajo.imagen, zonas: trabajo.zonas, documento: trabajo.documento, formato: Ajustes.calidad.formato, trama: Tema.Tapado.tramaEnExportacion,
-                    letraPequena: trabajo.letraPequena
-                )
-                publicacion = PublicacionLista(resultado)
+                publicacion = PublicacionLista(try await Publicador.publicar(
+                    trabajo.imagen, zonas: trabajo.zonas, documento: trabajo.documento,
+                    formato: Ajustes.calidad.formato, letraPequena: trabajo.letraPequena
+                ))
             } catch {
                 fallo = true
             }
@@ -218,133 +206,80 @@ struct EditorVista: View {
         }
     }
 
-    // MARK: Bandeja «Qué se tapa»
+    // MARK: Zonas
 
-    private func bandeja(maximo: CGFloat) -> some View {
-        let alto = min(max(tamano.isAccessibilitySize ? altoBandeja + 60 : altoBandeja, 150), max(maximo, 150))
-        return VStack(spacing: 0) {
-            Capsule()
-                .fill(Estilo.borde)
-                .frame(width: 36, height: 5)
-                .frame(maxWidth: .infinity, minHeight: 20)
-                .contentShape(Rectangle())
-                .gesture(
-                    DragGesture(coordinateSpace: .global)
-                        .onChanged { gesto in
-                            let inicio = altoAlEmpezar ?? alto
-                            altoAlEmpezar = inicio
-                            altoBandeja = min(max(inicio - gesto.translation.height, 150), maximo)
-                        }
-                        .onEnded { _ in altoAlEmpezar = nil }
-                )
-                .accessibilityHidden(true)
-            HStack(spacing: Tema.Hueco.s) {
-                Rotulo(Texto.t("editor.lista.titulo") + " · \(trabajo.zonas.filter(\.activa).count)")
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 0)
-                Button {
-                    ayudaVisible = false
-                    let ancho: CGFloat = 1.0 / 3, alto: CGFloat = 0.2
-                    withAnimation(Tema.Movimiento.rapido) {
-                        foco = trabajo.anadir(CGRect(x: (1 - ancho) / 2, y: (1 - alto) / 2, width: ancho, height: alto))
-                    }
-                } label: {
-                    Label(Texto.t("editor.nuevaZona"), systemImage: "plus.rectangle")
+    private var lista: some View {
+        ScrollViewReader { desplazador in
+            List {
+                if !avisos.isEmpty {
+                    Section { ForEach(avisos, id: \.self) { Aviso($0) } }
                 }
-                .buttonStyle(EstiloBotonTexto())
-                .accessibilityIdentifier(Identificadores.editorNueva)
+                Section {
+                    ForEach(trabajo.zonas) { fila($0) }
+                } header: {
+                    if !trabajo.zonas.isEmpty { Text(Texto.t("editor.lista.titulo")) }
+                } footer: {
+                    Text(Texto.t("editor.ayuda"))
+                }
             }
-            .padding(.horizontal, Tema.Hueco.m)
-            ScrollViewReader { desplazador in
-                ScrollView {
-                    VStack(spacing: 0) {
-                        avisos
-                        ForEach(trabajo.zonas) { zona in
-                            fila(zona).id(zona.id)
-                            Filete()
-                        }
-                    }
-                    .padding(.bottom, Tema.Hueco.s)
-                }
-                .onChange(of: trabajo.seleccion) { _, nueva in
-                    if let nueva { withAnimation(Tema.Movimiento.normal) { desplazador.scrollTo(nueva) } }
-                }
+            .headerProminence(.increased)
+            .onChange(of: trabajo.seleccion) { _, nueva in
+                if let nueva { withAnimation { desplazador.scrollTo(nueva) } }
             }
         }
-        .frame(height: alto)
-        .background(
-            Tema.Tinte.papel,
-            in: UnevenRoundedRectangle(topLeadingRadius: Tema.Forma.radioResguardo, topTrailingRadius: Tema.Forma.radioResguardo)
-        )
     }
 
-    @ViewBuilder private var avisos: some View {
-        VStack(spacing: Tema.Hueco.xs) {
-            // Encima de la imagen la taparía casi entera con la letra grande.
-            if ayudaVisible, tamano.isAccessibilitySize {
-                Aviso(tipo: .informacion, texto: Texto.t("editor.ayuda"))
-            }
-            if let pagina = trabajo.pagina {
-                Aviso(tipo: .aviso, texto: Texto.t("editor.pagina", pagina.total, pagina.numero))
-            }
-            if !trabajo.textoDisponible || !trabajo.hayTexto {
-                Aviso(tipo: .aviso, texto: Texto.t("editor.sinTexto"))
-            } else if trabajo.documento == nil {
-                Aviso(tipo: .aviso, texto: Texto.t("editor.sinTarjeta"))
-            }
-            if trabajo.letraPequena {
-                Aviso(tipo: .aviso, texto: Texto.t("editor.letraPequena"))
-            } else if trabajo.imagenPequena {
-                Aviso(tipo: .aviso, texto: Texto.t("editor.pequena"))
-            }
+    private var avisos: [String] {
+        var avisos: [String] = []
+        if let pagina = trabajo.pagina { avisos.append(Texto.t("editor.pagina", pagina.total, pagina.numero)) }
+        if !trabajo.textoDisponible || !trabajo.hayTexto {
+            avisos.append(Texto.t("editor.sinTexto"))
+        } else if trabajo.documento == nil {
+            avisos.append(Texto.t("editor.sinTarjeta"))
         }
-        .padding(.horizontal, Tema.Hueco.m)
-        .padding(.bottom, Tema.Hueco.xs)
+        if trabajo.letraPequena {
+            avisos.append(Texto.t("editor.letraPequena"))
+        } else if trabajo.imagenPequena {
+            avisos.append(Texto.t("editor.pequena"))
+        }
+        return avisos
     }
 
     private func fila(_ zona: ZonaTapada) -> some View {
         let nombre = trabajo.nombre(zona)
         let elegida = zona.id == trabajo.seleccion
-        return VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: Tema.Hueco.s) {
-                Button {
-                    ayudaVisible = false
-                    trabajo.seleccion = zona.id
-                    foco = zona.id
-                } label: {
-                    HStack(spacing: Tema.Hueco.s) {
-                        Text(nombre)
-                            .font(Tema.Letra.subtitulo)
-                            .foregroundStyle(Tema.Tinte.tinta)
-                            .multilineTextAlignment(.leading)
-                        Spacer(minLength: 0)
-                        if let riesgo = trabajo.riesgo(zona) {
-                            SelloRiesgo(riesgo: riesgo, soloRombos: true)
-                        }
-                    }
-                    .padding(.vertical, Tema.Hueco.xs)
-                    .frame(minHeight: 52)
+        return HStack(spacing: 12) {
+            Button {
+                trabajo.seleccion = zona.id
+                foco = zona.id
+            } label: {
+                Text(nombre)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
                     .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(elegida ? .isSelected : [])
-                Toggle(nombre, isOn: Binding(
-                    get: { zona.activa },
-                    set: { activa in withAnimation(Tema.Movimiento.rapido) { trabajo.activar(zona.id, activa) } }
-                ))
-                .labelsHidden()
-                .tint(Tema.Tinte.persiana)
-                .accessibilityIdentifier(Self.identificador(zona))
             }
-            if elegida && zona.origen == .manual {
-                BotonTexto(titulo: Texto.t("editor.quitarZona"), destructivo: true) {
-                    withAnimation(Tema.Movimiento.rapido) { trabajo.quitar(zona.id) }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(elegida ? .isSelected : [])
+            if elegida, zona.origen == .manual {
+                Button(Texto.t("editor.quitarZona"), systemImage: "trash", role: .destructive) {
+                    withAnimation { trabajo.quitar(zona.id) }
                 }
+                .labelStyle(.iconOnly)
+                .buttonStyle(.borderless)
+                .tint(.red)
+                .frame(minWidth: 44, minHeight: 44)
                 .accessibilityIdentifier(Identificadores.editorQuitar)
             }
+            Toggle(nombre, isOn: Binding(
+                get: { zona.activa },
+                set: { trabajo.activar(zona.id, $0) }
+            ))
+            .labelsHidden()
+            .tint(.tinteBoton)
+            .accessibilityIdentifier(Self.identificador(zona))
         }
-        .padding(.horizontal, Tema.Hueco.m)
-        .background(elegida ? Tema.Tinte.persianaSuave : Color.clear)
+        .listRowBackground(elegida ? Color.tinte.opacity(0.14) : nil)
+        .id(zona.id)
     }
 
     /// «zona.codigo», «zona.texto.7», «zona.manual».

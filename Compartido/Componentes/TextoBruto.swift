@@ -26,10 +26,10 @@ struct TextoBruto: View {
                 let escalar = escalares[posicion]
                 let espacio = escalar == " "
                 var trozo = AttributedString(espacio ? "·" : String(Character(escalar)))
-                trozo.foregroundColor = espacio ? Tema.Tinte.tinta3 : Tema.Tinte.tinta
+                trozo.foregroundColor = espacio ? Color.secondary : Color.primary
                 if let resaltado, resaltado.contains(posicion) {
-                    trozo.backgroundColor = Tema.Tinte.persianaSuave
-                    trozo.underlineStyle = Text.LineStyle(pattern: .solid, color: Tema.Tinte.persiana)
+                    trozo.backgroundColor = Color.expuesto.opacity(0.3)
+                    trozo.underlineStyle = Text.LineStyle(pattern: .solid, color: Color.expuesto)
                 }
                 contenido.append(trozo)
             }
@@ -42,17 +42,15 @@ struct TextoBruto: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             ForEach(filas) { fila in
-                HStack(alignment: .firstTextBaseline, spacing: Tema.Hueco.s) {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(verbatim: String(format: "%03d", fila.id + 1))
-                        .foregroundStyle(Estilo.tinta3)
+                        .foregroundStyle(.secondary)
                     Text(fila.contenido)
                 }
-                .font(Tema.Letra.bruto)
+                .font(.footnote.monospaced())
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Tema.Hueco.s)
-        .background(Tema.Tinte.papelHundido, in: RoundedRectangle(cornerRadius: Tema.Forma.radioControl, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(etiqueta)
         .accessibilityIdentifier("textoBruto")

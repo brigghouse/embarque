@@ -17,13 +17,22 @@ final class Lectura {
             let resultado = try await Task.detached(priority: .userInitiated) {
                 try Analizador.analizarAhora(datos: contenido, ladoMaximo: ladoMaximo ?? ImagenTarjeta.ladoMaximo)
             }.value
-            analisis = resultado
-            fallo = resultado.problema.map { FalloLectura($0) }
+            terminar(resultado)
         } catch let error as ErrorImportacion {
             fallo = FalloLectura(error)
         } catch {
             fallo = .ilegible
         }
+    }
+
+    /// Lo mismo con un fotograma de la cámara, que ya está en memoria.
+    func analizar(_ imagen: ImagenTarjeta) async {
+        terminar(await Task.detached(priority: .userInitiated) { Analizador.analizar(imagen) }.value)
+    }
+
+    private func terminar(_ resultado: AnalisisTarjeta) {
+        analisis = resultado
+        fallo = resultado.problema.map { FalloLectura($0) }
     }
 }
 
@@ -36,38 +45,30 @@ struct LecturaVista: View {
     let cerrar: () -> Void
 
     var body: some View {
-        Group {
-            if let fallo = lectura.fallo {
-                ViewThatFits(in: .vertical) {
-                    error(fallo)
-                    ScrollView { error(fallo) }
-                }
-            } else {
-                Cargando(texto: Texto.t("comun.cargando.leyendo"))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-        }
-        .background(Tema.Tinte.mostrador.ignoresSafeArea())
-    }
-
-    private func error(_ fallo: FalloLectura) -> some View {
-        EstadoVacio(titulo: fallo.titulo, cuerpo: fallo.cuerpo) {
-            VStack(spacing: Tema.Hueco.xs) {
+        if let fallo = lectura.fallo {
+            ContentUnavailableView {
+                Label(fallo.titulo, systemImage: fallo.icono).accessibilityIdentifier(Identificadores.falloTitulo)
+            } description: {
+                Text(fallo.cuerpo)
+            } actions: {
                 if let otra {
-                    BotonPrincipal(titulo: Texto.t("error.elegirOtra"), accion: otra)
+                    Button(Texto.t("error.elegirOtra"), action: otra).botonPrincipal()
                 }
                 if let analisis = lectura.analisis {
-                    if otra == nil {
-                        BotonPrincipal(titulo: Texto.t("ext.taparAMano")) { tapar(analisis) }
-                            .accessibilityIdentifier(Identificadores.falloTapar)
-                    } else {
-                        BotonSecundario(titulo: Texto.t("ext.taparAMano")) { tapar(analisis) }
-                            .accessibilityIdentifier(Identificadores.falloTapar)
-                    }
+                    Button(Texto.t("ext.taparAMano")) { tapar(analisis) }
+                        .botonSecundario()
+                        .accessibilityIdentifier(Identificadores.falloTapar)
                 }
-                BotonTexto(titulo: Texto.t("comun.cerrar"), accion: cerrar)
-                    .accessibilityIdentifier(Identificadores.cerrar)
+                if otra != nil {
+                    Button(Texto.t("comun.cerrar"), action: cerrar)
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier(Identificadores.cerrar)
+                }
             }
+        } else {
+            ProgressView(Texto.t("comun.cargando.leyendo"))
+                .controlSize(.large)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 }

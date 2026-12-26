@@ -138,16 +138,6 @@ final class TapadoTests: XCTestCase {
         XCTAssertFalse(resultado.limpio)
     }
 
-    func testLaTramaCruzaLaZonaConElPasoDelDiseno() {
-        XCTAssertEqual(Trama.paso(ladoMenorImagen: 700), 12)
-        XCTAssertEqual(Trama.paso(ladoMenorImagen: 3000), 50)
-        XCTAssertFalse(Trama.cabe(en: CGRect(x: 0, y: 0, width: 500, height: 35), paso: 12))
-        let segmentos = Trama.segmentos(en: CGRect(x: 100, y: 50, width: 120, height: 60), paso: 12)
-        XCTAssertGreaterThanOrEqual(segmentos.count, 30)
-        for s in segmentos { XCTAssertEqual(abs(s.hasta.y - s.desde.y), 120, accuracy: 1e-6) }
-        XCTAssertTrue(Trama.segmentos(en: .zero, paso: 12).isEmpty)
-    }
-
     func testRectEnPixelesRedondeaHaciaFuera() {
         let zona = ZonaTapada(rect: CGRect(x: 0.101, y: 0.101, width: 0.1, height: 0.1), origen: .manual)
         XCTAssertEqual(zona.rectEnPixeles(ancho: 100, alto: 100), CGRect(x: 10, y: 10, width: 11, height: 11))

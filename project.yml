@@ -108,6 +108,9 @@ targets:
     platform: iOS
     sources:
       - path: CelosiaTests
+      - path: Pruebas/escenas
+        type: folder
+        buildPhase: resources
     dependencies:
       - target: Celosia
     info:

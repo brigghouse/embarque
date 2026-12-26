@@ -4,15 +4,16 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// P2 · Inicio: las cuatro formas de leer una tarjeta y las muestras.
+/// Inicio: las formas de leer una tarjeta, las muestras y los vuelos guardados.
 struct InicioVista: View {
-    private enum Origen { case foto, archivo, muestra }
+    private enum Origen { case foto, archivo, muestra, camara }
     private enum Destino: Hashable {
         case tarjeta(SesionTarjeta)
         case tapar(TrabajoTapado)
+        case historial
     }
     private enum Hoja: String, Identifiable {
-        case lectura, pegar, historial, ajustes
+        case lectura, pegar, ajustes
         var id: String { rawValue }
     }
 
@@ -29,78 +30,74 @@ struct InicioVista: View {
     /// Qué abrir cuando la hoja termine de cerrarse.
     @State private var alCerrar: (() -> Void)?
     @State private var lanzamientoAtendido = false
-    @Environment(\.openURL) private var abrir
+    @Environment(Historial.self) private var historial
     @Environment(\.scenePhase) private var fase
 
     var body: some View {
         NavigationStack(path: $camino) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    BloqueCelosia().frame(height: 96)
-                    VStack(alignment: .leading, spacing: 0) {
-                        Text(Texto.t("inicio.titulo"))
-                            .font(Tema.Letra.titular)
-                            .foregroundStyle(Tema.Tinte.tinta)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.top, Tema.Hueco.m)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier(Identificadores.inicioTitulo)
-                        Text(Texto.t("inicio.subtitulo"))
-                            .font(Tema.Letra.cuerpo)
-                            .foregroundStyle(Tema.Tinte.tinta2)
-                            .padding(.top, Tema.Hueco.xs)
-                        acciones.padding(.top, Tema.Hueco.xl)
-                        muestras.padding(.top, Tema.Hueco.xs)
+            List {
+                Section {
+                    Text(Texto.t("inicio.titulo"))
+                        .foregroundStyle(.secondary)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
+                        .accessibilityIdentifier(Identificadores.inicioTitulo)
+                }
+                Section {
+                    if camara != .noHay { fila("photo", "inicio.foto", Identificadores.inicioFoto) { eligiendoFoto = true } }
+                    fila("folder", "inicio.archivo", Identificadores.inicioArchivo) { eligiendoArchivo = true }
+                    fila("doc.on.clipboard", "inicio.pegar", Identificadores.inicioPegar) { hoja = .pegar }
+                }
+                Section {
+                    CarruselMuestras { muestra in leer(.muestra) { muestra.datos() } }
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                } header: {
+                    Text(Texto.t("inicio.muestras.titulo"))
+                } footer: {
+                    Text(Texto.t("inicio.muestras.nota"))
+                }
+                .headerProminence(.increased)
+                Section {
+                    NavigationLink(value: Destino.historial) {
+                        Label(Texto.t("historial.titulo"), systemImage: "bookmark").badge(historial.vuelos.count)
                     }
-                    .padding(.horizontal, Tema.Hueco.l)
-                    .padding(.bottom, Tema.Hueco.xxl)
-                    .anchoDeContenido()
+                    .accessibilityIdentifier(Identificadores.inicioHistorial)
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .barraInferior { principal }
+            .navigationTitle("Celosía")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { hoja = .historial } label: { Image(systemName: "clock.arrow.circlepath") }
-                        .accessibilityLabel(Texto.t("inicio.historial"))
-                        .accessibilityIdentifier(Identificadores.inicioHistorial)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { hoja = .ajustes } label: { Image(systemName: "gearshape") }
-                        .accessibilityLabel(Texto.t("inicio.ajustes"))
+                    Button(Texto.t("inicio.ajustes"), systemImage: "gearshape") { hoja = .ajustes }
                         .accessibilityIdentifier(Identificadores.inicioAjustes)
                 }
             }
-            .pantallaCelosia()
             .navigationDestination(for: Destino.self) { destino in
                 switch destino {
                 case .tarjeta(let sesion): ResultadoVista(sesion: sesion)
                 case .tapar(let trabajo): EditorVista(trabajo: trabajo)
+                case .historial: HistorialVista()
                 }
             }
         }
-        .tint(Tema.Tinte.persiana)
         .sheet(item: $hoja, onDismiss: hojaCerrada) { hoja in
             switch hoja {
             case .lectura:
                 LecturaVista(lectura: lectura, otra: elegirOtra, tapar: taparAMano) { self.hoja = nil }
                     .presentationDetents([.medium, .large])
-                    .presentationDragIndicator(.visible)
             case .pegar:
                 PegarVista { documento in
                     alCerrar = { camino.append(.tarjeta(SesionTarjeta(documento: documento))) }
                     self.hoja = nil
                 }
-                .presentationDetents([.large])
-                .presentationDragIndicator(.visible)
-            case .historial:
-                HistorialVista()
             case .ajustes:
                 AjustesVista()
             }
         }
         .fullScreenCover(isPresented: $escanerAbierto, onDismiss: hojaCerrada) {
-            EscanerVista { documento in
-                alCerrar = { camino.append(.tarjeta(SesionTarjeta(documento: documento))) }
+            EscanerVista { captura in
+                alCerrar = { recibir(captura) }
                 escanerAbierto = false
             }
         }
@@ -122,125 +119,80 @@ struct InicioVista: View {
 
     // MARK: Contenido
 
-    private var acciones: some View {
-        ResguardoPartido {
-            VStack(alignment: .leading, spacing: 0) {
-                Button(action: escanear) {
-                    FilaAccion(
-                        icono: "barcode.viewfinder", titulo: Texto.t("inicio.escanear"),
-                        subtitulo: camara.motivo ?? Texto.t("inicio.escanear.sub"),
-                        destacada: true, activa: camara.motivo == nil
-                    )
-                }
-                .buttonStyle(EstiloFila())
-                .disabled(camara.motivo != nil)
-                .accessibilityIdentifier(Identificadores.inicioEscanear)
-                if camara == .denegada {
-                    BotonTexto(titulo: Texto.t("comun.ajustesSistema")) {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { abrir(url) }
-                    }
-                    .padding(.leading, 60)
-                    .padding(.bottom, Tema.Hueco.xs)
-                }
+    /// Escanear; sin cámara, elegir una foto.
+    @ViewBuilder private var principal: some View {
+        if camara == .noHay {
+            Button { eligiendoFoto = true } label: {
+                EtiquetaAncha(titulo: Texto.t("inicio.foto"), icono: "photo")
             }
-        } matriz: {
-            VStack(spacing: 0) {
-                accion("photo", "inicio.foto", Identificadores.inicioFoto) { eligiendoFoto = true }
-                Filete()
-                accion("doc", "inicio.archivo", Identificadores.inicioArchivo) { eligiendoArchivo = true }
-                Filete()
-                accion("doc.on.clipboard", "inicio.pegar", Identificadores.inicioPegar) { hoja = .pegar }
+            .botonPrincipal()
+            .accessibilityIdentifier(Identificadores.inicioFoto)
+        } else {
+            Button(action: escanear) {
+                EtiquetaAncha(titulo: Texto.t("inicio.escanear"), icono: "barcode.viewfinder")
             }
+            .botonPrincipal()
+            .accessibilityIdentifier(Identificadores.inicioEscanear)
         }
     }
 
-    private func accion(_ icono: String, _ clave: String, _ id: String, _ hacer: @escaping () -> Void) -> some View {
+    private func fila(_ icono: String, _ clave: String, _ id: String, _ hacer: @escaping () -> Void) -> some View {
         Button(action: hacer) {
-            FilaAccion(icono: icono, titulo: Texto.t(clave), subtitulo: Texto.t(clave + ".sub"))
+            Label {
+                Text(Texto.t(clave)).foregroundStyle(Color.primary)
+            } icon: {
+                Image(systemName: icono)
+            }
         }
-        .buttonStyle(EstiloFila())
         .accessibilityIdentifier(id)
-    }
-
-    private var muestras: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            CabeceraGrupo(Texto.t("inicio.muestras.titulo"))
-            Resguardo(relleno: 0) {
-                VStack(spacing: 0) {
-                    ForEach(Muestra.todas) { muestra in
-                        if muestra != Muestra.todas.first { Filete() }
-                        fila(muestra)
-                    }
-                }
-            }
-            Text(Texto.t("inicio.muestras.nota"))
-                .font(Tema.Letra.pie)
-                .foregroundStyle(Estilo.tinta3)
-                .padding(.top, Tema.Hueco.xs)
-                .padding(.horizontal, Tema.Hueco.m)
-        }
-    }
-
-    private func fila(_ muestra: Muestra) -> some View {
-        Button {
-            leer(.muestra) { muestra.datos() }
-        } label: {
-            HStack(spacing: Tema.Hueco.s) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(verbatim: muestra.origen + " " + muestra.destino)
-                        .font(Tema.Letra.dato)
-                        .foregroundStyle(Tema.Tinte.tinta)
-                    Text(Texto.t("inicio.muestra.\(muestra.id)"))
-                        .font(Tema.Letra.nota)
-                        .foregroundStyle(Tema.Tinte.tinta2)
-                        .multilineTextAlignment(.leading)
-                }
-                Spacer(minLength: Tema.Hueco.xs)
-                Rotulo(Texto.t("inicio.muestra.rotulo"))
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Estilo.tinta3)
-                    .accessibilityHidden(true)
-            }
-            .padding(.horizontal, Tema.Hueco.m)
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: Tema.Forma.altoFila, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(EstiloFila())
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("muestra.\(muestra.id)")
     }
 
     // MARK: Acciones
 
+    /// Con el permiso denegado también se abre: allí se explica cómo darlo.
     private func escanear() {
-        switch camara {
-        case .lista:
+        Task {
+            if camara == .sinPreguntar { _ = await AVCaptureDevice.requestAccess(for: .video) }
+            camara = .actual
             escanerAbierto = true
-        case .sinPreguntar:
-            Task {
-                _ = await AVCaptureDevice.requestAccess(for: .video)
-                camara = .actual
-                if camara == .lista { escanerAbierto = true }
-            }
-        case .denegada, .noHay:
-            break
         }
     }
 
-    /// Abre la hoja de lectura, analiza y, si hay tarjeta, pasa a P4.
     private func leer(_ origen: Origen, _ datos: @escaping @Sendable () async throws -> Data?) {
+        leer(origen) { await $0.analizar(datos) }
+    }
+
+    /// Lo que trae el escáner: la imagen se analiza para poder taparla sin pedir otra foto.
+    private func recibir(_ captura: CapturaTarjeta) {
+        if let imagen = captura.imagen {
+            leer(.camara, respaldo: captura.documento) { await $0.analizar(imagen) }
+        } else if let documento = captura.documento {
+            camino.append(.tarjeta(SesionTarjeta(documento: documento)))
+        }
+    }
+
+    /// Abre la hoja de lectura, analiza y, si hay tarjeta, pasa al resultado.
+    /// - Parameter respaldo: lo que ya leyó la cámara, por si en la imagen quieta no se lee.
+    private func leer(
+        _ origen: Origen, respaldo: BCBPDocumento? = nil, _ analizar: @escaping @MainActor (Lectura) async -> Void
+    ) {
         self.origen = origen
         lectura = Lectura()
         let actual = lectura
         hoja = .lectura
         tarea?.cancel()
         tarea = Task {
-            await actual.analizar(datos)
-            guard !Task.isCancelled, hoja == .lectura, let analisis = actual.analisis, let documento = analisis.documento
-            else { return }
-            alCerrar = { camino.append(.tarjeta(SesionTarjeta(documento: documento, analisis: analisis))) }
+            await analizar(actual)
+            guard !Task.isCancelled, hoja == .lectura else { return }
+            let sesion: SesionTarjeta
+            if let analisis = actual.analisis, let documento = analisis.documento {
+                sesion = SesionTarjeta(documento: documento, analisis: analisis)
+            } else if let respaldo {
+                sesion = SesionTarjeta(documento: respaldo)
+            } else {
+                return
+            }
+            alCerrar = { camino.append(.tarjeta(sesion)) }
             hoja = nil
         }
     }
@@ -258,6 +210,7 @@ struct InicioVista: View {
             switch origen {
             case .foto: eligiendoFoto = true
             case .archivo: eligiendoArchivo = true
+            case .camara: escanerAbierto = true
             case .muestra: break
             }
         }
@@ -298,7 +251,56 @@ struct InicioVista: View {
     }
 }
 
-/// Si se puede escanear y, si no, por qué.
+/// Tarjetas de muestra, en una fila que se desplaza de lado.
+private struct CarruselMuestras: View {
+    let abrir: (Muestra) -> Void
+    @State private var miniaturas: [String: CGImage] = [:]
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(alignment: .top, spacing: 12) {
+                ForEach(Muestra.todas) { muestra in
+                    Button { abrir(muestra) } label: { tarjeta(muestra) }
+                        .buttonStyle(.plain)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("muestra.\(muestra.id)")
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.viewAligned)
+        .scrollClipDisabled()
+        .accessibilityIdentifier(Identificadores.inicioMuestras)
+        .task {
+            for muestra in Muestra.todas where miniaturas[muestra.id] == nil {
+                miniaturas[muestra.id] = muestra.miniatura(lado: 900)
+            }
+        }
+    }
+
+    private func tarjeta(_ muestra: Muestra) -> some View {
+        let forma = RoundedRectangle(cornerRadius: 10, style: .continuous)
+        return VStack(alignment: .leading, spacing: 8) {
+            Color(.tertiarySystemFill)
+                .overlay {
+                    if let imagen = miniaturas[muestra.id] {
+                        Image(decorative: imagen, scale: 1).resizable().interpolation(.high)
+                    }
+                }
+                .aspectRatio(2400.0 / 990, contentMode: .fit)
+                .clipShape(forma)
+                .overlay { forma.strokeBorder(Color(.separator), lineWidth: 0.5) }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(muestra.nombre).font(.subheadline.weight(.medium))
+                Text(Texto.t("inicio.muestra.\(muestra.id)")).font(.footnote).foregroundStyle(.secondary)
+            }
+        }
+        .frame(width: 280)
+        .contentShape(Rectangle())
+    }
+}
+
+/// Si se puede escanear. Vale cualquier cámara: sin VisionKit se usa la pantalla propia.
 enum EstadoCamara {
     case lista, sinPreguntar, denegada, noHay
 
@@ -308,14 +310,6 @@ enum EstadoCamara {
         case .authorized: return .lista
         case .notDetermined: return .sinPreguntar
         default: return .denegada
-        }
-    }
-
-    var motivo: String? {
-        switch self {
-        case .lista, .sinPreguntar: nil
-        case .denegada: Texto.t("inicio.sinCamara.permiso")
-        case .noHay: Texto.t("inicio.sinCamara.simulador")
         }
     }
 }

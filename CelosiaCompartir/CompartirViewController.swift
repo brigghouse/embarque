@@ -2,7 +2,7 @@ import CelosiaKit
 import SwiftUI
 import UIKit
 
-/// P11 · Extensión de compartir: recibe una imagen o un PDF, enseña lo que lleva y deja taparlo.
+/// Extensión de compartir: recibe una imagen o un PDF, enseña lo que lleva y deja taparlo.
 /// No guarda nada en el historial ni comparte contenedor con la app.
 final class CompartirViewController: UIViewController {
     /// Las extensiones tienen poca memoria: la imagen se reduce al abrirla. Con 2016 (la cuarta parte de
@@ -73,15 +73,14 @@ struct CompartirVista: View {
     let lectura: Lectura
     let cerrar: () -> Void
 
-    @State private var todos = false
-    @State private var detalle: BCBPCampo?
     @State private var trabajo: TrabajoTapado?
 
     var body: some View {
         NavigationStack {
             Group {
                 if let analisis = lectura.analisis, let documento = analisis.documento {
-                    resumen(documento, analisis)
+                    List { ResumenTarjeta(documento: documento, analisis: analisis) }
+                        .modifier(BotonTapar(analisis: analisis, trabajo: $trabajo))
                 } else {
                     LecturaVista(lectura: lectura, tapar: { trabajo = TrabajoTapado($0) }, cerrar: cerrar)
                 }
@@ -94,52 +93,10 @@ struct CompartirVista: View {
                         .accessibilityIdentifier("ext.cancelar")
                 }
             }
-            .pantallaCelosia()
             .navigationDestination(item: $trabajo) { trabajo in
                 EditorVista(trabajo: trabajo, alTerminar: cerrar)
             }
         }
-        .tint(Tema.Tinte.persiana)
-    }
-
-    private func resumen(_ documento: BCBPDocumento, _ analisis: AnalisisTarjeta) -> some View {
-        let secciones: [BCBPSeccion] = todos ? BCBPSeccion.allCases : [.identidad, .reserva]
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                if let tramo = documento.tramos.first {
-                    CabeceraTarjeta(tramo: tramo, ruta: 40)
-                }
-                AvisoParcial(documento: documento)
-                Resguardo { MedidorExposicion(marcas: Exposicion.marcas(documento)) }
-                    .padding(.top, Tema.Hueco.m)
-                ForEach(secciones, id: \.self) { seccion in
-                    GrupoCampos(
-                        seccion: seccion,
-                        campos: documento.campos.filter { $0.seccion == seccion }
-                    ) { detalle = $0 }
-                }
-                if !todos {
-                    BotonTexto(titulo: Texto.t("ext.verTodos")) {
-                        withAnimation(Tema.Movimiento.normal) { todos = true }
-                    }
-                    .padding(.top, Tema.Hueco.m)
-                }
-            }
-            .padding(.horizontal, Tema.Hueco.l)
-            .padding(.top, Tema.Hueco.xs)
-            .padding(.bottom, Tema.Hueco.xxl)
-            .anchoDeContenido()
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            ZonaInferior {
-                BotonPrincipal(titulo: Texto.t("resultado.publicable")) { trabajo = TrabajoTapado(analisis) }
-                    .accessibilityIdentifier(Identificadores.resultadoPublicable)
-            }
-        }
-        .sheet(item: $detalle) { campo in
-            DetalleCampoVista(campo: campo, documento: documento)
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
-        }
+        .tint(.tinte)
     }
 }

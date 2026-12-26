@@ -20,6 +20,7 @@ struct CelosiaApp: App {
         WindowGroup {
             RaizVista()
                 .environment(historial)
+                .tint(.tinte)
                 .preferredColorScheme(Lanzamiento.oscuro ? .dark : nil)
         }
     }
@@ -33,7 +34,7 @@ struct RaizVista: View {
         if bienvenidaVista {
             InicioVista()
         } else {
-            BienvenidaVista { withAnimation(Tema.Movimiento.normal) { bienvenidaVista = true } }
+            BienvenidaVista { withAnimation { bienvenidaVista = true } }
         }
     }
 }

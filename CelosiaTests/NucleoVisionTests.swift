@@ -1,6 +1,8 @@
 import CelosiaKit
 import CoreGraphics
+import CoreImage
 import XCTest
+@testable import Celosia
 
 /// Vision, tapado, exportación y verificación sobre las muestras (T3 y T9 del plan), en el simulador.
 final class NucleoVisionTests: XCTestCase {
@@ -51,6 +53,40 @@ final class NucleoVisionTests: XCTestCase {
         XCTAssertEqual(Analizador.analizar(try imagen("qr-web.png")).problema, .noEsTarjeta)
     }
 
+    // MARK: Fotogramas de la cámara
+
+    /// Escenas de una cámara vertical a 1080 x 1920, con lo que debe leerse en cada una.
+    func testLeeLosFotogramasDeLaCamara() throws {
+        let carpeta = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "escenas", withExtension: nil))
+        let esperado = try XCTUnwrap(JSONSerialization.jsonObject(
+            with: Data(contentsOf: carpeta.appendingPathComponent("esperado.json"))) as? [String: Any])
+        XCTAssertEqual(esperado.count, 8)
+        let contexto = CIContext()
+        for (nombre, texto) in esperado.sorted(by: { $0.key < $1.key }) {
+            let foto = try ImagenTarjeta(datos: Data(contentsOf: carpeta.appendingPathComponent(nombre + ".jpg")))
+            let fotograma = try XCTUnwrap(LecturaFotograma.imagen(try buffer(foto), contexto: contexto))
+            XCTAssertEqual(fotograma.tamano, foto.tamano)
+            let lectura = LectorCodigos.leerFotograma(fotograma)
+            print("VISION escena \(nombre): \(lectura?.simbologia.rawValue ?? "nada")")
+            XCTAssertEqual(lectura?.carga, texto as? String, nombre)
+        }
+    }
+
+    private func buffer(_ imagen: ImagenTarjeta) throws -> CVPixelBuffer {
+        var salida: CVPixelBuffer?
+        CVPixelBufferCreate(nil, imagen.ancho, imagen.alto, kCVPixelFormatType_32BGRA,
+                            [kCVPixelBufferCGBitmapContextCompatibilityKey: true] as CFDictionary, &salida)
+        let buffer = try XCTUnwrap(salida)
+        CVPixelBufferLockBaseAddress(buffer, [])
+        defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+        let contexto = try XCTUnwrap(CGContext(
+            data: CVPixelBufferGetBaseAddress(buffer), width: imagen.ancho, height: imagen.alto, bitsPerComponent: 8,
+            bytesPerRow: CVPixelBufferGetBytesPerRow(buffer), space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue))
+        contexto.draw(imagen.cgImage, in: CGRect(origin: .zero, size: imagen.tamano))
+        return buffer
+    }
+
     // MARK: Importar
 
     func testElPDFSeAbreYSeDecodifica() async throws {
@@ -99,7 +135,7 @@ final class NucleoVisionTests: XCTestCase {
         }
     }
 
-    func testTrasTaparElVerificadorQuedaLimpioConTramaYEnLosDosFormatos() throws {
+    func testTrasTaparElVerificadorQuedaLimpioEnLosDosFormatos() throws {
         for archivo in Self.tarjetas {
             let analisis = Analizador.analizar(try imagen(archivo))
             for formato in [FormatoExportacion.jpeg(calidad: 0.92), .png] {
@@ -137,8 +173,8 @@ final class NucleoVisionTests: XCTestCase {
         XCTAssertEqual(publicacion.verificacion.codigos, [])
     }
 
-    /// Una imagen entera cubierta de trama no debe parecer un código ni texto sensible.
-    func testLaTramaSolaNoDaFalsosPositivos() throws {
+    /// Una imagen entera tapada no debe parecer un código ni texto sensible.
+    func testLoTapadoNoDaFalsosPositivos() throws {
         let analisis = Analizador.analizar(try imagen("tarjeta-B.png"))
         let todo = ZonaTapada(rect: CGRect(x: 0, y: 0, width: 1, height: 1), origen: .manual)
         let publicacion = try Publicador.publicarAhora(analisis.imagen, zonas: [todo], documento: analisis.documento)
@@ -146,7 +182,7 @@ final class NucleoVisionTests: XCTestCase {
         XCTAssertEqual(publicacion.verificacion.textos, [])
     }
 
-    /// Comprueba los píxeles: en la zona solo hay los dos grises opacos, y la zona está donde debe.
+    /// Comprueba los píxeles: en la zona solo hay negro opaco, y la zona está donde debe.
     func testElRellenoEsOpacoYEstaEnSuSitio() throws {
         let original = try imagen("tarjeta-B.png")
         let rect = CGRect(x: 0.6, y: 0.1, width: 0.3, height: 0.5)
@@ -167,7 +203,7 @@ final class NucleoVisionTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(tonos, [0x0B, 0x2B])
+        XCTAssertEqual(tonos, [0])
         XCTAssertEqual(cambiadosFuera, 0)
     }
 
