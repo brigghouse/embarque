@@ -1,0 +1,13 @@
+abre -pruebasUI
+espera inicio.escanear
+fondo 3
+espera inicio.escanear
+memoria
+espera inicio.escanear
+aspecto dark
+captura oscuro en caliente
+letra accessibility-extra-extra-extra-large
+captura letra maxima
+espera inicio.escanear
+letra large
+aspecto light
