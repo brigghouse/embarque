@@ -102,8 +102,7 @@ struct InicioVista: View {
             }
         }
         .photosPicker(isPresented: $eligiendoFoto, selection: $foto, matching: .images)
-        .fileImporter(isPresented: $eligiendoArchivo, allowedContentTypes: [.image, .pdf]) { resultado in
-            guard case .success(let url) = resultado else { return }
+        .selectorDeArchivos(mostrar: $eligiendoArchivo, tipos: [.image, .pdf]) { url in
             leer(.archivo) { try Self.contenido(de: url) }
         }
         .onChange(of: foto) { _, nueva in
@@ -224,8 +223,7 @@ struct InicioVista: View {
 
     /// Lee el archivo elegido. No lo copia ni guarda ninguna referencia.
     nonisolated private static func contenido(de url: URL) throws -> Data {
-        let acceso = url.startAccessingSecurityScopedResource()
-        defer { if acceso { url.stopAccessingSecurityScopedResource() } }
+        defer { CopiaTemporal.borrar(url) }
         return try Data(contentsOf: url)
     }
 
