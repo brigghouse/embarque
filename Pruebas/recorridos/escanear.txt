@@ -1,0 +1,8 @@
+# De la cámara al resultado, con una tarjeta de papel.
+permiso camera da
+escena embarque-papel-aztec
+abre -pruebasUI
+toca inicio.escanear
+espera resultado.ruta
+captura resultado
+defectos
