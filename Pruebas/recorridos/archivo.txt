@@ -1,0 +1,8 @@
+fichero embarque-papel-qr
+abre -pruebasUI
+toca inicio.archivo
+ve embarque-papel-qr = Explorar, En mi iPhone
+pausa 2
+toca embarque-papel-qr
+espera resultado.ruta
+captura resultado
