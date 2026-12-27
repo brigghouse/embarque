@@ -7,12 +7,21 @@ struct AjustesVista: View {
     @Environment(\.dismiss) private var cerrar
     @Environment(\.openURL) private var abrir
     @AppStorage(Ajustes.guardarAutomatico) private var guardarAutomatico = false
+    @Environment(\.dynamicTypeSize) private var letra
     @AppStorage(Ajustes.calidadExportacion) private var calidad = CalidadExportacion.alta
     @State private var confirmando = false
     @State private var fallo = false
 
     private var version: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+
+    private var selectorCalidad: some View {
+        Picker(Texto.t("ajustes.calidad"), selection: $calidad) {
+            ForEach([CalidadExportacion.sinPerdida, .alta, .media], id: \.self) { opcion in
+                Text(Texto.t("ajustes.calidad.\(opcion.rawValue)")).tag(opcion)
+            }
+        }
     }
 
     var body: some View {
@@ -27,11 +36,8 @@ struct AjustesVista: View {
                 }
 
                 Section {
-                    Picker(Texto.t("ajustes.calidad"), selection: $calidad) {
-                        ForEach([CalidadExportacion.sinPerdida, .alta, .media], id: \.self) { opcion in
-                            Text(Texto.t("ajustes.calidad.\(opcion.rawValue)")).tag(opcion)
-                        }
-                    }
+                    // Con la letra más grande el valor elegido se cortaba: se enseñan las tres opciones.
+                    if letra.isAccessibilitySize { selectorCalidad.pickerStyle(.inline).labelsHidden() } else { selectorCalidad }
                 } header: {
                     Text(Texto.t("ajustes.exportacion"))
                 }
