@@ -163,6 +163,9 @@ struct EscanerVista: View {
                 .botonPrincipal()
             }
         }
+        // Hueco para el botón de cerrar, que con la letra más grande quedaba encima del título.
+        .safeAreaPadding(.top, 56)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
     }
 
     private func redondo(_ icono: String, _ clave: String, _ accion: @escaping () -> Void) -> some View {
