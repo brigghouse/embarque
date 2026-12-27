@@ -292,13 +292,17 @@ struct EditorVista: View {
             .buttonStyle(.plain)
             .accessibilityAddTraits(elegida ? .isSelected : [])
             if elegida, zona.origen == .manual {
-                Button(Texto.t("editor.quitarZona"), systemImage: "trash", role: .destructive) {
+                // El tamaño va dentro del botón: por fuera solo reserva hueco y no responde al dedo.
+                Button(role: .destructive) {
                     withAnimation { trabajo.quitar(zona.id) }
+                } label: {
+                    Label(Texto.t("editor.quitarZona"), systemImage: "trash")
+                        .labelStyle(.iconOnly)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
-                .labelStyle(.iconOnly)
                 .buttonStyle(.borderless)
                 .tint(.red)
-                .frame(minWidth: 44, minHeight: 44)
                 .accessibilityIdentifier(Identificadores.editorQuitar)
             }
             Toggle(nombre, isOn: Binding(

@@ -10,6 +10,8 @@ extension View {
             .padding(.vertical, 12)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
+            // Flota sobre el contenido: con la letra más grande taparía media pantalla.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         if #available(iOS 26.0, *) {
             safeAreaBar(edge: .bottom, spacing: 0) { pila }
         } else {
