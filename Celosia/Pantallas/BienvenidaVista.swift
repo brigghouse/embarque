@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Bienvenida: una sola pantalla, con una muestra que se tapa sola.
 struct BienvenidaVista: View {
+    /// Crece con la letra: con un ancho fijo, el icono acababa pegado al texto.
+    @ScaledMetric(relativeTo: .title2) private var anchoIcono: CGFloat = 36
     let terminar: () -> Void
 
     var body: some View {
@@ -36,7 +38,7 @@ struct BienvenidaVista: View {
             Image(systemName: icono)
                 .font(.title2)
                 .foregroundStyle(.tint)
-                .frame(width: 36)
+                .frame(width: anchoIcono)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(Texto.t(clave)).font(.headline)
