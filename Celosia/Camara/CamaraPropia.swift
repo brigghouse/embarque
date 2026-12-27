@@ -20,9 +20,11 @@ enum LecturaFotograma {
     }
 
     /// Busca un código y, si la escena está oscura, otra vez con la imagen aclarada.
-    static func leer(_ imagen: ImagenTarjeta, contexto: CIContext) -> LecturaCodigo? {
-        if let lectura = LectorCodigos.leerFotograma(imagen) { return lectura }
-        return aclarada(imagen, contexto: contexto).flatMap(LectorCodigos.leerFotograma)
+    /// Devuelve también la imagen en la que se leyó: es la que luego se puede tapar.
+    static func leer(_ imagen: ImagenTarjeta, contexto: CIContext) -> (codigo: LecturaCodigo, imagen: ImagenTarjeta)? {
+        if let lectura = LectorCodigos.leerFotograma(imagen) { return (lectura, imagen) }
+        guard let clara = aclarada(imagen, contexto: contexto), let lectura = LectorCodigos.leerFotograma(clara) else { return nil }
+        return (lectura, clara)
     }
 
     /// `nil` si ya tiene luz de sobra.
@@ -143,7 +145,7 @@ final class CamaraPropia: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
                 return
             }
             if let lectura = LecturaFotograma.leer(imagen, contexto: contexto) {
-                enviar(.codigo(lectura, imagen))
+                enviar(.codigo(lectura.codigo, lectura.imagen))
             } else {
                 enviar(.nada)
             }

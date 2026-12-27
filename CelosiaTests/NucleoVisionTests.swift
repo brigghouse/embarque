@@ -67,8 +67,13 @@ final class NucleoVisionTests: XCTestCase {
             let fotograma = try XCTUnwrap(LecturaFotograma.imagen(try buffer(foto), contexto: contexto))
             XCTAssertEqual(fotograma.tamano, foto.tamano)
             let lectura = LecturaFotograma.leer(fotograma, contexto: contexto)
-            print("VISION escena \(nombre): \(lectura?.simbologia.rawValue ?? "nada")")
-            XCTAssertEqual(lectura?.carga, texto as? String, nombre)
+            print("VISION escena \(nombre): \(lectura?.codigo.simbologia.rawValue ?? "nada")")
+            XCTAssertEqual(lectura?.codigo.carga, texto as? String, nombre)
+            // La imagen que se entrega tiene que poder leerse otra vez, o no habrá nada que tapar.
+            if let lectura {
+                XCTAssertEqual(lectura.imagen.tamano, foto.tamano)
+                XCTAssertEqual(LectorCodigos.leerFotograma(lectura.imagen)?.carga, lectura.codigo.carga, nombre)
+            }
         }
     }
 
