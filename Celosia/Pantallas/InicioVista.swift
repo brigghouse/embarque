@@ -12,15 +12,23 @@ struct InicioVista: View {
         case tapar(TrabajoTapado)
         case historial
     }
-    private enum Hoja: String, Identifiable {
-        case lectura, pegar, ajustes
-        var id: String { rawValue }
+    private enum Hoja: Identifiable {
+        /// La lectura va dentro: si la hoja la tomase del estado, la primera vez enseñaría la anterior.
+        case lectura(Lectura)
+        case pegar, ajustes
+
+        var id: AnyHashable {
+            switch self {
+            case .lectura(let lectura): ObjectIdentifier(lectura)
+            case .pegar: "pegar"
+            case .ajustes: "ajustes"
+            }
+        }
     }
 
     @State private var camino: [Destino] = []
     @State private var hoja: Hoja?
     @State private var escanerAbierto = false
-    @State private var lectura = Lectura()
     @State private var origen = Origen.foto
     @State private var eligiendoFoto = false
     @State private var foto: PhotosPickerItem?
@@ -82,7 +90,7 @@ struct InicioVista: View {
         }
         .sheet(item: $hoja, onDismiss: hojaCerrada) { hoja in
             switch hoja {
-            case .lectura:
+            case .lectura(let lectura):
                 LecturaVista(lectura: lectura, otra: elegirOtra, tapar: taparAMano) { self.hoja = nil }
                     .presentationDetents([.medium, .large])
                     .presentationBackground(Color(.systemBackground))
@@ -176,13 +184,13 @@ struct InicioVista: View {
         _ origen: Origen, respaldo: BCBPDocumento? = nil, _ analizar: @escaping @MainActor (Lectura) async -> Void
     ) {
         self.origen = origen
-        lectura = Lectura()
-        let actual = lectura
-        hoja = .lectura
+        let actual = Lectura()
+        let suya = Hoja.lectura(actual)
+        hoja = suya
         tarea?.cancel()
         tarea = Task {
             await analizar(actual)
-            guard !Task.isCancelled, hoja == .lectura else { return }
+            guard !Task.isCancelled, hoja?.id == suya.id else { return }
             let sesion: SesionTarjeta
             if let analisis = actual.analisis, let documento = analisis.documento {
                 sesion = SesionTarjeta(documento: documento, analisis: analisis)
