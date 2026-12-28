@@ -1,0 +1,8 @@
+fichero mesa-vacia
+abre -pruebasUI
+toca inicio.archivo
+ve mesa-vacia = Explorar, En mi iPhone
+pausa 2
+toca mesa-vacia
+espera fallo.tapar
+captura sin-tarjeta
