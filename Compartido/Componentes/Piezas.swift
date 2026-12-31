@@ -59,6 +59,17 @@ struct EtiquetaAncha: View {
     }
 }
 
+/// Texto de un botón sin fondo. El alto va dentro: puesto por fuera del botón solo reserva hueco y no responde al dedo.
+struct EtiquetaEnlace: View {
+    let titulo: String
+
+    var body: some View {
+        Text(titulo)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(.rect)
+    }
+}
+
 /// Advertencia en una lista o sobre la barra inferior.
 struct Aviso: View {
     let texto: String

@@ -60,8 +60,7 @@ struct LecturaVista: View {
                         .accessibilityIdentifier(Identificadores.falloTapar)
                 }
                 if otra != nil {
-                    Button(Texto.t("comun.cerrar"), action: cerrar)
-                        .frame(minHeight: 44)
+                    Button(action: cerrar) { EtiquetaEnlace(titulo: Texto.t("comun.cerrar")) }
                         .accessibilityIdentifier(Identificadores.cerrar)
                 }
             }

@@ -286,8 +286,10 @@ struct EditorVista: View {
                     }
                 }
                 .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, minHeight: 30, alignment: .leading)
-                .contentShape(Rectangle())
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(.rect)
+                // La fila ya deja aire arriba y abajo: no crece por esto.
+                .padding(.vertical, -7)
             }
             .buttonStyle(.plain)
             .accessibilityAddTraits(elegida ? .isSelected : [])

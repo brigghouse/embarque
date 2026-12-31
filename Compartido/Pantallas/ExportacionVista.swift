@@ -169,10 +169,11 @@ struct ExportacionVista: View {
         } else if guardado == .sinPermiso {
             Aviso(Texto.t("export.sinPermisoFotos"))
             if !Self.enExtension {
-                Button(Texto.t("comun.ajustesSistema")) {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { abrir(url) }
+                } label: {
+                    EtiquetaEnlace(titulo: Texto.t("comun.ajustesSistema"))
                 }
-                .frame(minHeight: 44)
             }
         }
         if sePuedeCompartir {
@@ -205,8 +206,7 @@ struct ExportacionVista: View {
     }
 
     private var exportarIgual: some View {
-        Button(Texto.t("export.exportarIgual"), role: .destructive) { preguntando = true }
-            .frame(minHeight: 44)
+        Button(role: .destructive) { preguntando = true } label: { EtiquetaEnlace(titulo: Texto.t("export.exportarIgual")) }
             .accessibilityIdentifier(Identificadores.exportIgual)
     }
 
